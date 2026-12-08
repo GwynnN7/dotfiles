@@ -10,6 +10,12 @@ src = "applications/zen.desktop"
 dest = "$XDG_DATA_HOME/applications/zen.desktop"
 
 [[components]]
+name = "stowaway"
+category = "apps"
+default = false
+packages = ["local:stowaway"]
+
+[[components]]
 name = "astra"
 category = "apps"
 default = false

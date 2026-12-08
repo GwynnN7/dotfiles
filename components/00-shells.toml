@@ -5,7 +5,7 @@ name = "caelestia"
 category = "shell"
 environments = ["caelestia"]
 default = true
-packages = ["local:caelestia", "local:stowaway", "local:caelestia-cli"]
+packages = ["local:caelestia", "local:caelestia-cli"]
 post_deploy = ["sh \"$WAYSYNC_REPO_DIR/scripts/waysync/restart-desktop-shell\""]
 [[components.files]]
 src = "caelestia"

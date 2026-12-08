@@ -169,6 +169,9 @@
             "shown": 4
         }
     },
+    "border": {
+        "notifBadge": true
+    },
     "dashboard": {
         "align": "Center",
         "analogueClock": false,
@@ -251,13 +254,18 @@
         "mediaGifSpeedAdjustment": 125
     },
     "hotCorners": {
-        "bottomLeft": "Sidebar",
+        "bottomLeft": "Lens",
         "bottomRight": "None",
-        "size": 2
+        "size": 2,
+        "topLeft": "Screenshot",
+        "topRight": "None"
     },
     "launcher": {
         "actionPrefix": "/",
+        "aiModel": "gemini-4-hydrogen",
+        "aiProvider": "gemini",
         "enableAiSearch": true,
+        "enableClipboard": true,
         "enableDangerousActions": true,
         "favouriteApps": [
             "zen",
@@ -299,7 +307,150 @@
         }
     },
     "lock": {
-        "profileShape": "Circle"
+        "elements": [
+            {
+                "anchor": "tl",
+                "enabled": true,
+                "h": 0,
+                "id": "weather",
+                "opacity": 1,
+                "options": {
+                },
+                "rotation": 0,
+                "scale": 0.9,
+                "showOn": "always",
+                "w": 0,
+                "x": 0.0375,
+                "y": 0.0667
+            },
+            {
+                "anchor": "tr",
+                "enabled": true,
+                "h": 0,
+                "id": "status",
+                "opacity": 1,
+                "options": {
+                },
+                "rotation": 0,
+                "scale": 0.9,
+                "showOn": "always",
+                "w": 0,
+                "x": 0.9625,
+                "y": 0.0667
+            },
+            {
+                "anchor": "br",
+                "enabled": true,
+                "h": 0,
+                "id": "session",
+                "opacity": 1,
+                "options": {
+                },
+                "rotation": 0,
+                "scale": 1,
+                "showOn": "always",
+                "w": 0,
+                "x": 0.9625,
+                "y": 0.9333
+            },
+            {
+                "anchor": "b",
+                "enabled": true,
+                "h": 0,
+                "id": "clock",
+                "opacity": 1,
+                "options": {
+                },
+                "rotation": 0,
+                "scale": 1,
+                "showOn": "always",
+                "w": 0,
+                "x": 0.5,
+                "y": 0.46
+            },
+            {
+                "anchor": "t",
+                "enabled": true,
+                "h": 0,
+                "id": "date",
+                "opacity": 1,
+                "options": {
+                    "align": "center",
+                    "size": "title",
+                    "weight": "bold"
+                },
+                "rotation": 0,
+                "scale": 1.2,
+                "showOn": "always",
+                "w": 0,
+                "x": 0.5,
+                "y": 0.48
+            },
+            {
+                "anchor": "t",
+                "enabled": true,
+                "h": 0,
+                "id": "avatar",
+                "opacity": 1,
+                "options": {
+                },
+                "rotation": 0,
+                "scale": 0.65,
+                "showOn": "always",
+                "w": 0,
+                "x": 0.5,
+                "y": 0.58
+            },
+            {
+                "anchor": "t",
+                "enabled": true,
+                "h": 0,
+                "id": "greeting",
+                "opacity": 1,
+                "options": {
+                },
+                "rotation": 0,
+                "scale": 1,
+                "showOn": "always",
+                "w": 0,
+                "x": 0.5,
+                "y": 0.67
+            },
+            {
+                "anchor": "t",
+                "enabled": true,
+                "h": 0,
+                "id": "password",
+                "opacity": 1,
+                "options": {
+                },
+                "rotation": 0,
+                "scale": 1,
+                "showOn": "always",
+                "w": 0,
+                "x": 0.5,
+                "y": 0.73
+            }
+        ],
+        "profileShape": "Circle",
+        "statusEntries": [
+            {
+                "enabled": true,
+                "id": "battery"
+            },
+            {
+                "enabled": true,
+                "id": "network"
+            },
+            {
+                "enabled": true,
+                "id": "bluetooth"
+            },
+            {
+                "enabled": true,
+                "id": "uptime"
+            }
+        ]
     },
     "notch": {
         "align": "Center",
