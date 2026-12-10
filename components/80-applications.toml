@@ -28,6 +28,12 @@ default = false
 packages = ["libreoffice-fresh"]
 
 [[components]]
+name = "onlyoffice"
+category = "apps"
+default = false
+packages = ["onlyoffice-bin"]
+
+[[components]]
 name = "applications"
 category = "apps"
 default = false
