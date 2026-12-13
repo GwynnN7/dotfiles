@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cortana wrapper for the desktop: the agent, the API, deployment to the Pi, and notifications
+# Cortana wrapper for the desktop: the agent, the API, and local notifications
 
 set -uo pipefail
 
@@ -7,12 +7,9 @@ SCRIPT_ROOT="$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/../.
 BASE_PATH="${CORTANA_PATH:-$SCRIPT_ROOT}"
 API_URL="${CORTANA_API:-}"
 API_KEY="${CORTANA_API_KEY:-}"
-PI="${CORTANA_PI:-cortana@192.168.1.117}"
-PI_PATH="${CORTANA_PI_PATH:-~/Cortana/}"
 SERVICE="cortana-desktop"
 AGENT_DIR="${CORTANA_DESKTOP_OUT:-$HOME/.local/share/cortana/desktop}"
 AGENT="$AGENT_DIR/CortanaDesktop"
-SERVICES=(kernel telegram discord web)
 
 BLUE=$'\033[1;34m'
 RESET=$'\033[0m'
@@ -33,12 +30,16 @@ ${STRONG}cortana${RESET} ${MUTED}- desktop agent and client${RESET}
   ${ACCENT}ask${RESET} <question>           one-shot question, never stored in any conversation
   ${ACCENT}monitor${RESET} [--watch]        this machine's performance and temperatures
   ${ACCENT}pc${RESET}                       what the Kernel last heard from this machine
+  ${ACCENT}pc${RESET} keep-awake [on|off]   control the local idle inhibitor
   ${ACCENT}status${RESET}                   house, sensors, automation, services
+  ${ACCENT}modules${RESET}                  Kernel module status
 
   ${ACCENT}service${RESET} [start|stop|restart|build]    the resident agent
-  ${ACCENT}git${RESET} status|update [message]           version control, then tell the Kernel to update
+  ${ACCENT}flash${RESET} station [port]                     upload ESP32 sensor firmware
+  ${ACCENT}flash${RESET} outputs <port>                     upload ESP32 relay firmware
+  ${ACCENT}git${RESET} status                            show the local checkout status
   ${ACCENT}api${RESET} [route] [-act|-cmd|-val|-msg|-txt|-kind X]  talk to the API directly
-  ${ACCENT}deploy${RESET} [service...] [-n|-s|-l]        sync this tree to the Pi and restart
+  ${ACCENT}publish${RESET} <type> [--level Info|Warning|Messages] <message|->  send a Kernel notification
   ${ACCENT}notify${RESET} [-t Title]                     send piped input as a desktop notification
   ${ACCENT}idle${RESET} on|off                           report desk idle state, for hypridle to call
 
@@ -143,91 +144,8 @@ handle_git() {
 		status)
 			git -C "$BASE_PATH" status
 			;;
-		update)
-			shift
-			local message="${*:-Update}"
-			say "Committing with message '$message'..."
-			git -C "$BASE_PATH" add . && git -C "$BASE_PATH" commit -m "$message" && git -C "$BASE_PATH" push || return 1
-			say "Pushed. Telling the Kernel to update..."
-			sleep 1
-			say "$(api post services/Kernel '{"action":"Update"}')"
-			;;
 		*) die "Unknown git action '$1'" ;;
 	esac
-}
-
-# --- deploy ------------------------------------------------------------------
-
-remote() { ssh -o ConnectTimeout=10 "$PI" bash -s <<< "$1"; }
-
-started_at() { remote "systemctl --user show $1 -p ActiveEnterTimestamp --value" 2>/dev/null | tr -d '\r'; }
-
-handle_deploy() {
-	[ -f "$BASE_PATH/Cortana.slnx" ] || die "CORTANA_PATH is '$BASE_PATH', which is not a Cortana checkout. Refusing to sync."
-
-	if [ "$BASE_PATH" != "$SCRIPT_ROOT" ] && [ -z "${CORTANA_DEPLOY_FOREIGN:-}" ]; then
-		echo "CORTANA_PATH points at $BASE_PATH"
-		echo "but this script lives in    $SCRIPT_ROOT"
-		echo
-		echo "Deploy syncs with --delete, so the wrong tree overwrites the Pi."
-		die "Fix CORTANA_PATH, or set CORTANA_DEPLOY_FOREIGN=1 if you meant it."
-	fi
-
-	local dry="" restart=1 follow="" targets=()
-
-	while [ $# -gt 0 ]; do
-		case "$1" in
-			-n|--dry-run)    dry="--dry-run" ;;
-			-s|--no-restart) restart=0 ;;
-			-l|--logs)       follow=1 ;;
-			*)
-				[[ " ${SERVICES[*]} " == *" $1 "* ]] || die "Unknown service '$1'"
-				targets+=("cortana-$1")
-				;;
-		esac
-		shift
-	done
-
-	[ ${#targets[@]} -eq 0 ] && targets=(cortana-kernel)
-
-	say "Syncing $BASE_PATH -> $PI:$PI_PATH"
-	rsync -az --delete --info=stats1 $dry \
-		--exclude '.git/' --exclude 'bin/' --exclude 'obj/' --exclude 'out/' \
-		--exclude '.claude/' --exclude '.vscode/' --exclude '*.user' \
-		-e "ssh -o ConnectTimeout=10" "${BASE_PATH%/}/" "$PI:$PI_PATH" || exit 1
-
-	[ -n "$dry" ] && { say "Dry run, nothing changed."; return; }
-	[ "$restart" -eq 0 ] && { say "Synced, services untouched."; return; }
-
-	say "Reinstalling the unit files"
-	remote "cp ${PI_PATH}CortanaKernel/Scripts/*.service ~/.config/systemd/user/ && systemctl --user daemon-reload"
-
-	local -A before
-	for service in "${targets[@]}"; do before[$service]="$(started_at "$service")"; done
-
-	for service in "${targets[@]}"; do
-		say "Restarting $service (it publishes from scratch, so this takes a while)"
-		remote "systemctl --user restart $service --no-block"
-	done
-
-	say "Waiting for the new build to come up"
-	for service in "${targets[@]}"; do
-		local ready=0
-		for _ in $(seq 90); do
-			local now
-			now="$(started_at "$service")"
-			if [ -n "$now" ] && [ "$now" != "${before[$service]}" ] && remote "systemctl --user is-active --quiet $service"; then
-				ready=1
-				break
-			fi
-			sleep 10
-		done
-		[ "$ready" -eq 1 ] || say "WARNING: $service did not come back up, the old build may still be running"
-	done
-
-	remote 'for s in cortana-kernel cortana-telegram cortana-discord cortana-web; do printf "  %-18s %s\n" "$s" "$(systemctl --user is-active $s)"; done'
-
-	[ -n "$follow" ] && ssh -t "$PI" "journalctl --user -u ${targets[0]} -f -n 30"
 }
 
 # --- notify ------------------------------------------------------------------
@@ -244,14 +162,16 @@ handle_notify() {
 	message="${message%"${message##*[![:space:]]}"}"
 	[ -n "$message" ] || die "Nothing was piped in."
 
-	notify-send -i "$BASE_PATH/CortanaLib/Storage/cortana.jpg" -u low -a cortana "$title" "$message"
+	local icon="$AGENT_DIR/Storage/cortana_round.png"
+	[ -r "$icon" ] || icon="$BASE_PATH/CortanaLib/Storage/cortana_round.png"
+	notify-send -i "$icon" -u low -a cortana "$title" "$message"
 }
 
 handle_idle() {
 	local state="${1:-}"
 	local dir="${XDG_RUNTIME_DIR:-/tmp}/cortana"
 
-	mkdir -p "$dir"
+	mkdir -p "$dir" || return 1
 
 	case "$state" in
 		on|start|1)  printf '1' > "$dir/idle" ;;
@@ -267,12 +187,13 @@ command="${1:-help}"
 [ $# -gt 0 ] && shift
 
 case "$command" in
-	chat|ask|monitor|status|pc) dispatch_agent "$command" "$@" ;;
+	chat|ask|monitor|status|pc|modules|publish) dispatch_agent "$command" "$@" ;;
 	service)                    handle_service "$@" ;;
+	flash)                      CORTANA_REPO="$BASE_PATH" exec "$BASE_PATH/CortanaKernel/Scripts/cortana" flash "$@" ;;
 	git)                        handle_git "$@" ;;
 	api)                        handle_api "$@" ;;
-	deploy)                     handle_deploy "$@" ;;
 	notify)                     handle_notify "$@" ;;
 	idle)                       handle_idle "$@" ;;
-	*)                          usage ;;
+	help|-h|--help)              usage ;;
+	*)                          die "Unknown desktop command '$command'" ;;
 esac
