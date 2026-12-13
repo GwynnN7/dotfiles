@@ -33,7 +33,6 @@ hl.on("hyprland.start", function()
 
     -- OpenRGB
     hl.exec_cmd("systemctl --user start openrgb.service")
-    hl.exec_cmd("sleep 5 && caelestia-rgb-sync apply")
 
     -- Cortana
 	hl.exec_cmd("cortana idle off")

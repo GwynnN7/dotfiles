@@ -1,0 +1,84 @@
+{
+    "animationsEnabled": true,
+    "appColorMode": "system",
+    "audioPlayerView": "dock",
+    "builtInTerminalEnabled": true,
+    "clipboardImagePasteMode": "auto",
+    "compactContextMenu": false,
+    "customAccentHex": "#4285f4",
+    "defaultViewMode": "list",
+    "foldersFirst": true,
+    "iconThemeScope": "system",
+    "ignoreDefaultViewerInExplorer": true,
+    "languageMode": "system",
+    "mediaVolume": 1,
+    "mimeDefaults": {
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "onlyoffice-desktopeditors.desktop"
+    },
+    "pickerWindowMode": "floating",
+    "resumeAudioAfterVideo": false,
+    "saveSession": false,
+    "scrollSpeed": 1,
+    "showClipboardBanner": true,
+    "showFileExtensions": true,
+    "showFileTypeColumn": false,
+    "showHidden": false,
+    "showItemBackground": true,
+    "showPermanentDelete": true,
+    "showSidebarSettingsButton": true,
+    "showTabBar": true,
+    "showWindowControls": false,
+    "sidebarPlaces": [
+        {
+            "enabled": true,
+            "id": "home"
+        },
+        {
+            "enabled": true,
+            "id": "recent"
+        },
+        {
+            "enabled": true,
+            "id": "desktop"
+        },
+        {
+            "enabled": true,
+            "id": "documents"
+        },
+        {
+            "enabled": true,
+            "id": "downloads"
+        },
+        {
+            "enabled": true,
+            "id": "pictures"
+        },
+        {
+            "enabled": true,
+            "id": "music"
+        },
+        {
+            "enabled": true,
+            "id": "videos"
+        },
+        {
+            "enabled": false,
+            "id": "public"
+        },
+        {
+            "enabled": false,
+            "id": "templates"
+        },
+        {
+            "enabled": true,
+            "id": "trash"
+        }
+    ],
+    "sidebarSchema": 2,
+    "smartViewEnabled": true,
+    "themeMode": "system",
+    "uiScale": 100,
+    "windowHeight": 680,
+    "windowMode": "balanced",
+    "windowWidth": 1120
+}

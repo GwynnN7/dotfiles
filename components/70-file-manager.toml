@@ -12,7 +12,7 @@ dest = "$XDG_CONFIG_HOME/yazi"
 [[components]]
 name = "thunar"
 category = "file manager"
-default = true
+default = false
 packages = ["thunar", "thunar-archive-plugin"]
 [[components.files]]
 src = "thunar"
@@ -24,9 +24,19 @@ dest = "$XDG_CONFIG_HOME/xfce4"
 [[components]]
 name = "atlas"
 category = "file manager"
-default = true
+default = false
 packages = ["astra-atlas-git"]
 [[components.files]]
 src = "astra/atlas.conf"
 dest = "$XDG_CONFIG_HOME/astra-atlas/atlas.conf"
+check = false
+
+[[components]]
+name = "nest"
+category = "file manager"
+default = false
+packages = ["local:nest"]
+[[components.files]]
+src = "nest/settings.json"
+dest = "$XDG_CONFIG_HOME/nest/settings.json"
 check = false

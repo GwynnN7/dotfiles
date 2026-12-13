@@ -5,7 +5,7 @@ hl.config({
     general = {
         layout          = "scrolling",
 
-        allow_tearing   = false,
+        allow_tearing   = true,
 
         gaps_workspaces = vars.workspaceGaps,
         gaps_in         = vars.windowGapsIn,

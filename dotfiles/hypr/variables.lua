@@ -9,7 +9,7 @@ return {
     terminal                   = "foot",
     browser                    = "zen-browser",
     editor                     = "micro",
-    fileExplorer               = "atlas",
+    fileExplorer               = "nest",
     audioSettings              = "pwvucontrol",
     launchWrapper              = "app2unit -- ",
 
@@ -26,13 +26,13 @@ return {
     blurInputMethods           = true,
     blurSize                   = 8,
     blurPasses                 = 2,
-    blurXray                   = false,
+    blurXray                   = true,
     blurVariant                = "ripple",
 
     -- Ripple
-    blurRippleWidth            = 60,
-    blurRippleRadius           = 650,
-    blurRippleDuration         = 2,
+    blurRippleWidth            = 40,
+    blurRippleRadius           = 600,
+    blurRippleDuration         = 1.5,
 
     -- Glow
     glowEnabled                = true,
@@ -56,7 +56,7 @@ return {
     singleWindowGapsOut        = 10,
 
     -- Window styling
-    windowOpacity              = 0.8,
+    windowOpacity              = 0.85,
     windowRounding             = 15,
     windowRoundingPower        = 2,
     windowBorderSize           = 1,

@@ -8,7 +8,7 @@ include = [
     "components/40-terminal.toml",
     "components/50-theming.toml",
     "components/60-gaming.toml",
-    "components/70-file-management.toml",
+    "components/70-file-manager.toml",
     "components/80-applications.toml",
     "components/90-development.toml",
     "components/95-ai.toml",

@@ -1,0 +1,72 @@
+pkgname=nest-git
+pkgver=1.0.0.r0.g0000000
+pkgrel=1
+pkgdesc="Fast, native Linux file manager built with C++20 and Qt 6 / QML with a Material Design 3 Expressive interface"
+arch=('x86_64')
+url="https://github.com/yunscryy/nest"
+license=('GPL-3.0-only')
+
+depends=(
+    'qt6-base'
+    'qt6-declarative'
+    'qt6-svg'
+    'qt6-multimedia'
+    'qt6-multimedia-ffmpeg'
+    'qt6-wayland'
+    'taglib'
+    'libarchive'
+    'md4c'
+)
+
+makedepends=(
+    'cmake'
+    'ninja'
+    'pkgconf'
+    'git'
+    'qt6-shadertools'
+)
+
+optdepends=(
+    'ffmpegthumbnailer: video thumbnail generation'
+    'ffmpeg: additional media codec and thumbnail support'
+    'poppler: PDF thumbnail generation (pdftoppm)'
+    'kwindowsystem: enhanced window management integration'
+)
+
+provides=('nest')
+conflicts=('nest')
+
+source=("$pkgname::git+$url.git")
+sha256sums=('SKIP')
+
+pkgver() {
+    cd "$srcdir/$pkgname"
+    git describe --long --tags --always |
+        sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+}
+
+build() {
+    cd "$srcdir/$pkgname"
+
+    cmake -B build \
+        -S . \
+        -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr
+
+    cmake --build build
+}
+
+check() {
+    cd "$srcdir/$pkgname"
+
+    QT_QPA_PLATFORM=offscreen ctest \
+        --test-dir build \
+        --output-on-failure
+}
+
+package() {
+    cd "$srcdir/$pkgname"
+
+    DESTDIR="$pkgdir" cmake --install build
+}

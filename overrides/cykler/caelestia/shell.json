@@ -22,6 +22,128 @@
         }
     },
     "background": {
+        "deskMenu": [
+            {
+                "enabled": true,
+                "id": "editDesktop"
+            },
+            {
+                "enabled": true,
+                "id": "customiseMenu"
+            },
+            {
+                "enabled": false,
+                "id": "addWidgets"
+            },
+            {
+                "enabled": false,
+                "id": "splashText"
+            },
+            {
+                "enabled": false,
+                "id": "utilities"
+            },
+            {
+                "enabled": false,
+                "id": "taskbar"
+            },
+            {
+                "enabled": false,
+                "id": "dashboard"
+            },
+            {
+                "enabled": false,
+                "id": "sidebar"
+            },
+            {
+                "enabled": true,
+                "id": "divider"
+            },
+            {
+                "enabled": true,
+                "id": "wallpaper"
+            },
+            {
+                "enabled": true,
+                "id": "randomWallpaper"
+            },
+            {
+                "enabled": true,
+                "id": "divider"
+            },
+            {
+                "enabled": true,
+                "id": "screenshot"
+            },
+            {
+                "enabled": true,
+                "id": "ocr"
+            },
+            {
+                "enabled": true,
+                "id": "lens"
+            },
+            {
+                "enabled": true,
+                "id": "colourPicker"
+            },
+            {
+                "enabled": true,
+                "id": "qrscan"
+            },
+            {
+                "enabled": false,
+                "id": "webcam"
+            },
+            {
+                "enabled": true,
+                "id": "divider"
+            },
+            {
+                "enabled": true,
+                "id": "terminal"
+            },
+            {
+                "enabled": true,
+                "id": "files"
+            },
+            {
+                "enabled": false,
+                "id": "launcher"
+            },
+            {
+                "enabled": false,
+                "id": "clipboard"
+            },
+            {
+                "enabled": false,
+                "id": "overview"
+            },
+            {
+                "enabled": false,
+                "id": "nexus"
+            },
+            {
+                "enabled": false,
+                "id": "divider"
+            },
+            {
+                "enabled": false,
+                "id": "lock"
+            },
+            {
+                "enabled": false,
+                "id": "session"
+            }
+        ],
+        "desktopLyrics": {
+            "backdrop": "none",
+            "backdropOpacity": 1,
+            "backdropSize": 0.6,
+            "colour": "light",
+            "enabled": true,
+            "scale": 1.1
+        },
         "desktopWidgets": {
             "blur": true,
             "enabled": true,
@@ -29,42 +151,74 @@
                 {
                     "col": 1,
                     "enabled": true,
+                    "h": 0,
                     "id": "games",
+                    "photoInterval": 0,
+                    "photos": [
+                    ],
                     "right": true,
                     "row": 19,
-                    "type": "shelf"
+                    "style": "",
+                    "type": "shelf",
+                    "w": 0
                 },
                 {
                     "col": 4,
                     "enabled": true,
+                    "h": 0,
                     "id": "media",
+                    "photoInterval": 0,
+                    "photos": [
+                    ],
                     "right": true,
                     "row": 9,
-                    "type": "disc"
+                    "style": "",
+                    "type": "disc",
+                    "w": 0
                 },
                 {
                     "col": 3,
                     "enabled": true,
+                    "h": 0,
                     "id": "shortcuts",
+                    "photoInterval": 0,
+                    "photos": [
+                    ],
                     "right": true,
                     "row": 17,
-                    "type": "row"
+                    "style": "",
+                    "type": "row",
+                    "w": 0
                 },
                 {
                     "col": 3,
                     "enabled": true,
+                    "h": 0,
                     "id": "resources",
+                    "photoInterval": 0,
+                    "photos": [
+                    ],
                     "right": true,
                     "row": 1,
-                    "type": "tiles"
+                    "style": "",
+                    "type": "tiles",
+                    "w": 0
                 }
             ],
             "githubUser": "GwynnN7",
-            "opacity": 0.6,
-            "position": "bottom-right"
+            "opacity": 0.65,
+            "position": "bottom-right",
+            "surfaceStyle": "frosted",
+            "systemRingMetrics": [
+                "cpu",
+                "ram",
+                "gpu"
+            ]
         },
         "floorEqualizer": {
-            "enabled": false
+            "enabled": true,
+            "hideWithWindows": true,
+            "style": "wave"
         },
         "randomWallpaperOnStart": true
     },
@@ -166,7 +320,8 @@
             "activeTrail": true,
             "maxWindowIcons": 4,
             "occupiedBg": false,
-            "shown": 4
+            "shown": 4,
+            "windowActions": true
         }
     },
     "border": {
@@ -176,6 +331,80 @@
         "align": "Center",
         "analogueClock": false,
         "edge": "Top",
+        "grid": [
+            {
+                "h": 2,
+                "id": "weather",
+                "w": 4,
+                "x": 0,
+                "y": 0
+            },
+            {
+                "h": 2,
+                "id": "profile",
+                "w": 5,
+                "x": 4,
+                "y": 0
+            },
+            {
+                "h": 4,
+                "id": "resources",
+                "w": 2,
+                "x": 7,
+                "y": 2
+            },
+            {
+                "h": 6,
+                "id": "media",
+                "w": 3,
+                "x": 9,
+                "y": 0
+            },
+            {
+                "h": 1,
+                "id": "toggle:game",
+                "w": 1,
+                "x": 6,
+                "y": 2
+            },
+            {
+                "h": 1,
+                "id": "toggle:nightLight",
+                "w": 1,
+                "x": 6,
+                "y": 3
+            },
+            {
+                "h": 1,
+                "id": "toggle:awake",
+                "w": 1,
+                "x": 6,
+                "y": 4
+            },
+            {
+                "h": 1,
+                "id": "toggle:dnd",
+                "w": 1,
+                "x": 6,
+                "y": 5
+            },
+            {
+                "h": 4,
+                "id": "clock",
+                "w": 2,
+                "x": 0,
+                "y": 2
+            },
+            {
+                "h": 4,
+                "id": "calendar",
+                "w": 4,
+                "x": 2,
+                "y": 2
+            }
+        ],
+        "gridColumns": 12,
+        "gridRows": 6,
         "performance": {
             "graphView": false
         },
@@ -234,36 +463,37 @@
                 {
                     "enabled": true,
                     "idleAction": "lock",
-                    "timeout": 600
+                    "timeout": 1200
                 },
                 {
                     "enabled": true,
                     "idleAction": "dpms off",
                     "returnAction": "dpms on",
-                    "timeout": 1800
+                    "timeout": 2700
                 },
                 {
                     "enabled": true,
                     "idleAction": [
                         "suspendThenHibernate"
                     ],
-                    "timeout": 900
+                    "timeout": 1800
                 }
             ]
         },
-        "mediaGifSpeedAdjustment": 125
+        "mediaGifSpeedAdjustment": 125,
+        "screenTime": {
+            "enabled": true
+        }
     },
     "hotCorners": {
         "bottomLeft": "Lens",
         "bottomRight": "None",
         "size": 2,
-        "topLeft": "Screenshot",
-        "topRight": "None"
+        "topLeft": "Screenshot"
     },
     "launcher": {
         "actionPrefix": "/",
         "aiModel": "gemini-4-hydrogen",
-        "aiProvider": "gemini",
         "enableAiSearch": true,
         "enableClipboard": true,
         "enableDangerousActions": true,
@@ -300,6 +530,7 @@
             "assistant",
             "linguist"
         ],
+        "showOnHover": false,
         "useFuzzy": {
             "actions": true,
             "apps": true,
@@ -309,64 +540,77 @@
     "lock": {
         "elements": [
             {
-                "anchor": "tl",
+                "anchor": "c",
                 "enabled": true,
-                "h": 0,
-                "id": "weather",
+                "h": 0.7,
+                "id": "panel",
                 "opacity": 1,
                 "options": {
-                },
-                "rotation": 0,
-                "scale": 0.9,
-                "showOn": "always",
-                "w": 0,
-                "x": 0.0375,
-                "y": 0.0667
-            },
-            {
-                "anchor": "tr",
-                "enabled": true,
-                "h": 0,
-                "id": "status",
-                "opacity": 1,
-                "options": {
-                },
-                "rotation": 0,
-                "scale": 0.9,
-                "showOn": "always",
-                "w": 0,
-                "x": 0.9625,
-                "y": 0.0667
-            },
-            {
-                "anchor": "br",
-                "enabled": true,
-                "h": 0,
-                "id": "session",
-                "opacity": 1,
-                "options": {
+                    "colour": "surface",
+                    "radius": 42
                 },
                 "rotation": 0,
                 "scale": 1,
                 "showOn": "always",
-                "w": 0,
-                "x": 0.9625,
-                "y": 0.9333
+                "w": 0.7,
+                "x": 0.5,
+                "y": 0.5
             },
             {
-                "anchor": "b",
+                "anchor": "tl",
+                "enabled": true,
+                "h": 0.655,
+                "id": "widgets",
+                "opacity": 1,
+                "options": {
+                    "widgets": [
+                        "weather",
+                        "fetch",
+                        "media"
+                    ]
+                },
+                "rotation": 0,
+                "scale": 1,
+                "showOn": "always",
+                "w": 0.2,
+                "x": 0.1625,
+                "y": 0.172
+            },
+            {
+                "anchor": "tr",
+                "enabled": true,
+                "h": 0.655,
+                "id": "widgets",
+                "opacity": 1,
+                "options": {
+                    "widgets": [
+                        "resources",
+                        "battery",
+                        "notifs"
+                    ]
+                },
+                "rotation": 0,
+                "scale": 1,
+                "showOn": "always",
+                "w": 0.2,
+                "x": 0.8375,
+                "y": 0.172
+            },
+            {
+                "anchor": "t",
                 "enabled": true,
                 "h": 0,
                 "id": "clock",
                 "opacity": 1,
                 "options": {
+                    "face": "classic"
                 },
                 "rotation": 0,
                 "scale": 1,
                 "showOn": "always",
                 "w": 0,
                 "x": 0.5,
-                "y": 0.46
+                "y": 0.2
             },
             {
                 "anchor": "t",
@@ -375,16 +619,17 @@
                 "id": "date",
                 "opacity": 1,
                 "options": {
-                    "align": "center",
+                    "format": "dddd • d MMM",
                     "size": "title",
+                    "uppercase": true,
                     "weight": "bold"
                 },
                 "rotation": 0,
-                "scale": 1.2,
+                "scale": 1,
                 "showOn": "always",
                 "w": 0,
                 "x": 0.5,
-                "y": 0.48
+                "y": 0.39
             },
             {
                 "anchor": "t",
@@ -395,11 +640,11 @@
                 "options": {
                 },
                 "rotation": 0,
-                "scale": 0.65,
+                "scale": 1.3,
                 "showOn": "always",
                 "w": 0,
                 "x": 0.5,
-                "y": 0.58
+                "y": 0.45
             },
             {
                 "anchor": "t",
@@ -414,7 +659,7 @@
                 "showOn": "always",
                 "w": 0,
                 "x": 0.5,
-                "y": 0.67
+                "y": 0.62
             },
             {
                 "anchor": "t",
@@ -423,38 +668,26 @@
                 "id": "password",
                 "opacity": 1,
                 "options": {
+                    "width": 360
                 },
                 "rotation": 0,
                 "scale": 1,
                 "showOn": "always",
                 "w": 0,
                 "x": 0.5,
-                "y": 0.73
+                "y": 0.68
             }
         ],
-        "profileShape": "Circle",
-        "statusEntries": [
-            {
-                "enabled": true,
-                "id": "battery"
-            },
-            {
-                "enabled": true,
-                "id": "network"
-            },
-            {
-                "enabled": true,
-                "id": "bluetooth"
-            },
-            {
-                "enabled": true,
-                "id": "uptime"
-            }
-        ]
+        "profileShape": "Circle"
     },
     "notch": {
         "align": "Center",
         "enabled": true,
+        "keyLockDuration": 1200,
+        "notifApps": [
+            "*"
+        ],
+        "privacyDuration": 1500,
         "showOnEmptyWorkspace": true,
         "showWithWindows": false
     },
@@ -476,6 +709,21 @@
         "mediaGif": "/home/gwynn7/.local/share/caelestia/assets/mediaGif.gif",
         "sessionGif": "/home/gwynn7/.local/share/caelestia/assets/sessionGif.png",
         "wallpaperDir": "~/Pictures/Wallpapers"
+    },
+    "plugins": {
+        "dragSelect": {
+            "enabled": false
+        },
+        "qrScan": {
+            "enabled": true
+        },
+        "snow": {
+            "enabled": true,
+            "inFront": false
+        },
+        "webcam": {
+            "enabled": true
+        }
     },
     "services": {
         "dataUnits": "Binary",
@@ -574,6 +822,7 @@
             "enabled": false
         },
         "cards": {
+            "appVolumes": true,
             "order": [
                 {
                     "id": "keepAwake",
@@ -588,11 +837,16 @@
                     "size": "normal"
                 },
                 {
+                    "id": "appVolumes",
+                    "size": "vertical"
+                },
+                {
                     "id": "quickToggles",
                     "size": "normal"
                 }
             ],
-            "phoneShare": true,
+            "phoneShare": false,
+            "phoneShareAutoHide": true,
             "recorder": true,
             "toggleColumns": 5
         },
@@ -605,7 +859,6 @@
                 "decoration:inactive_opacity": 1,
                 "decoration:rounding": 0,
                 "decoration:shadow:enabled": 0,
-                "general:allow_tearing": 1,
                 "general:border_size": 1,
                 "general:gaps_in": 0,
                 "general:gaps_out": 0,
@@ -635,23 +888,23 @@
                 "span": 1
             },
             {
-                "enabled": true,
-                "id": "gameMode",
-                "span": 1
-            },
-            {
                 "enabled": false,
                 "id": "wallpaperPlaying",
                 "span": 1
             },
             {
-                "enabled": true,
-                "id": "dnd",
+                "enabled": false,
+                "id": "vpn",
                 "span": 1
             },
             {
-                "enabled": false,
-                "id": "vpn",
+                "enabled": true,
+                "id": "floatAll",
+                "span": 1
+            },
+            {
+                "enabled": true,
+                "id": "webcam",
                 "span": 1
             },
             {
