@@ -19,7 +19,7 @@ name = "cykler"
 category = "shell"
 environments = ["cykler"]
 default = true
-packages = ["local:cykler", "local:caelestia-cli", "local:stowaway"]
+packages = ["local:cykler", "local:caelestia-cli"]
 post_deploy = ["sh \"$WAYSYNC_REPO_DIR/scripts/waysync/restart-desktop-shell\""]
 [[components.files]]
 src = "caelestia"
