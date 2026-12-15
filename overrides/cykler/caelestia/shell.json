@@ -714,6 +714,11 @@
         "dragSelect": {
             "enabled": false
         },
+        "lights": {
+            "colours": "theme",
+            "enabled": false,
+            "pattern": "chase"
+        },
         "qrScan": {
             "enabled": true
         },

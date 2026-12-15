@@ -46,7 +46,7 @@ create_bind(vars.kbColorPicker, hl.dsp.exec_cmd("hyprpicker -a"))
 
 -- Utils
 create_bind(vars.kbClipboard, hl.dsp.global("caelestia:clipboard"))
-create_bind(vars.kbEmoji, hl.dsp.exec_cmd("stowaway -e"))
+create_bind(vars.kbEmoji, hl.dsp.global("caelestia:emoji"))
 create_bind(vars.kbUtils, hl.dsp.global("caelestia:utilities"))
 create_bind(vars.kbScrollLeft, hl.dsp.global("caelestia:notifPopoutOpenOrNextTab"))
 create_bind(vars.kbScrollRight, hl.dsp.global("caelestia:notifPopoutOpenOrNextTab"))
