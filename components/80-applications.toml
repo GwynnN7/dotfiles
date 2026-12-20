@@ -1,13 +1,37 @@
 # Applications
 
 [[components]]
-name = "apps-core"
+name = "zen-browser"
 category = "apps"
 default = true
-packages = ["sone-bin", "zen-browser-bin", "telegram-desktop", "equibop"]
+packages = ["zen-browser-bin"]
 [[components.files]]
 src = "applications/zen.desktop"
 dest = "$XDG_DATA_HOME/applications/zen.desktop"
+
+[[components]]
+name = "telegram"
+category = "apps"
+default = true
+packages = ["telegram-desktop"]
+
+[[components]]
+name = "tidal"
+category = "apps"
+default = true
+packages = ["sone-bin"]
+
+[[components]]
+name = "discord"
+category = "apps"
+default = true
+packages = ["discord"]
+
+[[components]]
+name = "equibop"
+category = "apps"
+default = false
+packages = ["equibop"]
 
 [[components]]
 name = "stowaway"
@@ -19,7 +43,7 @@ packages = ["local:stowaway"]
 name = "astra"
 category = "apps"
 default = false
-packages = ["local:flightdeck", "astra-airlock-git", "astra-foundry-git"]
+packages = ["astra-airlock-git", "astra-foundry-git"]
 
 [[components]]
 name = "libreoffice"
@@ -50,7 +74,7 @@ post_install = ["systemctl --user enable --now easyeffects 2>/dev/null || true"]
 name = "kdeconnect"
 category = "apps"
 default = false
-packages = ["kdeconnect", "local:kdeconnect"]
+packages = ["kdeconnect", "local:hypr-kdeconnect"]
 post_install = [
     "systemctl --user daemon-reload",
     "systemctl --user stop hypr-kdeconnect-portal.service 2>/dev/null || true",
@@ -62,7 +86,7 @@ name = "caelestia-connect"
 category = "apps"
 environments = ["caelestia", "cykler"]
 default = false
-packages = ["local:caelestia-connect", "local:kdeconnect"]
+packages = ["local:caelestia-connect", "local:hypr-kdeconnect"]
 post_install = [
     "systemctl --user daemon-reload",
     "systemctl --user stop hypr-kdeconnect-portal.service 2>/dev/null || true",
@@ -78,7 +102,7 @@ devices = ["desktop"]
 default = false
 packages = ["openrgb", "caelestia-rgb-sync"]
 post_install = [
-    "rm -f $XDG_CONFIG_HOME/caelestia-rgb/config.toml 2>/dev/null || true",
+    "rm -f \"${XDG_CONFIG_HOME:-$HOME/.config}/caelestia-rgb/config.toml\" 2>/dev/null || true",
     "caelestia-rgb-sync init",
     "caelestia-rgb-sync calibrate device",
     "caelestia-rgb-sync calibrate global",
@@ -108,6 +132,12 @@ dest = "$XDG_BIN_HOME/cortana"
 [[components.files]]
 src = "cortana/cortana-desktop.service"
 dest = "$XDG_CONFIG_SERVICE/cortana-desktop.service"
+[[components.files]]
+src = "cortana/cortana.desktop"
+dest = "$XDG_DATA_HOME/applications/cortana.desktop"
+[[components.files]]
+src = "cortana/cortana.conf"
+dest = "$XDG_CONFIG_HOME/environment.d/cortana.conf"
 [[components.files]]
 src = "cortana/sudoers_efibootmgr"
 dest = "/etc/sudoers.d/efibootmgr"

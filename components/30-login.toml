@@ -4,11 +4,11 @@
 name = "greetd"
 category = "login"
 default = false
-packages = ["greetd", "greetd-tuigreet"]
+packages = ["greetd"]
 post_install = [
     "sudo systemctl daemon-reload",
     "sudo systemctl disable display-manager",
-    "sudo systemctl enable --now greetd",
+    "sudo systemctl enable greetd",
 ]
 post_deploy = ["sudo systemctl daemon-reload"]
 [[components.files]]
@@ -28,7 +28,7 @@ packages = ["sddm"]
 post_install = [
     "sudo systemctl daemon-reload",
     "sudo systemctl disable display-manager",
-    "sudo systemctl enable --now sddm",
+    "sudo systemctl enable sddm",
 ]
 
 [[components]]

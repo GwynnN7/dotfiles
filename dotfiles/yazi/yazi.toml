@@ -14,7 +14,7 @@ cursor_blink = true
 
 [opener]
 play = [
-	{ run = 'mpv %s', orphan = true, for = "unix" },
+	{ run = 'celluloid %s', orphan = true, for = "unix" },
 ]
 edit = [
 	{ run = '"$EDITOR" %s', block = true, for = "unix" },

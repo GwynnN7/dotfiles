@@ -7,26 +7,6 @@ default = true
 packages = ["papirus-icon-theme", "papirus-folders-git", "adwaita-icon-theme"]
 
 [[components]]
-name = "matugen"
-category = "theming"
-environments = ["serpantinum"]
-default = true
-packages = ["matugen"]
-[[components.files]]
-src = "matugen"
-dest = "$XDG_CONFIG_HOME/matugen"
-[[components.files]]
-src = "matugen/config.toml"
-dest = "/usr/share/serpantinum/src/assets/matugen/config.toml"
-sudo = true
-check = false
-[[components.files]]
-src = "matugen/config-static.toml"
-dest = "/usr/share/serpantinum/src/assets/matugen/config-static.toml"
-sudo = true
-check = false
-
-[[components]]
 name = "gtk"
 category = "theming"
 default = true
@@ -51,6 +31,7 @@ packages = [
     "noto-fonts-emoji",
     "ttf-iosevka-nerd",
     "ttf-cascadia-code-nerd",
+    "xorg-fonts-misc"
 ]
 
 [[components]]

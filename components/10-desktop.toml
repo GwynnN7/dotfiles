@@ -34,7 +34,7 @@ post_install = [
     "hyprpm add https://github.com/yayuuu/hyprland-scroll-overview",
     "hyprpm enable scrolloverview",
 ]
-post_deploy = ["hyprpm update", "hyprpm reload"]
+post_deploy = ["if [ -n \"${HYPRLAND_INSTANCE_SIGNATURE:-}\" ]; then hyprpm reload; fi"]
 [[components.files]]
 src = "repo:zjeffer/split-monitor-workspaces"
 dest = "$XDG_CONFIG_HOME/hypr/plugins/split-monitor-workspaces"
@@ -50,3 +50,4 @@ dest = "$XDG_CONFIG_HOME/uwsm"
 [[components.files]]
 src = "environment.d"
 dest = "$XDG_CONFIG_HOME/environment.d"
+devices = ["desktop", "laptop"]

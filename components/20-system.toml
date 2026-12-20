@@ -22,9 +22,11 @@ packages = [
     "playerctl",
     "pamixer",
 ]
+post_deploy = ["systemctl --user try-restart pipewire pipewire-pulse wireplumber 2>/dev/null || true"]
 [[components.files]]
 src = "wireplumber"
 dest = "$XDG_CONFIG_HOME/wireplumber"
+devices = ["desktop"]
 [[components.files]]
 src = "pipewire"
 dest = "$XDG_CONFIG_HOME/pipewire"
@@ -81,10 +83,10 @@ packages = [
     "udiskie",
     "xdg-user-dirs",
 ]
+post_deploy = ["xdg-user-dirs-update"]
 [[components.files]]
 src = "udiskie"
 dest = "$XDG_CONFIG_HOME/udiskie"
-post_deploy = ["xdg-user-dirs-update"]
 [[components.files]]
 src = "mimeapps.list"
 dest = "$XDG_CONFIG_HOME/mimeapps.list"

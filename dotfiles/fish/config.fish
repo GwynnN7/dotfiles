@@ -1,8 +1,10 @@
-source /usr/share/cachyos-fish-config/cachyos-config.fish
+test -f /usr/share/cachyos-fish-config/cachyos-config.fish && source /usr/share/cachyos-fish-config/cachyos-config.fish
 
-function fish_greeting
-    set_color normal
-    fastfetch --key-padding-left 5
+if not functions -q fish_greeting
+    function fish_greeting
+        set_color normal
+        fastfetch --key-padding-left 5
+    end
 end
 
 function y

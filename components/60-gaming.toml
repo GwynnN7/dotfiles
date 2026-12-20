@@ -4,24 +4,25 @@
 name = "gaming-core"
 category = "gaming"
 default = true
-packages = ["cachyos-gaming-meta", "steam", "protonplus", "heroic-games-launcher", "hyprland-focused-booster", "wqy-zenhei", "xorg-fonts-misc"]
+packages = ["cachyos-gaming-meta", "steam", "protonplus", "heroic-games-launcher", "hyprland-focused-booster"]
 [[components.files]]
-src = "gaming/scx_loader.toml"
+src = "scxctl/scx_loader.toml"
 dest = "/etc/scx_loader/config.toml"
 sudo = true
 [[components.files]]
-src = "gaming/sudoers_scxctl"
+src = "scxctl/sudoers_scxctl"
 dest = "/etc/sudoers.d/scxctl"
 sudo = true
 check = false
+
+[[components]]
+name = "proton-launch-options"
+category = "gaming"
+default = false
+packages = ["local:proton-launch-options"]
 [[components.files]]
-src = "gaming/booster"
-dest = "/usr/local/bin/booster"
-sudo = true
-[[components.files]]
-src = "gaming/gamerun"
-dest = "/usr/local/bin/gamerun"
-sudo = true
+src = "gamerun"
+dest = "$XDG_CONFIG_HOME/gamerun"
 
 [[components]]
 name = "gamemode"
@@ -55,35 +56,20 @@ dest = "/usr/bin/steamos-session-select"
 sudo = true
 
 [[components]]
-name = "decky-loader"
+name = "millennium"
 category = "gaming"
 default = true
 ask = true
-packages = ["steam"]
+packages = ["steam", "millennium"]
 post_install = [
-    "curl -L https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/download/install_prerelease.sh | sh",
+    "if [ ! -d \"${XDG_DATA_HOME:-$HOME/.local/share}/Steam/millennium/themes/Steam-Enhanced\" ]; then git clone https://github.com/NVHT/Steam-Enhanced.git \"${XDG_DATA_HOME:-$HOME/.local/share}/Steam/millennium/themes/Steam-Enhanced\"; fi",
 ]
-post_deploy = ["sudo systemctl disable plugin_loader"]
 [[components.files]]
-src = "gaming/start-steam"
-dest = "$XDG_BIN_HOME/start-steam"
+src = "millennium/config"
+dest = "$XDG_CONFIG_HOME/millennium"
 [[components.files]]
-src = "applications/steam.desktop"
-dest = "$XDG_DATA_HOME/applications/steam.desktop"
-[[components.files]]
-src = "steamos/homebrew"
-dest = "$HOME/homebrew"
-sudo = true
-check = false
-[[components.files]]
-src = "steamos/dlo"
-dest = "$HOME/.dlo"
-check = false
-[[components.files]]
-src = "steamos/sudoers_plugin_loader"
-dest = "/etc/sudoers.d/plugin_loader"
-sudo = true
-check = false
+src = "millennium/plugins"
+dest = "$XDG_DATA_HOME/millennium/plugins"
 
 [[components]]
 name = "lact"
@@ -91,13 +77,12 @@ category = "gaming"
 default = true
 packages = ["lact"]
 devices = ["desktop"]
+post_install = ["sudo systemctl enable --now lactd"]
+post_deploy = ["sudo systemctl try-reload-or-restart lactd 2>/dev/null || true"]
 [[components.files]]
-src = "gaming/lact/lact.yaml"
+src = "lact/lact.yaml"
 dest = "/etc/lact/config.yaml"
 sudo = true
-[[components.files]]
-src = "gaming/lact/config.yaml"
-dest = "$XDG_CONFIG_HOME/lact/config.yaml"
 
 [[components]]
 name = "retrodeck"
@@ -109,7 +94,6 @@ post_install = [
     "flatpak override --user --talk-name=org.freedesktop.Flatpak net.retrodeck.retrodeck",
 ]
 
-
 [[components]]
 name = "retrodeck-bios"
 category = "gaming"
@@ -119,8 +103,6 @@ packages = ["flatpak"]
 post_install = [
     "mkdir -p $HOME/Games/Retrodeck/Switch",
     "mkdir -p $HOME/Games/Retrodeck/retrodeck/roms/apps",
-]
-post_deploy = [
     "curl -fsSL https://raw.githubusercontent.com/Abdess/retrobios/main/install.sh | sh -s -- --platform retrodeck --dest $HOME/Games/Retrodeck/retrodeck/bios",
 ]
 [[components.files]]

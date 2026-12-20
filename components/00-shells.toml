@@ -5,8 +5,11 @@ name = "caelestia"
 category = "shell"
 environments = ["caelestia"]
 default = true
-packages = ["local:caelestia", "local:caelestia-cli"]
-post_deploy = ["sh \"$WAYSYNC_REPO_DIR/scripts/waysync/restart-desktop-shell\""]
+packages = ["caelestia-shell-git", "caelestia-cli-git"]
+post_deploy = [
+    "systemctl --user daemon-reload",
+    "if systemctl --user is-active --quiet graphical-session.target; then systemctl --user restart desktop-shell.service; fi",
+]
 [[components.files]]
 src = "caelestia"
 dest = "$XDG_CONFIG_HOME/caelestia"
@@ -19,47 +22,14 @@ name = "cykler"
 category = "shell"
 environments = ["cykler"]
 default = true
-packages = ["local:cykler", "local:caelestia-cli"]
-post_deploy = ["sh \"$WAYSYNC_REPO_DIR/scripts/waysync/restart-desktop-shell\""]
+packages = ["local:cykler", "local:cykler-cli"]
+post_deploy = [
+    "systemctl --user daemon-reload",
+    "if systemctl --user is-active --quiet graphical-session.target; then systemctl --user restart desktop-shell.service; fi",
+]
 [[components.files]]
 src = "caelestia"
 dest = "$XDG_CONFIG_HOME/caelestia"
-[[components.files]]
-src = "desktop-shell/desktop-shell.service"
-dest = "$XDG_CONFIG_SERVICE/desktop-shell.service"
-
-[[components]]
-name = "serpantinum"
-category = "shell"
-environments = ["serpantinum"]
-default = true
-packages = ["local:serpantinum"]
-post_deploy = ["sh \"$WAYSYNC_REPO_DIR/scripts/waysync/restart-desktop-shell\""]
-[[components.files]]
-src = "serpantinum"
-dest = "$XDG_CONFIG_HOME/serpantinum"
-[[components.files]]
-src = "desktop-shell/desktop-shell.service"
-dest = "$XDG_CONFIG_SERVICE/desktop-shell.service"
-
-[[components]]
-name = "dms"
-category = "shell"
-environments = ["dms"]
-default = true
-packages = ["dgop-git", "dsearch-git", "dms-shell-git"]
-post_deploy = ["sh \"$WAYSYNC_REPO_DIR/scripts/waysync/restart-desktop-shell\""]
-[[components.files]]
-src = "desktop-shell/desktop-shell.service"
-dest = "$XDG_CONFIG_SERVICE/desktop-shell.service"
-
-[[components]]
-name = "noctalia"
-category = "shell"
-environments = ["noctalia"]
-default = true
-packages = ["noctalia"]
-post_deploy = ["sh \"$WAYSYNC_REPO_DIR/scripts/waysync/restart-desktop-shell\""]
 [[components.files]]
 src = "desktop-shell/desktop-shell.service"
 dest = "$XDG_CONFIG_SERVICE/desktop-shell.service"

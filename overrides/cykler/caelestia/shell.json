@@ -369,17 +369,10 @@
             },
             {
                 "h": 1,
-                "id": "toggle:nightLight",
-                "w": 1,
-                "x": 6,
-                "y": 3
-            },
-            {
-                "h": 1,
                 "id": "toggle:awake",
                 "w": 1,
                 "x": 6,
-                "y": 4
+                "y": 3
             },
             {
                 "h": 1,
@@ -401,6 +394,13 @@
                 "w": 4,
                 "x": 2,
                 "y": 2
+            },
+            {
+                "h": 1,
+                "id": "toggle:nightLight",
+                "w": 1,
+                "x": 6,
+                "y": 4
             }
         ],
         "gridColumns": 12,
@@ -447,7 +447,7 @@
     "general": {
         "apps": {
             "explorer": [
-                "atlas"
+                "nest"
             ],
             "playback": [
                 "celluloid"
@@ -469,7 +469,7 @@
                     "enabled": true,
                     "idleAction": "dpms off",
                     "returnAction": "dpms on",
-                    "timeout": 2700
+                    "timeout": 1500
                 },
                 {
                     "enabled": true,
@@ -501,7 +501,7 @@
             "zen",
             "org.telegram.desktop",
             "SONE",
-            "equibop",
+            "discord",
             "steam",
             "cortana"
         ],
@@ -683,11 +683,18 @@
     "notch": {
         "align": "Center",
         "enabled": true,
-        "keyLockDuration": 1200,
+        "keyLockDuration": 1000,
         "notifApps": [
-            "*"
+            "Cortana",
+            "Antigravity",
+            "Caelestia Connect",
+            "Discord",
+            "Zen Browser",
+            "Telegram"
         ],
-        "privacyDuration": 1500,
+        "notifDuration": 3000,
+        "privacyDuration": 1000,
+        "showDuration": 3000,
         "showOnEmptyWorkspace": true,
         "showWithWindows": false
     },
@@ -861,9 +868,11 @@
                 "decoration:active_opacity": 1,
                 "decoration:blur:enabled": 0,
                 "decoration:fullscreen_opacity": 1,
+                "decoration:glow:enabled": 0,
                 "decoration:inactive_opacity": 1,
                 "decoration:rounding": 0,
                 "decoration:shadow:enabled": 0,
+                "decoration:wobble:enabled": 0,
                 "general:border_size": 1,
                 "general:gaps_in": 0,
                 "general:gaps_out": 0,
