@@ -69,13 +69,15 @@ hl.window_rule({
 
 -- Opaque apps
 tagged_rule(opaque_tag, {
-    "foot",                                   -- Terminal
     "org.quickshell",                         -- Quickshell
     "feh|imv|swappy",                         -- Image viewers
     "krita|gimp|inkscape|darktable",          -- Image editors
     "resolve|kdenlive|shotcut",               -- Video editors
     "blender|godot",                          -- 3D editors
 }, "class")
+
+-- Foot uses its own background alpha (foot.ini); keep text 100% opaque
+hl.window_rule({ match = { class = "foot" }, opacity = "1.0 override" })
 
 
 -- Floating apps
@@ -190,7 +192,7 @@ tagged_rule(float_tag, {
 -------------------------
 -- These have to come after all uses of window tagging. Thank you Hyprland...
 
-create_tag(opaque_tag, { opaque = true })
+create_tag(opaque_tag, { opaque = true, opacity = "1.0 override" })
 create_tag(float_tag, { float = true })
 create_tag(float_50_60_tag, { float = true, size = "(monitor_w*0.5) (monitor_h*0.6)", center = true })
 create_tag(float_60_70_tag, { float = true, size = "(monitor_w*0.6) (monitor_h*0.7)", center = true })

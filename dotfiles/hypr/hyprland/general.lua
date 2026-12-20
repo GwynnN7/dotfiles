@@ -1,10 +1,9 @@
-local vars = require("variables")
+local vars   = require("variables")
 local scheme = require("scheme.current")
 
 hl.config({
     general = {
         layout          = "scrolling",
-
         allow_tearing   = true,
 
         gaps_workspaces = vars.workspaceGaps,
@@ -12,7 +11,7 @@ hl.config({
         gaps_out        = vars.windowGapsOut,
         border_size     = vars.windowBorderSize,
 
-        col             = {
+        col = {
             active_border   = vars.activeWindowBorderColour,
             inactive_border = vars.inactiveWindowBorderColour,
         },
@@ -34,34 +33,8 @@ hl.config({
         wrap_focus               = false,
     },
 
-    input = {
-        kb_layout = "it",
-        kb_variant = "us",
-        kb_options = "lv3:ralt_switch",
-        kb_options = "fkeys:basic_13-24",
-        numlock_by_default = false,
-        repeat_delay       = 250,
-        repeat_rate        = 35,
-        focus_on_close     = 1,
-
-        touchpad           = {
-            natural_scroll       = true,
-            disable_while_typing = vars.touchpadDisableTyping,
-            scroll_factor        = vars.touchpadScrollFactor,
-        },
-    },
-
-    binds = {
-        scroll_event_delay = 0,
-        hide_special_on_workspace_change = true
-    },
-
-    cursor = {
-        hotspot_padding = 1,
-    },
-
     misc = {
-        vrr = 2,
+        vrr                          = 2,
 
         animate_manual_resizes       = false,
         animate_mouse_windowdragging = false,
@@ -99,7 +72,7 @@ hl.config({
             gaps_in                   = 3,
             gaps_out                  = 3,
             text_color                = "rgb(" .. scheme.onPrimary .. ")",
-            col                       = {
+            col = {
                 active          = "rgba(" .. scheme.primary .. "d4)",
                 inactive        = "rgba(" .. scheme.outline .. "d4)",
                 locked_active   = "rgba(" .. scheme.primary .. "d4)",
@@ -109,7 +82,7 @@ hl.config({
     },
 
     debug = {
-        error_position = 1,
+        error_position  = 1,
         suppress_errors = false,
-    }
+    },
 })

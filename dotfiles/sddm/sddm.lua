@@ -30,7 +30,7 @@ hl.config({
 hl.window_rule({
     name  = "sddm",
     match = {
-        class = "^(sddm-greeter)$"
+        class = "^(sddm-greeter(-qt6)?)$"
     },
 
     float = true,

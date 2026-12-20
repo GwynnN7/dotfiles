@@ -8,7 +8,6 @@ return {
     -- Apps
     terminal                   = "foot",
     browser                    = "zen-browser",
-    editor                     = "micro",
     fileExplorer               = "nest",
     audioSettings              = "pwvucontrol",
     launchWrapper              = "app2unit -- ",
@@ -68,7 +67,6 @@ return {
     volumeMax                  = 100,
     cursorTheme                = "sweet-cursors",
     cursorSize                 = 24,
-    sleepGestureCmd            = "systemctl suspend",
     specialWsCloseAny          = true,
 
 

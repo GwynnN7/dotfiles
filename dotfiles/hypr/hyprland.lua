@@ -22,18 +22,26 @@ local function maybe_copy(src, dst)
     input:close()
 end
 
--- Maybe set current colours to defaults
+-- Ensure active color scheme exists
 maybe_copy(hypr .. "/scheme/default.lua", hypr .. "/scheme/current.lua")
 
--- Device-specific monitor rules and workspace preference.
+-- Hardware & environment
 require("hyprland.monitors")
-
--- Configs
 require("hyprland.env")
+
+-- Core WM, plugins, and input
 require("hyprland.general")
 require("hyprland.plugins")
+require("hyprland.input")
+
+-- Look & feel
 require("hyprland.decoration")
-require("hyprland.execs")
+require("hyprland.animations")
 require("hyprland.rules")
+
+-- Bindings & startup
 require("hyprland.keybinds")
-require("hyprland.gaming")
+require("hyprland.execs")
+
+-- Event-driven hooks
+require("hooks.window_rules")
