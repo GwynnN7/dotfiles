@@ -81,9 +81,22 @@ hl.on("window.update_rules", function(win)
     apply_resizer_rules(win)
 end)
 
--- Auto-focus newly opened windows except Steam popups
+-- Keep Steam notification toasts on the active regular workspace if they ever spawn inside a special workspace
 hl.on("window.open", function(win)
-    if win ~= nil and win.class ~= "steam" then
+    if win == nil then return end
+
+    if win.class == "steam" and win.title and win.title:match("^notificationtoasts_") then
+        if win.workspace and win.workspace.special then
+            local mon = hl.get_active_monitor()
+            local active_ws = mon and mon.active_workspace
+            if active_ws then
+                hl.dispatch(hl.dsp.window.move({ window = win, workspace = active_ws, follow = false }))
+            end
+        end
+        return
+    end
+
+    if win.class ~= "steam" then
         hl.dispatch(hl.dsp.focus({ window = win }))
     end
 end)

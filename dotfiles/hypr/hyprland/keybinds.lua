@@ -72,6 +72,7 @@ bind(combine("SHIFT", vars.kbScratchpad), smw.move_to_workspace_silent("special:
 bind(vars.kbSystemMonitorWs, special_ws.toggle("sysmon"))
 bind(vars.kbSpecialWs, special_ws.toggle("music"), flags.hold)
 bind(vars.kbSpecialWs, special_ws.toggle("communication"))
+bind(vars.kbGamingWs, special_ws.toggle("gaming"))
 bind(combine("SHIFT", vars.kbCloseWindow), smw.move_to_workspace("e+0"))
 
 -- Resize & mouse drag
@@ -89,7 +90,43 @@ bind(vars.kbPinWindow, hl.dsp.window.pin())
 bind(vars.kbFullscreen, hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 bind(vars.kbBorderless, hl.dsp.window.fullscreen({ mode = "maximized" }))
 bind(vars.kbCloseWindow, hl.dsp.window.close())
-bind(vars.kbFloating, hl.dsp.window.float())
+
+-- Press: toggle floating/tiled (unpins first if pinned/PiP)
+bind(vars.kbFloating, function()
+    local win = hl.get_active_window()
+    if not win then return end
+
+    if win.floating then
+        if win.pinned then
+            hl.dispatch(hl.dsp.window.pin({ action = "off", window = win }))
+            hl.dispatch(hl.dsp.window.set_prop({ prop = "keep_aspect_ratio", value = "false", window = win }))
+        end
+        hl.dispatch(hl.dsp.window.float({ action = "off", window = win }))
+    else
+        hl.dispatch(hl.dsp.window.float({ action = "on", window = win }))
+    end
+end)
+
+-- Hold: tiled/floating -> PiP (float + resize/move corner + pin); PiP -> tile
+bind(vars.kbFloating, function()
+    local win = hl.get_active_window()
+    if not win then return end
+
+    if win.floating and win.pinned then
+        hl.dispatch(hl.dsp.window.pin({ action = "off", window = win }))
+        hl.dispatch(hl.dsp.window.set_prop({ prop = "keep_aspect_ratio", value = "false", window = win }))
+        hl.dispatch(hl.dsp.window.float({ action = "off", window = win }))
+    else
+        if not win.floating then
+            hl.dispatch(hl.dsp.window.float({ action = "on", window = win }))
+        end
+        local pip = win_utils.move_actions(win) or {}
+        table.insert(pip, hl.dsp.window.pin({ action = "on", window = win }))
+        for _, action in ipairs(pip) do
+            hl.dispatch(action)
+        end
+    end
+end, flags.hold)
 
 bind(vars.kbCenter, function()
     local win = hl.get_active_window()
@@ -105,21 +142,13 @@ end)
 
 bind(vars.kbCenter, function()
     local win = hl.get_active_window()
-    if not win then return end
+    if not win or win.floating then return end
 
-    if win.floating then
-        local pip = win_utils.move_actions(win) or {}
-        table.insert(pip, hl.dsp.window.pin({ action = "on", window = win }))
-        for _, action in ipairs(pip) do
-            hl.dispatch(action)
-        end
-    else
-        hl.config({
-            scrolling = {
-                focus_fit_method = (hl.get_config("scrolling.focus_fit_method") == 0) and 1 or 0,
-            },
-        })
-    end
+    hl.config({
+        scrolling = {
+            focus_fit_method = (hl.get_config("scrolling.focus_fit_method") == 0) and 1 or 0,
+        },
+    })
 end, flags.hold)
 
 -- Applications

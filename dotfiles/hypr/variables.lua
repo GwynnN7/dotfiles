@@ -67,7 +67,6 @@ return {
     volumeMax                  = 100,
     cursorTheme                = "sweet-cursors",
     cursorSize                 = 24,
-    specialWsCloseAny          = true,
 
 
     ------------------
@@ -102,6 +101,7 @@ return {
     -- Special workspace toggles
     kbSystemMonitorWs          = "CTRL + Escape",
     kbSpecialWs                = "SUPER + C",
+    kbGamingWs                 = "SUPER + X",
     kbCloseWindow              = "SUPER + Q",
     kbScratchpad               = "SUPER + Z",
 
@@ -118,7 +118,7 @@ return {
     kbFullscreen               = "SUPER + Return",
     kbBorderless               = "SUPER + F",
     kbFloating                 = "SUPER + G",
-    kbCenter                   = "SUPER + X",
+    kbCenter                   = "SUPER + H",
 
     -- Apps
     kbTerminal                 = "SUPER + T",
@@ -140,8 +140,8 @@ return {
     kbClipboard                = "SUPER + V",
     kbUtils                    = "SUPER + N",
     kbEmoji                    = "SUPER + Period",
-    kbScrollLeft               = "SUPER + H",
-    kbScrollRight              = "SUPER + J",
+    kbScrollLeft               = "SUPER + J",
+    kbScrollRight              = "SUPER + SHIFT + J",
     kbWallpaper                = "SUPER + F4",
 
     -- Submaps

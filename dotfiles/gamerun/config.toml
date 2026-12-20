@@ -47,7 +47,7 @@ on_end = [
 id = "app2unit"
 name = "App2Unit (Systemd Scope)"
 group = "Wrappers"
-description = "Launch the game inside an isolated systemd scope on Hyprland."
+description = "Launch the game inside an isolated systemd scope"
 kind = "toggle"
 priority = 0
 when_session = ["hyprland"]
@@ -62,7 +62,7 @@ global_default = true
 id = "game-performance"
 name = "Game Performance"
 group = "Wrappers"
-description = "Switch to the CPU performance power profile and inhibit screensaver while playing."
+description = "Switch to the CPU performance power profile and inhibit screensaver"
 kind = "toggle"
 priority = 10
 slot = "outer_wrapper"
@@ -73,7 +73,7 @@ global_default = true
 id = "gamescope"
 name = "Gamescope"
 group = "Wrappers"
-description = "Run the game inside Gamescope."
+description = "Run the game inside Gamescope"
 kind = "toggle"
 priority = 10
 cli_flag = "gamescope"
@@ -97,7 +97,7 @@ global_default = false
 id = "goverlay"
 name = "GOverlay"
 group = "Wrappers"
-description = "Run GOverlay's global wrapper script."
+description = "Use GOverlay's bgmod global wrapper"
 kind = "toggle"
 priority = 20
 cli_flag = "goverlay"
@@ -111,10 +111,11 @@ global_default = false
 [[options]]
 id = "overlay"
 name = "Overlay"
-group = "Environment"
-description = "Performance HUD overlay."
+group = "Wrappers"
+description = "Performance HUD overlay"
 kind = "choice"
-priority = 10
+priority = 30
+slot = "inner_wrapper"
 global_default = "mangohud"
 
 [[options.choices]]
@@ -141,9 +142,10 @@ args = ["--mangoapp"]
 id = "nvapi"
 name = "NVAPI"
 group = "Environment"
-description = "Control NVIDIA NVAPI exposure in Proton."
+description = "Control NVIDIA NVAPI exposure in Proton"
 kind = "choice"
 priority = 10
+slot = "env"
 global_default = "unset"
 
 [[options.choices]]
@@ -170,10 +172,11 @@ PROTON_DISABLE_NVAPI = "1"
 id = "wayland"
 name = "Enable Wayland"
 group = "Environment"
-description = "Use Proton's native Wine-Wayland driver instead of XWayland."
+description = "Use Proton's native Wine-Wayland driver"
 kind = "toggle"
-priority = 10
+priority = 20
 cli_flag = "wayland"
+slot = "env"
 global_default = true
 
 [options.on_env]
@@ -186,10 +189,11 @@ PROTON_ENABLE_WAYLAND = "0"
 id = "hdr"
 name = "Enable HDR"
 group = "Environment"
-description = "Enable HDR in Proton/DXVK and inject --hdr-enabled when Gamescope is active."
+description = "Enable HDR in Proton/DXVK and Gamescope"
 kind = "toggle"
-priority = 10
+priority = 30
 cli_flag = "hdr"
+slot = "env"
 global_default = false
 
 [options.on_env]
@@ -207,10 +211,11 @@ args = ["--hdr-enabled"]
 id = "zink"
 name = "Enable Zink"
 group = "Environment"
-description = "Run OpenGL games on top of Vulkan using Mesa's Zink driver."
+description = "Run OpenGL games on top of Vulkan using Mesa's Zink driver"
 kind = "toggle"
-priority = 10
+priority = 40
 cli_flag = "zink"
+slot = "env"
 global_default = false
 
 [options.on_env]
@@ -220,10 +225,11 @@ MESA_LOADER_DRIVER_OVERRIDE = "zink"
 id = "fsr-watermark"
 name = "Enable FSR Watermark"
 group = "Environment"
-description = "Display Proton-CachyOS's FSR4 Indicator."
+description = "Display Proton-CachyOS's FSR4 status indicator"
 kind = "toggle"
-priority = 10
+priority = 50
 cli_flag = "fsr-watermark"
+slot = "env"
 global_default = false
 
 [options.on_env]
@@ -233,9 +239,10 @@ PROTON_FSR4_INDICATOR = "1"
 id = "latency"
 name = "Latency Layer"
 group = "Environment"
-description = "Low-latency frame pacing mode."
+description = "Select the low-latency frame pacing mode"
 kind = "choice"
-priority = 10
+priority = 60
+slot = "env"
 global_default = "default"
 
 [[options.choices]]
@@ -273,13 +280,14 @@ LOW_LATENCY_LAYER = "1"
 
 [presets.default]
 name = "Default"
-description = "Generic Preset"
+description = "Preset that works for almost every game"
 custom_outer_wrappers = []
 custom_inner_wrappers = []
 custom_game_args = []
 
 [presets.tools]
 name = "Tools"
+description = "Preset for tools that don't require Proton or game optimizations"
 custom_outer_wrappers = []
 custom_inner_wrappers = []
 custom_game_args = []
@@ -287,6 +295,15 @@ custom_game_args = []
 [presets.tools.overrides]
 overlay = "disabled"
 wayland = false
+
+[presets.tools.hooks]
+enabled = false
+
+[games."steam:314650"]
+name = "SpaceEngine"
+custom_outer_wrappers = []
+custom_inner_wrappers = []
+custom_game_args = []
 
 [games."steam:314650".overrides]
 zink = true

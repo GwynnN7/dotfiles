@@ -107,6 +107,21 @@
                 "move": true
             }
         },
+        "gaming": {
+            "steam": {
+                "enable": true,
+                "match": [
+                    {
+                        "class": "steam",
+                        "title": "Steam"
+                    }
+                ],
+                "command": [
+                    "steam"
+                ],
+                "move": true
+            }
+        },
         "sysmon": {
             "btop": {
                 "enable": true,

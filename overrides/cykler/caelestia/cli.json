@@ -99,6 +99,21 @@
                 "move": true
             }
         },
+        "gaming": {
+            "steam": {
+                "enable": true,
+                "match": [
+                    {
+                        "class": "steam",
+                        "title": "Steam"
+                    }
+                ],
+                "command": [
+                    "steam"
+                ],
+                "move": true
+            }
+        },
         "sysmon": {
             "btop": {
                 "enable": true,
@@ -120,6 +135,28 @@
                     "fish",
                     "-C",
                     "exec btop"
+                ]
+            },
+            "nvtop": {
+                "enable": false,
+                "match": [
+                    {
+                        "class": "nvtop",
+                        "title": "nvtop",
+                        "workspace": {
+                            "name": "special:sysmon"
+                        }
+                    }
+                ],
+                "command": [
+                    "foot",
+                    "-a",
+                    "nvtop",
+                    "-T",
+                    "nvtop",
+                    "fish",
+                    "-C",
+                    "exec nvtop"
                 ]
             }
         }

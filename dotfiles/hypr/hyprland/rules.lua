@@ -33,6 +33,7 @@ local xwl_popup_tag = "xwl_popup"
 local system_monitor_tag = "system_monitor"
 local music_player_tag = "music_player"
 local communication_app_tag = "communication_app"
+local gaming_app_tag = "gaming_app"
 
 
 ----------------------
@@ -143,7 +144,7 @@ tagged_rule(game_tag, {
 -- Xwayland popups
 tagged_rule(xwl_popup_tag, {
     { xwayland = true, title = "win[0-9]+" },
-    { xwayland = true, title = "",         class = "", initial_title = "", initial_class = "" }
+    { xwayland = true, title = "^$", class = "^$", initial_title = "^$", initial_class = "^$" }
 })
 
 
@@ -171,8 +172,21 @@ tagged_rule(communication_app_tag, {
 -----------------------
 
 -- Steam
+tagged_rule(gaming_app_tag, { { class = "steam", title = "^Steam$" } })
 tagged_rule(float_tag, { { class = "steam", title = "Friends List" } })
-tagged_rule(xwl_popup_tag, { { class = "steam", title = "" } })
+tagged_rule(xwl_popup_tag, { { class = "steam", title = "^$" } })
+
+-- Steam notification toasts: float on whichever workspace is active without stealing focus or opening special:gaming
+hl.window_rule({
+    match            = { class = "steam", title = "^notificationtoasts_.*$" },
+    float            = true,
+    pin              = true,
+    no_initial_focus = true,
+    no_focus         = true,
+    no_dim           = true,
+    suppress_event   = "activate activatefocus",
+    workspace        = "unset",
+})
 
 -- Ueberzugpp
 hl.window_rule({ match = { class = "ueberzugpp_.*" }, float = true, no_initial_focus = true })
@@ -209,6 +223,7 @@ create_tag(xwl_popup_tag, {
 create_tag(system_monitor_tag, { workspace = "special:sysmon" })
 create_tag(music_player_tag, { workspace = "special:music" })
 create_tag(communication_app_tag, { workspace = "special:communication" })
+create_tag(gaming_app_tag, { workspace = "special:gaming silent" })
 
 
 -------------------------

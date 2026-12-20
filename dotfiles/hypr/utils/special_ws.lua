@@ -1,13 +1,20 @@
 local home       = os.getenv("HOME")
 local config_dir = os.getenv("XDG_CONFIG_HOME") or (home .. "/.config")
 local json       = require("utils.json")
-local vars       = require("variables")
 
 local function default_config()
     return {
         communication = {
             discord  = { enable = false, match = { { class = "equibop" } }, command = { "equibop" }, move = true },
             telegram = { enable = true, match = { { class = "org.telegram.desktop" } }, command = { "Telegram" }, move = true },
+        },
+        gaming = {
+            steam = {
+                enable  = true,
+                match   = { { class = "steam", title = "Steam" } },
+                command = { "steam" },
+                move    = true,
+            },
         },
         music = {
             spotify = {
@@ -152,11 +159,13 @@ local function toggle(special_workspace)
     return function()
         local active_workspace = hl.get_active_special_workspace()
 
-        -- Generic special workspace toggle: close if any is open (if configured), or toggle "special"
+        -- Generic special workspace toggle: switch directly to "special" from any other
+        -- special workspace, or close it if already active.
         if special_workspace == "specialws" then
-            local close_any = vars.specialWsCloseAny == nil or vars.specialWsCloseAny
-            local target = close_any and active_workspace and active_workspace.name:gsub("^special:", "") or "special"
-            return hl.dispatch(hl.dsp.workspace.toggle_special(target))
+            if active_workspace and active_workspace.name == "special:special" then
+                return hl.dispatch(hl.dsp.workspace.toggle_special("special"))
+            end
+            return hl.dispatch(hl.dsp.focus({ workspace = "special:special" }))
         end
 
         -- Bind same-key workspaces together
