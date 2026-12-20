@@ -88,10 +88,20 @@ environments = ["caelestia", "cykler"]
 default = false
 packages = ["local:caelestia-connect", "local:hypr-kdeconnect"]
 post_install = [
+    "sudo udevadm control --reload-rules && sudo udevadm trigger --subsystem-match=misc --sysname-match=uinput",
+    "sudo modprobe v4l2loopback 2>/dev/null || true",
     "systemctl --user daemon-reload",
     "systemctl --user stop hypr-kdeconnect-portal.service 2>/dev/null || true",
     "systemctl --user restart xdg-desktop-portal",
-    "sudo caelestia-connect-integrate --shell /etc/xdg/quickshell/caelestia/",
+    "systemctl --user enable caelestia-connectd.service",
+    "if systemctl --user is-active --quiet graphical-session.target; then systemctl --user restart caelestia-connectd.service desktop-shell.service; fi",
+]
+post_reinstall = [
+    "systemctl --user daemon-reload",
+    "systemctl --user stop hypr-kdeconnect-portal.service 2>/dev/null || true",
+    "systemctl --user restart xdg-desktop-portal",
+    "systemctl --user enable caelestia-connectd.service",
+    "if systemctl --user is-active --quiet graphical-session.target; then systemctl --user restart caelestia-connectd.service desktop-shell.service; fi",
 ]
 
 [[components]]

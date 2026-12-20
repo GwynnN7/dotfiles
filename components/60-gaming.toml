@@ -90,11 +90,11 @@ category = "gaming"
 default = false
 packages = ["flatpak"]
 post_install = [
-    "flatpak install --user --or-update -y flathub net.retrodeck.retrodeck",
+    "flatpak install --or-update -y flathub net.retrodeck.retrodeck",
     "flatpak override --user --talk-name=org.freedesktop.Flatpak net.retrodeck.retrodeck",
 ]
 post_reinstall = [
-    "flatpak install --user --reinstall -y flathub net.retrodeck.retrodeck",
+    "flatpak install --reinstall -y flathub net.retrodeck.retrodeck",
     "flatpak override --user --talk-name=org.freedesktop.Flatpak net.retrodeck.retrodeck",
 ]
 

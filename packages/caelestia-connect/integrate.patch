@@ -13,7 +13,7 @@ index 12db898..e6febcf 100755
      if args.uninstall:
          patched = {path: strip_blocks(path.read_text()) for path in (status, content, bluetooth)}
 diff --git a/caelestia/services/KdeConnect.qml b/caelestia/services/KdeConnect.qml
-index b8db380..11bf8d6 100644
+index c9e35d1..6a7b18a 100644
 --- a/caelestia/services/KdeConnect.qml
 +++ b/caelestia/services/KdeConnect.qml
 @@ -27,7 +27,7 @@ Singleton {
