@@ -261,17 +261,10 @@ function mapCaelestiaPalette(colours) {
   };
 }
 
-function applyLiveStyle(vars) {
-  const css = `:root:root:root{${Object.entries(vars).map(([k, v]) => `${k}:${v} !important`).join(";")}}`;
-  let el = document.getElementById("se-caelestia-live");
-  if (!el) {
-    el = document.createElement("style");
-    el.id = "se-caelestia-live";
-    (document.head || document.documentElement).appendChild(el);
-  }
-  if (el.textContent !== css) {
-    el.textContent = css;
-  }
+function clearLegacyLiveStyle() {
+  try {
+    document.getElementById("se-caelestia-live")?.remove();
+  } catch {}
 }
 
 function notifySettingsChanged(prev, next) {
@@ -314,10 +307,24 @@ function applyDotfilesSettings() {
 }
 
 let lastSchemeHash = null;
+let syncingPalette = false;
 
 async function syncCaelestiaPalette() {
+  if (syncingPalette) return;
+  syncingPalette = true;
   try {
     if (location.hostname !== "steamloopback.host") return;
+    clearLegacyLiveStyle();
+
+    const currentRaw = localStorage.getItem("se-settings");
+    const current = currentRaw ? JSON.parse(currentRaw) : null;
+    if (current?.values?.palette !== "custom") {
+      // Respect any built-in preset (including default "enhanced", where palette is omitted).
+      // Reset lastSchemeHash so switching back to "custom" re-applies Caelestia immediately.
+      lastSchemeHash = null;
+      return;
+    }
+
     if (typeof Millennium?.callServerMethod !== "function") return;
 
     const raw = await Millennium.callServerMethod(pluginName, "get_caelestia_scheme", {});
@@ -329,38 +336,42 @@ async function syncCaelestiaPalette() {
     const scheme = JSON.parse(raw);
     if (!scheme || typeof scheme.colours !== "object") return;
 
-    const currentRaw = localStorage.getItem("se-settings");
-    const current = currentRaw ? JSON.parse(currentRaw) : null;
-    if (current?.values?.palette && current.values.palette !== "custom") {
-      // Respect user switching away from the custom palette preset.
-      lastSchemeHash = schemeHash;
+    // Re-read after the async IPC call in case the user switched presets while waiting.
+    const latestRaw = localStorage.getItem("se-settings");
+    const latest = latestRaw ? JSON.parse(latestRaw) : null;
+    if (!latest || typeof latest !== "object" || latest.values?.palette !== "custom") {
+      lastSchemeHash = null;
       return;
     }
 
     const mapped = mapCaelestiaPalette(scheme.colours);
-    applyLiveStyle(mapped.vars);
+    latest.values = latest.values || {};
+    latest.values.palette = "custom";
+    latest.values["palette-custom"] = mapped.custom;
+    latest.vars = { ...(latest.vars || {}), ...mapped.vars };
 
-    if (current && typeof current === "object") {
-      current.values = current.values || {};
-      current.values.palette = "custom";
-      current.values["palette-custom"] = mapped.custom;
-      current.vars = { ...(current.vars || {}), ...mapped.vars };
-
-      const updatedRaw = JSON.stringify(current);
-      if (updatedRaw !== currentRaw) {
-        localStorage.setItem("se-settings", updatedRaw);
-        notifySettingsChanged(currentRaw, updatedRaw);
-      }
+    const updatedRaw = JSON.stringify(latest);
+    if (updatedRaw !== latestRaw) {
+      localStorage.setItem("se-settings", updatedRaw);
+      notifySettingsChanged(latestRaw, updatedRaw);
     }
 
     lastSchemeHash = schemeHash;
   } catch (err) {
     console.warn(`[${pluginName}] failed to sync Caelestia palette:`, err);
+  } finally {
+    syncingPalette = false;
   }
 }
 
 (window.PLUGIN_LIST ||= {})[pluginName] ||= {};
+clearLegacyLiveStyle();
 applyDotfilesSettings();
 syncCaelestiaPalette();
 window.addEventListener("focus", syncCaelestiaPalette);
-setInterval(syncCaelestiaPalette, 3000);
+window.addEventListener("storage", (e) => {
+  if (e.key === "se-settings" || e.key === null) {
+    syncCaelestiaPalette();
+  }
+});
+setInterval(syncCaelestiaPalette, 2000);

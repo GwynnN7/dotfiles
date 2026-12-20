@@ -31,8 +31,7 @@
         "enableCava": true,
         "iconTheme": "Papirus-Dark",
         "iconThemeLight": "Papirus-Light",
-        "iconThemeDark": "Papirus-Dark",
-        "postHook": "if [ -f \"${XDG_STATE_HOME:-$HOME/.local/state}/caelestia/theme/steam-enhanced.css\" ] && [ -d \"${XDG_CONFIG_HOME:-$HOME/.config}/millennium\" ]; then cp \"${XDG_STATE_HOME:-$HOME/.local/state}/caelestia/theme/steam-enhanced.css\" \"${XDG_CONFIG_HOME:-$HOME/.config}/millennium/quick.css\"; fi"
+        "iconThemeDark": "Papirus-Dark"
     },
     "toggles": {
         "communication": {

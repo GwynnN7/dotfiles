@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/SteamClientHomebrew/Millennium/main/src/sys/plugin-schema.json",
   "name": "dotfiles-sync",
   "common_name": "Dotfiles Sync",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Seeds Steam-Enhanced and plugin localStorage settings from Waysync dotfiles and syncs Steam-Enhanced colors live with Caelestia.",
   "backendType": "lua"
 }
