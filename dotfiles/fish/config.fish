@@ -7,6 +7,12 @@ if not functions -q fish_greeting
     end
 end
 
+function sudogui --description "Run a Qt GUI app with sudo on X11/XWayland"
+    xhost +SI:localuser:root >/dev/null
+    sudo env DISPLAY=$DISPLAY XAUTHORITY=$XAUTHORITY QT_QPA_PLATFORM=xcb $argv
+    xhost -SI:localuser:root >/dev/null
+end
+
 function y
 	set tmp (mktemp -t "yazi-cwd.XXXXXX")
 	command yazi $argv --cwd-file="$tmp"
