@@ -8,7 +8,7 @@
     "theme": {
         "enableTerm": true,
         "enableHypr": true,
-        "enableDiscord": true,
+        "enableDiscord": false,
         "enableSpicetify": false,
         "enablePandora": false,
         "enableFuzzel": true,
@@ -21,22 +21,22 @@
         "enableChromium": true,
         "enableZed": false,
         "enableCava": true,
-        "iconTheme": "Papirus-Dark",
-        "iconThemeLight": "Papirus-Light",
-        "iconThemeDark": "Papirus-Dark",
-        "postHook": "echo $SCHEME_NAME $SCHEME_FLAVOUR $SCHEME_MODE $SCHEME_VARIANT $SCHEME_COLOURS"
+        "iconTheme": "Nest",
+        "iconThemeLight": "Nest",
+        "iconThemeDark": "Nest",
+        "postHook": "if [ -f \"${XDG_STATE_HOME:-$HOME/.local/state}/caelestia/theme/steam-enhanced.css\" ] && [ -d \"${XDG_CONFIG_HOME:-$HOME/.config}/millennium\" ]; then cp \"${XDG_STATE_HOME:-$HOME/.local/state}/caelestia/theme/steam-enhanced.css\" \"${XDG_CONFIG_HOME:-$HOME/.config}/millennium/quick.css\"; fi"
     },
     "toggles": {
         "communication": {
             "discord": {
-                "enable": false,
+                "enable": true,
                 "match": [
                     {
-                        "class": "equibop"
+                        "class": "discord"
                     }
                 ],
                 "command": [
-                    "equibop"
+                    "discord"
                 ],
                 "move": true
             },
