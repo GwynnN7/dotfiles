@@ -1,11 +1,21 @@
 # AI
 
 [[components]]
+name = "rocm"
+category = "ai"
+default = true
+packages = [
+    "local:rocm",
+]
+devices = ["desktop"]
+
+[[components]]
 name = "chatgpt"
 category = "ai"
 default = false
 packages = [
-    "chatgpt-desktop-bin",
+    "chatgpt-desktop",
+    "openai-codex",
 ]
 
 [[components]]
@@ -14,14 +24,16 @@ category = "ai"
 default = false
 packages = [
     "claude-desktop",
+    "claude-code",
 ]
 
 [[components]]
-name = "lmstudio"
+name = "antigravity"
 category = "ai"
 default = false
 packages = [
-    "lmstudio-bin",
+    "antigravity",
+    "antigravity-cli",
 ]
 
 [[components]]
@@ -33,65 +45,9 @@ packages = [
 ]
 
 [[components]]
-name = "rocm"
+name = "lmstudio"
 category = "ai"
 default = false
 packages = [
-    "vulkan-radeon", "vulkan-icd-loader", "vulkan-headers", "vulkan-tools", "shaderc", "spirv-headers", "spirv-tools", "python", "python-pip", "ccache"
+    "lmstudio-bin",
 ]
-post_install = ["sh \"$WAYSYNC_REPO_DIR/scripts/ai/ai-install\" rocm"]
-[[components.files]]
-src = "ai/ai"
-dest = "/usr/local/bin/ai"
-sudo=true
-
-[[components]]
-name = "models"
-category = "ai"
-default = false
-post_install = ["sh \"$WAYSYNC_REPO_DIR/scripts/ai/ai-install\" models"]
-
-[[components]]
-name = "stable-diffusion"
-category = "ai"
-default = false
-packages = [
-    "nodejs", "pnpm"
-]
-post_install = ["sh \"$WAYSYNC_REPO_DIR/scripts/ai/ai-install\" sdcpp"]
-
-[[components]]
-name = "comfyui"
-category = "ai"
-default = false
-packages = [
-     "python", "python-pip", "ccache"
-]
-post_install = ["sh \"$WAYSYNC_REPO_DIR/scripts/ai/ai-install\" comfyui"]
-
-[[components]]
-name = "llamacpp"
-category = "ai"
-default = false
-packages = [
-    "vulkan-radeon", "vulkan-icd-loader", "vulkan-headers", "vulkan-tools"
-]
-post_install = ["sh \"$WAYSYNC_REPO_DIR/scripts/ai/ai-install\" llamacpp"]
-
-[[components]]
-name = "llamacpp-hip"
-category = "ai"
-default = false
-packages = [
-    "shaderc", "spirv-headers", "spirv-tools"
-]
-post_install = ["sh \"$WAYSYNC_REPO_DIR/scripts/ai/ai-install\" llamacpp-hip"]
-
-[[components]]
-name = "transcribe-cpp"
-category = "ai"
-default = false
-packages = [
-    "ffmpeg"
-]
-post_install = ["sh \"$WAYSYNC_REPO_DIR/scripts/ai/ai-install\" whisp"]

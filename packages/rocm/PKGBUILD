@@ -1,0 +1,66 @@
+# Maintainer: GwynnN7
+_rocm_arch='gfx103X'
+pkgname=rocm-therock-gfx103x-bin
+pkgver=10.1.0
+pkgrel=1
+pkgdesc="AMD ROCm (TheRock) standalone distribution for ${_rocm_arch} GPUs"
+arch=('x86_64')
+url='https://github.com/ROCm/TheRock'
+license=('Apache-2.0 WITH LLVM-exception' 'MIT')
+depends=(
+    'vulkan-radeon',
+    'vulkan-icd-loader',
+    'vulkan-headers',
+    'vulkan-tools',
+    'shaderc',
+    'spirv-headers',
+    'spirv-tools',
+    'python',
+    'python-pip',
+    'ccache')
+provides=('rocm-therock')
+conflicts=('rocm-therock')
+options=('!strip' '!debug' 'staticlibs' '!emptydirs')
+
+_tarball="therock-dist-linux-${_rocm_arch}-all-${pkgver}.tar.gz"
+source=("https://stable.repo.amd.com/rocm/core/tarball/${_tarball}")
+noextract=("${_tarball}")
+# Run `updpkgsums` to pin the real checksum after downloading the tarball.
+sha256sums=('SKIP')
+
+package() {
+    local install_root="/opt/therock/${pkgver}"
+
+    install -d "${pkgdir}${install_root}"
+    tar -xzf "${srcdir}/${_tarball}" -C "${pkgdir}${install_root}" --no-same-owner
+
+    if [[ ! -x "${pkgdir}${install_root}/bin/hipcc" || ! -x "${pkgdir}${install_root}/bin/rocminfo" ]]; then
+        echo "Error: unexpected TheRock archive layout in ${pkgdir}${install_root}" >&2
+        return 1
+    fi
+
+    ln -s "${pkgver}" "${pkgdir}/opt/therock/current"
+
+    install -Dm644 /dev/stdin "${pkgdir}/usr/lib/environment.d/90-therock.conf" <<EOF
+ROCM_PATH=${install_root}
+ROCM_HOME=${install_root}
+HIP_PATH=${install_root}
+EOF
+
+    install -Dm644 /dev/stdin "${pkgdir}/etc/profile.d/therock.sh" <<EOF
+export ROCM_PATH='${install_root}'
+export ROCM_HOME='${install_root}'
+export HIP_PATH='${install_root}'
+case ":\${PATH}:" in
+    *":\${ROCM_PATH}/bin:"*) ;;
+    *) export PATH="\${ROCM_PATH}/bin:\${PATH}" ;;
+esac
+EOF
+
+    install -Dm644 /dev/stdin "${pkgdir}/usr/share/fish/vendor_conf.d/therock.fish" <<EOF
+fish_add_path -g '${install_root}/bin'
+set -gx ROCM_PATH '${install_root}'
+set -gx ROCM_HOME '${install_root}'
+set -gx HIP_PATH '${install_root}'
+EOF
+}
