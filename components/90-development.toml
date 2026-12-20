@@ -34,4 +34,5 @@ name = "android-studio"
 category = "development"
 default = false
 packages = ["flatpak"]
-post_install = ["flatpak install -y flathub com.google.AndroidStudio"]
+post_install = ["flatpak install --or-update -y flathub com.google.AndroidStudio"]
+post_reinstall = ["flatpak install --reinstall -y flathub com.google.AndroidStudio"]

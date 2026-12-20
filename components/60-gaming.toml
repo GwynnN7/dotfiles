@@ -90,7 +90,11 @@ category = "gaming"
 default = false
 packages = ["flatpak"]
 post_install = [
-    "flatpak install --user -y net.retrodeck.retrodeck",
+    "flatpak install --user --or-update -y flathub net.retrodeck.retrodeck",
+    "flatpak override --user --talk-name=org.freedesktop.Flatpak net.retrodeck.retrodeck",
+]
+post_reinstall = [
+    "flatpak install --user --reinstall -y flathub net.retrodeck.retrodeck",
     "flatpak override --user --talk-name=org.freedesktop.Flatpak net.retrodeck.retrodeck",
 ]
 
@@ -101,6 +105,11 @@ default = false
 ask = true
 packages = ["flatpak"]
 post_install = [
+    "mkdir -p $HOME/Games/Retrodeck/Switch",
+    "mkdir -p $HOME/Games/Retrodeck/retrodeck/roms/apps",
+    "curl -fsSL https://raw.githubusercontent.com/Abdess/retrobios/main/install.sh | sh -s -- --platform retrodeck --dest $HOME/Games/Retrodeck/retrodeck/bios",
+]
+post_reinstall = [
     "mkdir -p $HOME/Games/Retrodeck/Switch",
     "mkdir -p $HOME/Games/Retrodeck/retrodeck/roms/apps",
     "curl -fsSL https://raw.githubusercontent.com/Abdess/retrobios/main/install.sh | sh -s -- --platform retrodeck --dest $HOME/Games/Retrodeck/retrodeck/bios",
