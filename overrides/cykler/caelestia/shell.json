@@ -321,6 +321,32 @@
             "maxWindowIcons": 4,
             "occupiedBg": false,
             "shown": 4,
+            "specialWorkspaceIcons": [
+                {
+                    "icon": "star",
+                    "name": "special"
+                },
+                {
+                    "icon": "forum",
+                    "name": "communication"
+                },
+                {
+                    "icon": "music_cast",
+                    "name": "music"
+                },
+                {
+                    "icon": "checklist",
+                    "name": "todo"
+                },
+                {
+                    "icon": "monitor_heart",
+                    "name": "sysmon"
+                },
+                {
+                    "icon": "sports_esports",
+                    "name": "gaming"
+                }
+            ],
             "windowActions": true
         }
     },
