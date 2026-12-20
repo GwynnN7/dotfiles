@@ -8,15 +8,15 @@ arch=('x86_64')
 url='https://github.com/ROCm/TheRock'
 license=('Apache-2.0 WITH LLVM-exception' 'MIT')
 depends=(
-    'vulkan-radeon',
-    'vulkan-icd-loader',
-    'vulkan-headers',
-    'vulkan-tools',
-    'shaderc',
-    'spirv-headers',
-    'spirv-tools',
-    'python',
-    'python-pip',
+    'vulkan-radeon'
+    'vulkan-icd-loader'
+    'vulkan-headers'
+    'vulkan-tools'
+    'shaderc'
+    'spirv-headers'
+    'spirv-tools'
+    'python'
+    'python-pip'
     'ccache')
 provides=('rocm-therock')
 conflicts=('rocm-therock')
