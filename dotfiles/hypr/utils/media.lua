@@ -63,7 +63,7 @@ local function volume(direction)
 
             hl.exec_cmd(string.format("pactl set-sink-input-volume %s %d%%", target_id, new_vol))
             hl.exec_cmd(string.format(
-                'command -v caelestia >/dev/null 2>&1 && caelestia shell toaster info "Media Player" "%s Volume %d%%" music_note',
+                'command -v caelestia >/dev/null 2>&1 && caelestia shell ipc toaster info "Media Player" "%s Volume %d%%" music_note',
                 display_name, new_vol
             ))
         else

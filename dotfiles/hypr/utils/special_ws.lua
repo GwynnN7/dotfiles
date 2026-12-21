@@ -108,7 +108,12 @@ end
 local function load_toggle_config()
     local config = default_config()
 
-    local user_file = io.open(config_dir .. "/caelestia/cli.json", "r")
+    local config_file = config_dir .. "/caelestia/config.json"
+    local user_file = io.open(config_file, "r")
+    if not user_file then
+        config_file = config_dir .. "/caelestia/cli.json"
+        user_file = io.open(config_file, "r")
+    end
     if not user_file then
         return config
     end
@@ -121,8 +126,8 @@ local function load_toggle_config()
         merge(config, conf_or_error.toggles or {})
     else
         local reason = recognized and "Expected a JSON object" or tostring(conf_or_error):gsub("^.-:%d+: ", "")
-        hl.exec_cmd("command -v caelestia >/dev/null 2>&1 && caelestia shell toaster error " ..
-            shell_join({ "Failed to parse CLI config", reason }) .. " error")
+        hl.exec_cmd("command -v caelestia >/dev/null 2>&1 && caelestia shell ipc toaster error " ..
+            shell_join({ "Failed to parse " .. config_file:match("[^/]+$"), reason }) .. " error")
     end
 
     return config

@@ -32,9 +32,9 @@ end
 bind(vars.kbScreenshot, hl.dsp.exec_cmd("caelestia screenshot"), flags.locked)
 bind(vars.kbScreenshotFreeze, hl.dsp.global("caelestia:screenshotFreeze"))
 bind(vars.kbScreenshotRegion, hl.dsp.global("caelestia:screenshot"))
-bind(vars.kbRecord, hl.dsp.exec_cmd("caelestia record"))
-bind(vars.kbRecordSound, hl.dsp.exec_cmd("caelestia record -s"))
-bind(vars.kbRecordRegion, hl.dsp.exec_cmd("caelestia record -r"))
+bind(vars.kbRecord, hl.dsp.exec_cmd("caelestia record toggle screen"))
+bind(vars.kbRecordSound, hl.dsp.exec_cmd("caelestia record toggle screen -s"))
+bind(vars.kbRecordRegion, hl.dsp.exec_cmd("caelestia record toggle region"))
 bind(vars.kbColorPicker, hl.dsp.exec_cmd("hyprpicker -a"))
 
 -- Utils
@@ -43,7 +43,7 @@ bind(vars.kbEmoji, hl.dsp.global("caelestia:emoji"))
 bind(vars.kbUtils, hl.dsp.global("caelestia:utilities"))
 bind(vars.kbScrollLeft, hl.dsp.global("caelestia:notifPopoutOpenOrNextTab"))
 bind(vars.kbScrollRight, hl.dsp.global("caelestia:notifPopoutClose"))
-bind(vars.kbWallpaper, hl.dsp.exec_cmd("caelestia wallpaper -r"))
+bind(vars.kbWallpaper, hl.dsp.exec_cmd("caelestia wallpaper random"))
 
 -- Brightness
 bind("XF86MonBrightnessUp", hl.dsp.global("caelestia:brightnessUp"), flags.locked)

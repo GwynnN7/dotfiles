@@ -1,37 +1,62 @@
 _pkgname='cykler-shell'
 pkgname="${_pkgname}-git"
-pkgver=0.0.0.r3891.6d599ef
+pkgver=0.5.0.r301.g49cb23c
 pkgrel=1
 pkgdesc='Personal Caelestia shell fork with additional features'
 arch=('x86_64')
 url='https://github.com/cykler-caelestia/shell'
 license=('GPL-3.0-only')
-depends=('quickshell-git' 'qt6-m3shapes-git'
-         'ddcutil' 'brightnessctl' 'libpipewire' 'libqalculate'
-         'networkmanager' 'lm_sensors' 'aubio' 
-         'taglib' 'power-profiles-daemon'
-         'qt6-base' 'qt6-declarative' 'qt6-imageformats' 'qt6-multimedia'
-         'swappy' 'fish' 'grim' 'slurp')
-makedepends=('git' 'cmake' 'ninja' 'qt6-shadertools')
+depends=(
+  'caelestia-lib'
+  'quickshell-git'
+  'qt6-m3shapes-git'
+  'libcava'
+  'app2unit'
+  'ddcutil'
+  'brightnessctl'
+  'libpipewire'
+  'libqalculate'
+  'networkmanager'
+  'lm_sensors'
+  'aubio'
+  'taglib'
+  'power-profiles-daemon'
+  'qt6-base'
+  'qt6-declarative'
+  'qt6-imageformats'
+  'qt6-multimedia'
+  'qt6-wayland'
+  'gettext'
+  'ttf-material-symbols-variable'
+  'swappy'
+  'fish'
+  'grim'
+  'slurp'
+)
+makedepends=('git' 'cmake' 'ninja' 'pkgconf' 'qt6-shadertools')
 provides=($_pkgname 'caelestia-shell' 'caelestia-shell-git' 'midnight-shell' 'midnight-shell-git')
 conflicts=($_pkgname 'caelestia-shell' 'caelestia-shell-git' 'midnight-shell' 'midnight-shell-git')
 source=(
-    "$pkgname::git+$url.git"
-    "shell.patch"
+  "$pkgname::git+$url.git"
+  "shell.patch"
 )
 sha256sums=(
-    'SKIP'
-    'SKIP'
+  'SKIP'
+  'SKIP'
 )
 
 prepare() {
-    cd "${srcdir}/${pkgname}"
-    patch -Np1 -i "${srcdir}/shell.patch"
+  cd "${srcdir}/${pkgname}"
+  patch -Np1 -i "${srcdir}/shell.patch"
 }
 
 pkgver() {
   cd "${srcdir}/${pkgname}"
-  printf '0.0.0.r%s.%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+  if git describe --long --tags --abbrev=7 >/dev/null 2>&1; then
+    git describe --long --tags --abbrev=7 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+  else
+    printf '0.0.0.r%s.%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+  fi
 }
 
 build() {
@@ -45,6 +70,7 @@ build() {
   cmake -B build -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/ \
+    -DDISTRIBUTOR=cykler-caelestia \
     "${version_args[@]}"
   cmake --build build
 }

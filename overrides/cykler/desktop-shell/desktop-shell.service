@@ -8,7 +8,7 @@ Requisite=graphical-session.target
 [Service]
 Type=simple
 Slice=session-graphical.slice
-ExecStart=/usr/bin/caelestia shell
+ExecStart=/usr/bin/caelestia shell start
 Restart=on-failure
 RestartSec=1
 

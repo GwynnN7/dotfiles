@@ -1,0 +1,57 @@
+_pkgname='cykler-lib'
+pkgname="${_pkgname}-git"
+pkgver=0.1.0.r1.g4d7f097
+pkgrel=1
+pkgdesc='Shared C++ library for the cykler-caelestia shell and CLI'
+arch=('x86_64')
+url='https://github.com/cykler-caelestia/lib'
+license=('GPL-3.0-only')
+depends=(
+  'qt6-base'
+  'qt6-declarative'
+  'qt6-wayland'
+  'ffmpeg'
+  'wayland'
+  'pacman'
+  'dart-sass'
+  'dconf'
+  'gpu-screen-recorder'
+)
+makedepends=('git' 'cmake' 'ninja' 'pkgconf' 'wayland-protocols' 'tomlplusplus')
+provides=("$_pkgname" 'caelestia-lib' 'caelestia-lib-git')
+conflicts=("$_pkgname" 'caelestia-lib' 'caelestia-lib-git')
+source=("$pkgname::git+$url.git")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "${srcdir}/${pkgname}"
+  git describe --long --tags --abbrev=7 | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+}
+
+build() {
+  cd "${srcdir}/${pkgname}"
+
+  local version_args=()
+  if ! git describe --tags --abbrev=0 >/dev/null 2>&1; then
+    version_args+=(-DVERSION=0.0.0)
+  fi
+
+  cmake -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DDISTRIBUTOR=cykler-caelestia \
+    "${version_args[@]}"
+  cmake --build build
+}
+
+package() {
+  cd "${srcdir}/${pkgname}"
+  DESTDIR="${pkgdir}" cmake --install build
+  if [ -d "${pkgdir}/etc/sudoers.d" ]; then
+    chmod 750 "${pkgdir}/etc/sudoers.d"
+  fi
+  if [ -f "${pkgdir}/etc/sudoers.d/caelestia-theming" ]; then
+    chmod 440 "${pkgdir}/etc/sudoers.d/caelestia-theming"
+  fi
+  install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${_pkgname}/LICENSE"
+}

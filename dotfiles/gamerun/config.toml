@@ -13,13 +13,15 @@ end_delay_ms = 2500
 command_timeout_ms = 3000
 on_start = [
     "lact cli profile set Gaming",
-    "caelestia shell gameMode enable",
+    "caelestia shell ipc gameMode enable",
+    "caelestia shell ipc idleInhibitor setMode 2",
     "sudo /usr/bin/scxctl switch --sched lavd",
     "echo 'Game Started' | cortana notify",
 ]
 on_end = [
     "lact cli profile set Default",
-    "caelestia shell gameMode disable",
+    "caelestia shell ipc gameMode disable",
+    "caelestia shell ipc idleInhibitor setMode 0",
     "sudo /usr/bin/scxctl restore",
     "echo 'Game Stopped' | cortana notify",
 ]

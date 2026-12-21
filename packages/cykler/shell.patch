@@ -1,8 +1,38 @@
+diff --git a/modules/background/Background.qml b/modules/background/Background.qml
+--- a/modules/background/Background.qml
++++ b/modules/background/Background.qml
+@@ -725,12 +725,12 @@ Scope {
+                     return;
+                 case "terminal":
+                     Quickshell.execDetached({
+-                        command: [...apps.terminal],
++                        command: ["app2unit", "--", ...apps.terminal],
+                         workingDirectory: Paths.home
+                     });
+                     return;
+                 case "files":
+-                    Quickshell.execDetached([...apps.explorer, Paths.home]);
++                    Quickshell.execDetached(["app2unit", "--", ...apps.explorer, Paths.home]);
+                     return;
+                 case "launcher":
+                     if (!shell)
+diff --git a/modules/launcher/items/CalcItem.qml b/modules/launcher/items/CalcItem.qml
+--- a/modules/launcher/items/CalcItem.qml
++++ b/modules/launcher/items/CalcItem.qml
+@@ -80,7 +80,7 @@ Item {
+                 id: stateLayer
+ 
+                 onClicked: {
+-                    Quickshell.execDetached([...GlobalConfig.general.apps.terminal, "fish", "-C", `exec qalc -i '${root.math}'`]);
++                    Quickshell.execDetached(["app2unit", "--", ...GlobalConfig.general.apps.terminal, "fish", "-C", `exec qalc -i '${root.math}'`]);
+                     root.list.screenState.launcher = false;
+                 }
+ 
 diff --git a/modules/launcher/services/Apps.qml b/modules/launcher/services/Apps.qml
-index 1b8740e9..add9c7ce 100644
 --- a/modules/launcher/services/Apps.qml
 +++ b/modules/launcher/services/Apps.qml
-@@ -14,9 +14,12 @@ Searcher {
+@@ -13,11 +13,14 @@ Searcher {
+ 
          if (entry.runInTerminal)
              Quickshell.execDetached({
 -                command: [...GlobalConfig.general.apps.terminal, `${Quickshell.shellDir}/assets/wrap_term_launch.sh`, ...entry.command],
@@ -17,24 +47,39 @@ index 1b8740e9..add9c7ce 100644
 +            });
      }
  
-diff --git a/modules/nexus/pages/panels/LockPanel.qml b/modules/nexus/pages/panels/LockPanel.qml
-index ba8ed9eb..0b90124d 100644
---- a/modules/nexus/pages/panels/LockPanel.qml
-+++ b/modules/nexus/pages/panels/LockPanel.qml
-@@ -19,5 +19,7 @@ PageBase {
-             shutdown: Tr.tr("Shut down"),
-             sleep: Tr.tr("Sleep"),
--            reboot: Tr.tr("Reboot")
-+            reboot: Tr.tr("Reboot"),
-+            steamos: Tr.tr("SteamOS"),
-+            windows: Tr.tr("Windows")
-         })
+     function search(search: string): var {
+diff --git a/modules/launcher/services/Browser.qml b/modules/launcher/services/Browser.qml
+--- a/modules/launcher/services/Browser.qml
++++ b/modules/launcher/services/Browser.qml
+@@ -49,8 +49,8 @@ Singleton {
  
-diff --git a/modules/session/Content.qml b/modules/session/Content.qml
-index 87a6a158..1664f446 100644
---- a/modules/session/Content.qml
-+++ b/modules/session/Content.qml
-@@ -42,4 +42,12 @@ Column {
+         const browser = GlobalConfig.general.apps.browser;
+         if (browser.length > 0 && /^https?:\/\//i.test(url))
+-            Quickshell.execDetached([...browser, url]);
++            Quickshell.execDetached(["app2unit", "--", ...browser, url]);
+         else
+-            Quickshell.execDetached(["xdg-open", url]);
++            Quickshell.execDetached(["app2unit", "--", "xdg-open", url]);
+     }
+ }
+diff --git a/modules/launcher/services/SSH.qml b/modules/launcher/services/SSH.qml
+--- a/modules/launcher/services/SSH.qml
++++ b/modules/launcher/services/SSH.qml
+@@ -31,7 +31,7 @@ Searcher {
+ 
+     function connect(host: string, list: AppList): void {
+         list.screenState.launcher = false;
+-        Quickshell.execDetached([...GlobalConfig.general.apps.terminal, "ssh", host]);
++        Quickshell.execDetached(["app2unit", "--", ...GlobalConfig.general.apps.terminal, "ssh", host]);
+     }
+ 
+     function updateHosts(config: string): void {
+diff --git a/modules/lock/Resources.qml b/modules/lock/Resources.qml
+--- a/modules/lock/Resources.qml
++++ b/modules/lock/Resources.qml
+@@ -34,7 +34,15 @@ StyledRect {
+             },
+             reboot: {
                  icon: Config.session.icons.reboot,
                  command: Config.session.commands.reboot
 +            },
@@ -47,25 +92,126 @@ index 87a6a158..1664f446 100644
 +                command: Config.session.commands.steamos
              }
          })
-@@ -47,5 +55,5 @@ Column {
+     readonly property real fontScale: {
+diff --git a/modules/lock/layouts/SessionBar.qml b/modules/lock/layouts/SessionBar.qml
+--- a/modules/lock/layouts/SessionBar.qml
++++ b/modules/lock/layouts/SessionBar.qml
+@@ -32,7 +32,15 @@ StyledRect {
+             },
+             reboot: {
+                 icon: Config.session.icons.reboot,
+                 command: Config.session.commands.reboot
++            },
++            windows: {
++                icon: Config.session.icons.windows,
++                command: Config.session.commands.windows
++            },
++            steamos: {
++                icon: Config.session.icons.steamos,
++                command: Config.session.commands.steamos
+             }
+         })
+     readonly property var actions: GlobalConfig.lock.entries.values.filter(e => e.enabled && root.builtinActions[e.id])
+diff --git a/modules/nexus/pages/panels/LockPanel.qml b/modules/nexus/pages/panels/LockPanel.qml
+--- a/modules/nexus/pages/panels/LockPanel.qml
++++ b/modules/nexus/pages/panels/LockPanel.qml
+@@ -18,7 +18,9 @@ PageBase {
+             logout: Tr.tr("Log out"),
+             shutdown: Tr.tr("Shut down"),
+             sleep: Tr.tr("Sleep"),
+-            reboot: Tr.tr("Reboot")
++            reboot: Tr.tr("Reboot"),
++            steamos: Tr.tr("SteamOS"),
++            windows: Tr.tr("Windows")
+         })
+ 
+     // The status pills the free-standing layouts can show (modules/lock/layouts/StatusChips.qml)
+diff --git a/modules/nexus/pages/panels/SessionPanel.qml b/modules/nexus/pages/panels/SessionPanel.qml
+--- a/modules/nexus/pages/panels/SessionPanel.qml
++++ b/modules/nexus/pages/panels/SessionPanel.qml
+@@ -18,7 +18,9 @@ PageBase {
+             logout: Tr.tr("Log out"),
+             shutdown: Tr.tr("Shut down"),
+             sleep: Tr.tr("Sleep"),
+-            reboot: Tr.tr("Reboot")
++            reboot: Tr.tr("Reboot"),
++            steamos: Tr.tr("SteamOS"),
++            windows: Tr.tr("Windows")
+         })
+ 
+     title: Tr.tr("Session menu")
+diff --git a/modules/session/Content.qml b/modules/session/Content.qml
+--- a/modules/session/Content.qml
++++ b/modules/session/Content.qml
+@@ -41,13 +41,21 @@ Column {
+             },
+             reboot: {
+                 icon: Config.session.icons.reboot,
+                 command: Config.session.commands.reboot
++            },
++            windows: {
++                icon: Config.session.icons.windows,
++                command: Config.session.commands.windows
++            },
++            steamos: {
++                icon: Config.session.icons.steamos,
++                command: Config.session.commands.steamos
+             }
+         })
+ 
      // The animation isn't an action, so it stays in a fixed slot while the actions around it are
      // reordered (and keeps its old spot in the default order)
 -    readonly property int gifIndex: 2
 +    readonly property int gifIndex: Math.floor(Object.keys(builtinActions).length / 2)
  
      // Enabled actions in their configured order, with the animation slotted back in
+     readonly property var items: {
+diff --git a/modules/utilities/PhoneBrowser.qml b/modules/utilities/PhoneBrowser.qml
+--- a/modules/utilities/PhoneBrowser.qml
++++ b/modules/utilities/PhoneBrowser.qml
+@@ -656,7 +656,7 @@ ColumnLayout {
+                         // Opens the file through the mounted storage
+                         onDoubleClicked: {
+                             if (entry.valid && !entry.entryIsDir)
+-                                Quickshell.execDetached(["xdg-open", entry.entryPath]);
++                                Quickshell.execDetached(["app2unit", "--", "xdg-open", entry.entryPath]);
+                         }
+                     }
+ 
+diff --git a/modules/utilities/cards/RecordingList.qml b/modules/utilities/cards/RecordingList.qml
+--- a/modules/utilities/cards/RecordingList.qml
++++ b/modules/utilities/cards/RecordingList.qml
+@@ -112,7 +112,7 @@ ColumnLayout {
+                 onClicked: {
+                     root.screenState.utilities = false;
+                     root.screenState.sidebar = false;
+-                    Quickshell.execDetached([...GlobalConfig.general.apps.playback, recording.modelData.path]);
++                    Quickshell.execDetached(["app2unit", "--", ...GlobalConfig.general.apps.playback, recording.modelData.path]);
+                 }
+             }
+ 
+@@ -124,7 +124,7 @@ ColumnLayout {
+                     root.screenState.sidebar = false;
+                     // The folder the recording is in, not the recording: a file manager
+                     // given the .mp4 itself just complains it is not a folder
+-                    Quickshell.execDetached([...GlobalConfig.general.apps.explorer, Paths.parentDir(recording.modelData.path)]);
++                    Quickshell.execDetached(["app2unit", "--", ...GlobalConfig.general.apps.explorer, Paths.parentDir(recording.modelData.path)]);
+                 }
+             }
+ 
 diff --git a/plugin/src/Caelestia/Config/lockconfig.hpp b/plugin/src/Caelestia/Config/lockconfig.hpp
-index d6439b82..2d4c2f55 100644
 --- a/plugin/src/Caelestia/Config/lockconfig.hpp
 +++ b/plugin/src/Caelestia/Config/lockconfig.hpp
-@@ -115,5 +115,5 @@ class LockConfig : public settings::ObjectNode {
+@@ -118,12 +118,14 @@ class LockConfig : public settings::ObjectNode {
+     CONFIG_PROPERTY(QString, profileShape, u"ClamShell"_s)
      CONFIG_GLOBAL_PROPERTY(bool, enableSessionControls, false)
      // Which actions show while the session controls are revealed, and in what order
 -    // (ids: logout, shutdown, sleep, reboot)
 +    // (ids: logout, shutdown, sleep, reboot, steamos, windows)
      CONFIG_LIST(EntryList, entries,
          DEFAULT_ARG({
-@@ -122,4 +122,6 @@ class LockConfig : public settings::ObjectNode {
+             LIST_ENTRY(logout, true),
+             LIST_ENTRY(shutdown, true),
              LIST_ENTRY(sleep, true),
              LIST_ENTRY(reboot, true),
 +            LIST_ENTRY(steamos, true),
@@ -73,10 +219,10 @@ index d6439b82..2d4c2f55 100644
          }))
      // The lock screen widgets from before widget columns named their own (the "widgets" option of
 diff --git a/plugin/src/Caelestia/Config/sessionconfig.hpp b/plugin/src/Caelestia/Config/sessionconfig.hpp
-index c03582a1..ab7530bb 100644
 --- a/plugin/src/Caelestia/Config/sessionconfig.hpp
 +++ b/plugin/src/Caelestia/Config/sessionconfig.hpp
-@@ -16,8 +16,10 @@ class SessionIcons : public settings::ObjectNode {
+@@ -15,19 +15,23 @@ using Qt::StringLiterals::operator""_s;
+ class SessionIcons : public settings::ObjectNode {
      CONFIG_NODE(SessionIcons, settings::ObjectNode)
  
 -    CONFIG_PROPERTY(QString, logout, u"logout"_s)
@@ -88,7 +234,7 @@ index c03582a1..ab7530bb 100644
 +    CONFIG_PROPERTY(QString, windows, u"window"_s)
  };
  
-@@ -25,8 +27,10 @@ class SessionCommands : public settings::ObjectNode {
+ class SessionCommands : public settings::ObjectNode {
      CONFIG_NODE(SessionCommands, settings::ObjectNode)
  
 -    CONFIG_PROPERTY(QStringList, logout, { u"logout"_s })
@@ -100,32 +246,70 @@ index c03582a1..ab7530bb 100644
 +    CONFIG_PROPERTY(QStringList, windows, { u"reboot"_s })
  };
  
-@@ -49,4 +53,6 @@ class SessionConfig : public settings::ObjectNode {
+ class SessionConfig : public settings::ObjectNode {
+@@ -39,7 +43,7 @@ class SessionConfig : public settings::ObjectNode {
+     CONFIG_PROPERTY(bool, vimKeybinds, false)
+     CONFIG_SUBOBJECT(SessionIcons, icons)
+     CONFIG_SUBOBJECT(SessionCommands, commands)
+-    // Which actions show on the session menu and in what order (ids: lock, logout, shutdown, sleep, reboot).
++    // Which actions show on the session menu and in what order (ids: lock, logout, shutdown, sleep, reboot, steamos, windows).
+     // The animation between the buttons is not part of this - it always stays where it is
+     CONFIG_LIST(EntryList, entries,
+         DEFAULT_ARG({
+@@ -48,6 +52,8 @@ class SessionConfig : public settings::ObjectNode {
+             LIST_ENTRY(shutdown, true),
              LIST_ENTRY(sleep, true),
              LIST_ENTRY(reboot, true),
 +            LIST_ENTRY(steamos, true),
 +            LIST_ENTRY(windows, true),
          }))
  };
+ 
+diff --git a/services/CalendarEvents.qml b/services/CalendarEvents.qml
+--- a/services/CalendarEvents.qml
++++ b/services/CalendarEvents.qml
+@@ -338,18 +338,18 @@ Singleton {
+     }
+ 
+     function openDate(d: date): void {
+-        Quickshell.execDetached(["gnome-calendar", "--date", key(d)]);
++        Quickshell.execDetached(["app2unit", "--", "gnome-calendar", "--date", key(d)]);
+     }
+ 
+     function openApp(): void {
+-        Quickshell.execDetached(["gnome-calendar"]);
++        Quickshell.execDetached(["app2unit", "--", "gnome-calendar"]);
+     }
+ 
+     // GNOME Calendar names an event "<calendar>:<uid>" and an occurrence of a recurring one
+     // "<calendar>:<uid>:<recurrence id>", the same ids its shell search provider hands out
+     function openEvent(ev: var): void {
+         const id = ev.rid ? `${ev.calendar}:${ev.uid}:${ev.rid}` : `${ev.calendar}:${ev.uid}`;
+-        Quickshell.execDetached(["gnome-calendar", "--uuid", id]);
++        Quickshell.execDetached(["app2unit", "--", "gnome-calendar", "--uuid", id]);
+     }
+ 
+     function parseDate(v: var): date {
+diff --git a/services/GameLibrary.qml b/services/GameLibrary.qml
+--- a/services/GameLibrary.qml
++++ b/services/GameLibrary.qml
+@@ -76,7 +76,7 @@ Singleton {
+     `
+ 
+     function launch(appid: string): void {
+-        Quickshell.execDetached(["steam", `steam://rungameid/${appid}`]);
++        Quickshell.execDetached(["app2unit", "--", "steam", `steam://rungameid/${appid}`]);
+     }
+ 
+     function rescan(): void {
 diff --git a/services/GameMode.qml b/services/GameMode.qml
-index fd4080fb..94a9a4e4 100644
 --- a/services/GameMode.qml
 +++ b/services/GameMode.qml
-@@ -23,4 +23,5 @@ Singleton {
+@@ -22,6 +22,7 @@ Singleton {
+ 
      function setDynamicConfs(): void {
          Hypr.extras.applyOptions(GlobalConfig.utilities.gameMode.options);
 +        Hypr.extras.batchMessage([`eval hl.window_rule({ match = { class = ".*" }, opaque = true })`]);
      }
  
-@@ -33,4 +34,5 @@ Singleton {
-         if (enabled) {
-             setDynamicConfs();
-+            IdleInhibitor.mode = IdleInhibitor.preventLockAndSleepMode;
-             if (GlobalConfig.utilities.toasts.gameModeChanged)
-                 Toaster.toast(Tr.tr("Game mode enabled"), Tr.tr("Disabled Hyprland animations, blur, gaps, shadows and mouse acceleration, and paused shell effects, visualisers and live wallpaper"), "gamepad");
-@@ -39,4 +41,5 @@ Singleton {
-             Monitors.rememberForReload();
-             Hypr.extras.message("reload");
-+            IdleInhibitor.mode = IdleInhibitor.off;
-             if (GlobalConfig.utilities.toasts.gameModeChanged)
-                 Toaster.toast(Tr.tr("Game mode disabled"), Tr.tr("Hyprland settings and shell effects restored"), "gamepad");
+     onEnabledChanged: {

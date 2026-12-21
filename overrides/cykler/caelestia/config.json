@@ -1,0 +1,186 @@
+{
+    "apps": {
+        "audioSettings": [
+            "pwvucontrol"
+        ],
+        "browser": [
+            "zen-browser"
+        ],
+        "editor": [
+            "micro"
+        ],
+        "fileExplorer": [
+            "nest"
+        ],
+        "shell": [
+            "fish"
+        ],
+        "terminal": [
+            "foot"
+        ]
+    },
+    "paths": {
+        "wallpapersDir": "~/Pictures/Wallpapers"
+    },
+    "record": {
+        "extraArgs": []
+    },
+    "theme": {
+        "iconTheme": "Nest",
+        "iconThemeDark": "Nest",
+        "iconThemeLight": "Nest",
+        "postHook": "caelestia-rgb-sync apply",
+        "targets": {
+            "btop": true,
+            "cava": true,
+            "chromium": true,
+            "discord": false,
+            "fuzzel": true,
+            "gtk": true,
+            "htop": true,
+            "hypr": true,
+            "nvtop": true,
+            "pandora": false,
+            "qt": true,
+            "spicetify": false,
+            "terminal": true,
+            "warp": true,
+            "zed": false
+        }
+    },
+    "toggles": {
+        "communication": {
+            "discord": {
+                "command": [
+                    "discord"
+                ],
+                "enable": true,
+                "match": [
+                    {
+                        "class": "discord"
+                    }
+                ],
+                "move": true
+            },
+            "telegram": {
+                "command": [
+                    "Telegram"
+                ],
+                "enable": true,
+                "match": [
+                    {
+                        "class": "org.telegram.desktop"
+                    }
+                ],
+                "move": true
+            }
+        },
+        "gaming": {
+            "steam": {
+                "command": [
+                    "steam"
+                ],
+                "enable": true,
+                "match": [
+                    {
+                        "class": "steam",
+                        "title": "Steam"
+                    }
+                ],
+                "move": true
+            }
+        },
+        "music": {
+            "sone": {
+                "command": [
+                    "sone"
+                ],
+                "enable": true,
+                "match": [
+                    {
+                        "class": "sone"
+                    }
+                ],
+                "move": true
+            },
+            "spotify": {
+                "command": [
+                    "spicetify",
+                    "watch",
+                    "-s"
+                ],
+                "enable": false,
+                "match": [
+                    {
+                        "class": "Spotify"
+                    },
+                    {
+                        "initialTitle": "Spotify"
+                    },
+                    {
+                        "initialTitle": "Spotify Free"
+                    }
+                ],
+                "move": true
+            },
+            "tidal-hifi": {
+                "command": [
+                    "tidal-hifi"
+                ],
+                "enable": false,
+                "match": [
+                    {
+                        "class": "tidal-hifi"
+                    }
+                ],
+                "move": true
+            }
+        },
+        "sysmon": {
+            "btop": {
+                "command": [
+                    "foot",
+                    "-a",
+                    "btop",
+                    "-T",
+                    "btop",
+                    "fish",
+                    "-C",
+                    "exec btop"
+                ],
+                "enable": true,
+                "match": [
+                    {
+                        "class": "btop",
+                        "title": "btop",
+                        "workspace": {
+                            "name": "special:sysmon"
+                        }
+                    }
+                ]
+            },
+            "nvtop": {
+                "command": [
+                    "foot",
+                    "-a",
+                    "nvtop",
+                    "-T",
+                    "nvtop",
+                    "fish",
+                    "-C",
+                    "exec nvtop"
+                ],
+                "enable": false,
+                "match": [
+                    {
+                        "class": "nvtop",
+                        "title": "nvtop",
+                        "workspace": {
+                            "name": "special:sysmon"
+                        }
+                    }
+                ]
+            }
+        }
+    }
+}

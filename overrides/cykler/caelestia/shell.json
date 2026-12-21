@@ -740,8 +740,7 @@
     "paths": {
         "lyricsDir": "~/Music/Lyrics",
         "mediaGif": "/home/gwynn7/.local/share/caelestia/assets/mediaGif.gif",
-        "sessionGif": "/home/gwynn7/.local/share/caelestia/assets/sessionGif.png",
-        "wallpaperDir": "~/Pictures/Wallpapers"
+        "sessionGif": "/home/gwynn7/.local/share/caelestia/assets/sessionGif.png"
     },
     "plugins": {
         "dragSelect": {
@@ -771,7 +770,7 @@
         },
         "equalizer": true,
         "lyricsBackend": "Auto",
-        "repoPath": "/home/gwynn7/Projects/backlogged/caelestia/cykler-caelestia",
+        "repoPath": "/home/gwynn7/Projects/caelestia/shell",
         "soundEffects": {
             "enabled": true,
             "notificationVolume": 0.7,
