@@ -151,44 +151,30 @@
                 {
                     "col": 1,
                     "enabled": true,
-                    "h": 0,
+                    "h": 8,
                     "id": "games",
                     "photoInterval": 0,
                     "photos": [
                     ],
                     "right": true,
-                    "row": 19,
+                    "row": 18,
                     "style": "",
                     "type": "shelf",
-                    "w": 0
+                    "w": 12
                 },
                 {
                     "col": 4,
                     "enabled": true,
-                    "h": 0,
+                    "h": 7,
                     "id": "media",
                     "photoInterval": 0,
                     "photos": [
                     ],
                     "right": true,
-                    "row": 9,
+                    "row": 10,
                     "style": "",
                     "type": "disc",
-                    "w": 0
-                },
-                {
-                    "col": 3,
-                    "enabled": true,
-                    "h": 0,
-                    "id": "shortcuts",
-                    "photoInterval": 0,
-                    "photos": [
-                    ],
-                    "right": true,
-                    "row": 17,
-                    "style": "",
-                    "type": "row",
-                    "w": 0
+                    "w": 6
                 },
                 {
                     "col": 3,
@@ -199,10 +185,24 @@
                     "photos": [
                     ],
                     "right": true,
-                    "row": 1,
+                    "row": 3,
                     "style": "",
                     "type": "tiles",
                     "w": 0
+                },
+                {
+                    "col": 3,
+                    "enabled": true,
+                    "h": 2,
+                    "id": "sun",
+                    "photoInterval": 0,
+                    "photos": [
+                    ],
+                    "right": true,
+                    "row": 1,
+                    "style": "",
+                    "type": "strip",
+                    "w": 8
                 }
             ],
             "githubUser": "GwynnN7",
