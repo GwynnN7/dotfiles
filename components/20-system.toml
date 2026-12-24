@@ -30,7 +30,7 @@ devices = ["desktop"]
 [[components.files]]
 src = "pipewire"
 dest = "$XDG_CONFIG_HOME/pipewire"
-environments = ["cykler"]
+environments = ["novae"]
 
 [[components]]
 name = "pacseek"

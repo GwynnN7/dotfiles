@@ -1,9 +1,9 @@
-pkgname='cykler-cli'
+pkgname='novae-cli'
 pkgver=1.1.4.r10.g8d330e1
 pkgrel=1
-pkgdesc='The C++ CLI for the cykler-caelestia dotfiles'
+pkgdesc='The C++ CLI for the novae dotfiles'
 arch=('x86_64')
-url='https://github.com/cykler-caelestia/cli'
+url='https://github.com/novae-dots/cli'
 license=('GPL-3.0-only')
 depends=(
   'caelestia-lib'
@@ -45,7 +45,7 @@ build() {
   cmake -B build -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/usr \
-    -DDISTRIBUTOR=cykler-caelestia \
+    -DDISTRIBUTOR=novae \
     "${version_args[@]}"
   cmake --build build
 }

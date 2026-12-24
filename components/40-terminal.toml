@@ -62,11 +62,11 @@ packages = ["neovim"]
 [[components.files]]
 src = "nvim/colors/caelestia.lua"
 dest = "$XDG_CONFIG_HOME/nvim/colors/caelestia.lua"
-environments = ["caelestia", "cykler"]
+environments = ["caelestia", "novae"]
 [[components.files]]
 src = "nvim/lua/plugins/caelestia.lua"
 dest = "$XDG_CONFIG_HOME/nvim/lua/plugins/caelestia.lua"
-environments = ["caelestia", "cykler"]
+environments = ["caelestia", "novae"]
 
 [[components]]
 name = "utilities"

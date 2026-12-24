@@ -84,7 +84,7 @@ post_install = [
 [[components]]
 name = "caelestia-connect"
 category = "apps"
-environments = ["caelestia", "cykler"]
+environments = ["caelestia", "novae"]
 default = false
 packages = ["local:caelestia-connect", "local:hypr-kdeconnect"]
 post_install = [
@@ -107,13 +107,14 @@ post_reinstall = [
 [[components]]
 name = "openrgb"
 category = "apps"
-environments = ["caelestia", "cykler"]
+environments = ["caelestia", "novae"]
 devices = ["desktop"]
 default = false
 packages = ["openrgb", "caelestia-rgb-sync"]
 post_install = [
     "rm -f \"${XDG_CONFIG_HOME:-$HOME/.config}/caelestia-rgb/config.toml\" 2>/dev/null || true",
     "caelestia-rgb-sync init",
+    "sed -i 's/primaryPaletteKeyColor\"/primaryPaletteKeyColour\"/' \"${XDG_CONFIG_HOME:-$HOME/.config}/caelestia-rgb/config.toml\" 2>/dev/null || true",
     "caelestia-rgb-sync calibrate device",
     "caelestia-rgb-sync calibrate global",
 ]

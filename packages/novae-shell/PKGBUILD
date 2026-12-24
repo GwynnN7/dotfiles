@@ -1,13 +1,15 @@
-_pkgname='cykler-shell'
+_pkgname='novae-shell'
 pkgname="${_pkgname}-git"
 pkgver=0.5.0.r301.g49cb23c
 pkgrel=1
 pkgdesc='Personal Caelestia shell fork with additional features'
 arch=('x86_64')
-url='https://github.com/cykler-caelestia/shell'
+url='https://github.com/novae-dots/shell'
 license=('GPL-3.0-only')
 depends=(
   'caelestia-lib'
+  'git'
+  'python'
   'quickshell-git'
   'qt6-m3shapes-git'
   'libcava'
@@ -70,7 +72,7 @@ build() {
   cmake -B build -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/ \
-    -DDISTRIBUTOR=cykler-caelestia \
+    -DDISTRIBUTOR=novae \
     "${version_args[@]}"
   cmake --build build
 }

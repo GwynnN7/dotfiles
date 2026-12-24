@@ -18,11 +18,11 @@ src = "desktop-shell/desktop-shell.service"
 dest = "$XDG_CONFIG_SERVICE/desktop-shell.service"
 
 [[components]]
-name = "cykler"
+name = "novae"
 category = "shell"
-environments = ["cykler"]
+environments = ["novae"]
 default = true
-packages = ["aur:ftxui", "local:cykler-lib", "local:cykler-cli", "local:cykler"]
+packages = ["aur:ftxui", "local:novae-lib", "local:novae-cli", "local:novae-shell"]
 post_deploy = [
     "systemctl --user daemon-reload",
     "if systemctl --user is-active --quiet graphical-session.target; then systemctl --user restart desktop-shell.service; fi",

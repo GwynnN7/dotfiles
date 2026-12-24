@@ -17,7 +17,7 @@ packages = [
     "python-matplotlib",
 ]
 post_deploy = [
-    { cmd = "code --install-extension \"$WAYSYNC_REPO_DIR/overrides/$WAYSYNC_ENV/vscode/caelestia-vscode-integration/\"*.vsix", environments = ["caelestia", "cykler"] },
+    { cmd = "code --install-extension \"$WAYSYNC_REPO_DIR/overrides/$WAYSYNC_ENV/vscode/caelestia-vscode-integration/\"*.vsix", environments = ["caelestia", "novae"] },
 ]
 [[components.files]]
 src = "vscode/settings.json"

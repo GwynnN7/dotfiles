@@ -217,7 +217,7 @@ function mapCaelestiaPalette(colours) {
   const ink = hexOf(colours.crust || colours.surfaceContainerLowest, "#0d0b10");
   const hover = hexOf(colours.surfaceContainerHighest, "#36333d");
   const selected = hexOf(colours.secondaryContainer, "#4a4458");
-  const track = hexOf(colours.surfaceVariant, "#49454f");
+  const track = hexOf(colours.surfaceVariant || colours.surfaceContainerHighest, "#49454f");
   const border = hexOf(colours.outlineVariant, "#5b5763");
   const hairline = rgbaOf(onSurface, ".06");
   const divider = rgbaOf(onSurface, ".08");

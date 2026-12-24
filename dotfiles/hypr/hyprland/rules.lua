@@ -98,8 +98,13 @@ tagged_rule(float_tag, {
     ".* Properties",                       -- File properties
     'Rename ".*"',                         -- File renaming
 }, "title")
+tagged_rule(float_tag, {
+    { initial_title = "Little Zen" }
+})
+
+-- Cortana
 tagged_rule(cortana_tag, {
-    "brave-cortana.pleco-allosaurus.ts.net__-Default", -- Cortana
+    "brave-cortana.pleco-allosaurus.ts.net__kiosk-Default", -- Cortana
 }, "class")
 
 
@@ -211,7 +216,7 @@ create_tag(float_tag, { float = true })
 create_tag(float_50_60_tag, { float = true, size = "(monitor_w*0.5) (monitor_h*0.6)", center = true })
 create_tag(float_60_70_tag, { float = true, size = "(monitor_w*0.6) (monitor_h*0.7)", center = true })
 create_tag(float_70_80_tag, { float = true, size = "(monitor_w*0.7) (monitor_h*0.8)", center = true })
-create_tag(cortana_tag, { float = true, size = "(monitor_w*0.35) (monitor_h*0.9)", center = true })
+create_tag(cortana_tag, { float = true, size = "(monitor_w*0.65) (monitor_h*0.65)", center = true })
 create_tag(game_tag, { opaque = true, immediate = true, idle_inhibit = "always", render_unfocused = true })
 create_tag(xwl_popup_tag, {
     no_dim = true,

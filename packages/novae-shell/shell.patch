@@ -1,0 +1,170 @@
+diff --git a/modules/lock/Resources.qml b/modules/lock/Resources.qml
+index 9d9bb1e1..23575183 100644
+--- a/modules/lock/Resources.qml
++++ b/modules/lock/Resources.qml
+@@ -35,6 +35,14 @@ StyledRect {
+             reboot: {
+                 icon: Config.session.icons.reboot,
+                 command: Config.session.commands.reboot
++            },
++            windows: {
++                icon: Config.session.icons.windows,
++                command: Config.session.commands.windows
++            },
++            steamos: {
++                icon: Config.session.icons.steamos,
++                command: Config.session.commands.steamos
+             }
+         })
+     readonly property real fontScale: {
+diff --git a/modules/lock/layouts/SessionBar.qml b/modules/lock/layouts/SessionBar.qml
+index 67039b5e..14e33791 100644
+--- a/modules/lock/layouts/SessionBar.qml
++++ b/modules/lock/layouts/SessionBar.qml
+@@ -33,6 +33,14 @@ StyledRect {
+             reboot: {
+                 icon: Config.session.icons.reboot,
+                 command: Config.session.commands.reboot
++            },
++            windows: {
++                icon: Config.session.icons.windows,
++                command: Config.session.commands.windows
++            },
++            steamos: {
++                icon: Config.session.icons.steamos,
++                command: Config.session.commands.steamos
+             }
+         })
+     readonly property var actions: GlobalConfig.lock.entries.values.filter(e => e.enabled && root.builtinActions[e.id])
+diff --git a/modules/nexus/pages/panels/LockPanel.qml b/modules/nexus/pages/panels/LockPanel.qml
+index 77196537..6fe54a39 100644
+--- a/modules/nexus/pages/panels/LockPanel.qml
++++ b/modules/nexus/pages/panels/LockPanel.qml
+@@ -19,7 +19,9 @@ PageBase {
+             logout: Tr.tr("Log out"),
+             shutdown: Tr.tr("Shut down"),
+             sleep: Tr.tr("Sleep"),
+-            reboot: Tr.tr("Reboot")
++            reboot: Tr.tr("Reboot"),
++            steamos: Tr.tr("SteamOS"),
++            windows: Tr.tr("Windows")
+         })
+ 
+     // The status pills the free-standing layouts can show (modules/lock/layouts/StatusChips.qml)
+diff --git a/modules/nexus/pages/panels/SessionPanel.qml b/modules/nexus/pages/panels/SessionPanel.qml
+index c219a2d3..4a0df36b 100644
+--- a/modules/nexus/pages/panels/SessionPanel.qml
++++ b/modules/nexus/pages/panels/SessionPanel.qml
+@@ -20,7 +20,9 @@ PageBase {
+             shutdown: Tr.tr("Shut down"),
+             sleep: Tr.tr("Sleep"),
+             hibernate: Tr.tr("Hibernate"),
+-            reboot: Tr.tr("Reboot")
++            reboot: Tr.tr("Reboot"),
++            steamos: Tr.tr("SteamOS"),
++            windows: Tr.tr("Windows")
+         })
+ 
+     readonly property list<MenuItem> sideItems: [
+diff --git a/modules/session/Menu.qml b/modules/session/Menu.qml
+index 561e6141..a84e55e3 100644
+--- a/modules/session/Menu.qml
++++ b/modules/session/Menu.qml
+@@ -78,6 +78,18 @@ Item {
+                 title: Tr.tr("Reboot"),
+                 description: Tr.tr("Terminates all running services and cleanly\nrestarts the system kernel and display manager."),
+                 command: Config.session.commands.reboot
++            },
++            steamos: {
++                icon: Config.session.icons.steamos,
++                title: Tr.tr("SteamOS"),
++                description: Tr.tr("Closes this session and switches to\nthe SteamOS gaming session."),
++                command: Config.session.commands.steamos
++            },
++            windows: {
++                icon: Config.session.icons.windows,
++                title: Tr.tr("Windows"),
++                description: Tr.tr("Restarts the machine and boots\ninto Windows."),
++                command: Config.session.commands.windows
+             }
+         })
+     readonly property var actions: {
+diff --git a/plugin/src/Caelestia/Config/lockconfig.hpp b/plugin/src/Caelestia/Config/lockconfig.hpp
+index 68be8cd2..e3775a06 100644
+--- a/plugin/src/Caelestia/Config/lockconfig.hpp
++++ b/plugin/src/Caelestia/Config/lockconfig.hpp
+@@ -118,13 +118,15 @@ class LockConfig : public settings::ObjectNode {
+     CONFIG_PROPERTY(QString, profileShape, u"ClamShell"_s)
+     CONFIG_GLOBAL_PROPERTY(bool, enableSessionControls, false)
+     // Which actions show while the session controls are revealed, and in what order
+-    // (ids: logout, shutdown, sleep, reboot)
++    // (ids: logout, shutdown, sleep, reboot, steamos, windows)
+     CONFIG_LIST(EntryList, entries,
+         DEFAULT_ARG({
+             LIST_ENTRY(logout, true),
+             LIST_ENTRY(shutdown, true),
+             LIST_ENTRY(sleep, true),
+             LIST_ENTRY(reboot, true),
++            LIST_ENTRY(steamos, true),
++            LIST_ENTRY(windows, true),
+         }))
+     // The lock screen widgets from before widget columns named their own (the "widgets" option of
+     // a widget column element). Still read for the weight a widget was given here, and for the
+diff --git a/plugin/src/Caelestia/Config/sessionconfig.hpp b/plugin/src/Caelestia/Config/sessionconfig.hpp
+index 6e10c53a..f80adfdf 100644
+--- a/plugin/src/Caelestia/Config/sessionconfig.hpp
++++ b/plugin/src/Caelestia/Config/sessionconfig.hpp
+@@ -15,11 +15,13 @@ using Qt::StringLiterals::operator""_s;
+ class SessionIcons : public settings::ObjectNode {
+     CONFIG_NODE(SessionIcons, settings::ObjectNode)
+ 
+-    CONFIG_PROPERTY(QString, logout, u"logout"_s)
++    CONFIG_PROPERTY(QString, logout, u"exit_to_app"_s)
+     CONFIG_PROPERTY(QString, shutdown, u"power_settings_new"_s)
+     CONFIG_PROPERTY(QString, sleep, u"bedtime"_s)
+     CONFIG_PROPERTY(QString, hibernate, u"mode_standby"_s)
+     CONFIG_PROPERTY(QString, reboot, u"cached"_s)
++    CONFIG_PROPERTY(QString, steamos, u"stadia_controller"_s)
++    CONFIG_PROPERTY(QString, windows, u"window"_s)
+ };
+ 
+ class SessionCommands : public settings::ObjectNode {
+@@ -30,6 +32,8 @@ class SessionCommands : public settings::ObjectNode {
+     CONFIG_PROPERTY(QStringList, sleep, { u"suspend"_s })
+     CONFIG_PROPERTY(QStringList, hibernate, { u"hibernate"_s })
+     CONFIG_PROPERTY(QStringList, reboot, { u"reboot"_s })
++    CONFIG_PROPERTY(QStringList, steamos, { u"logout"_s })
++    CONFIG_PROPERTY(QStringList, windows, { u"reboot"_s })
+ };
+ 
+ class SessionConfig : public settings::ObjectNode {
+@@ -43,7 +47,7 @@ class SessionConfig : public settings::ObjectNode {
+     CONFIG_SUBOBJECT(SessionIcons, icons)
+     CONFIG_SUBOBJECT(SessionCommands, commands)
+     // Which actions are on the session menu's dial, from the top down (ids: lock, logout, shutdown, sleep,
+-    // hibernate, reboot). Hibernating needs swap set up for it, so it is off until switched on
++    // hibernate, reboot, steamos, windows). Hibernating needs swap set up for it, so it is off until switched on
+     CONFIG_LIST(EntryList, entries,
+         DEFAULT_ARG({
+             LIST_ENTRY(lock, true),
+@@ -52,6 +56,8 @@ class SessionConfig : public settings::ObjectNode {
+             LIST_ENTRY(sleep, true),
+             LIST_ENTRY(hibernate, false),
+             LIST_ENTRY(reboot, true),
++            LIST_ENTRY(steamos, true),
++            LIST_ENTRY(windows, true),
+         }))
+ };
+ 
+diff --git a/services/GameMode.qml b/services/GameMode.qml
+index fd4080fb..cd13ae8a 100644
+--- a/services/GameMode.qml
++++ b/services/GameMode.qml
+@@ -22,6 +22,7 @@ Singleton {
+ 
+     function setDynamicConfs(): void {
+         Hypr.extras.applyOptions(GlobalConfig.utilities.gameMode.options);
++        Hypr.extras.batchMessage([`eval hl.window_rule({ match = { class = ".*" }, opaque = true })`]);
+     }
+ 
+     onEnabledChanged: {
