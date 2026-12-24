@@ -30,27 +30,3 @@ post_install = [
     "sudo systemctl disable display-manager",
     "sudo systemctl enable sddm",
 ]
-
-[[components]]
-name = "sddm-caelestia"
-category = "login"
-environments = ["caelestia", "novae"]
-default = false
-packages = ["caelestia-sddm-minimalistv2-git", "layer-shell-qt"]
-post_deploy = [
-    "sudo systemctl daemon-reload",
-    "sudo /usr/share/sddm/themes/caelestia/scripts/sync.sh >/dev/null",
-]
-[[components.files]]
-src = "sddm/caelestia.conf"
-dest = "/etc/sddm.conf.d/caelestia.conf"
-sudo = true
-[[components.files]]
-src = "sddm/sddm.lua"
-dest = "/opt/hypr/sddm.lua"
-sudo = true
-[[components.files]]
-src = "sddm/caelestia-sddm"
-dest = "/etc/sudoers.d/caelestia-sddm"
-sudo = true
-check = false

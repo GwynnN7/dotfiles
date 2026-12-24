@@ -323,28 +323,40 @@
             "shown": 4,
             "specialWorkspaceIcons": [
                 {
+                    "flags": "",
                     "icon": "star",
-                    "name": "special"
+                    "name": "special",
+                    "regex": ""
                 },
                 {
+                    "flags": "",
                     "icon": "forum",
-                    "name": "communication"
+                    "name": "communication",
+                    "regex": ""
                 },
                 {
+                    "flags": "",
                     "icon": "music_cast",
-                    "name": "music"
+                    "name": "music",
+                    "regex": ""
                 },
                 {
+                    "flags": "",
                     "icon": "checklist",
-                    "name": "todo"
+                    "name": "todo",
+                    "regex": ""
                 },
                 {
+                    "flags": "",
                     "icon": "monitor_heart",
-                    "name": "sysmon"
+                    "name": "sysmon",
+                    "regex": ""
                 },
                 {
+                    "flags": "",
                     "icon": "sports_esports",
-                    "name": "gaming"
+                    "name": "gaming",
+                    "regex": ""
                 }
             ],
             "windowActions": true

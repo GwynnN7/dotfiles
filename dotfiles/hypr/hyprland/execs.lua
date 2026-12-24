@@ -24,7 +24,6 @@ hl.on("hyprland.start", function()
 
     -- Hyprland services
     hl.exec_cmd("systemctl --user start hypridle.service")
-    hl.exec_cmd("systemctl --user start hyprsunset.service")
     hl.exec_cmd("systemctl --user start hyprland-focused-booster.service")
 
     -- Plugins & desktop shell

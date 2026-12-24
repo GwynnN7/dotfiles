@@ -27,10 +27,6 @@ post_deploy = ["systemctl --user try-restart pipewire pipewire-pulse wireplumber
 src = "wireplumber"
 dest = "$XDG_CONFIG_HOME/wireplumber"
 devices = ["desktop"]
-[[components.files]]
-src = "pipewire"
-dest = "$XDG_CONFIG_HOME/pipewire"
-environments = ["novae"]
 
 [[components]]
 name = "pacseek"

@@ -1,0 +1,8 @@
+{
+    "apiKey": "",
+    "baseUrl": "",
+    "chat": true,
+    "model": "gemini-4-helium",
+    "provider": "gemini",
+    "search": true
+}
