@@ -1,0 +1,132 @@
+{
+  "se-fdock": "rail",
+  "se-fdock-hidden": "0",
+  "se-home-board": {
+    "add": true,
+    "folded": true,
+    "order": [
+      "fav",
+      "added",
+      "recent",
+      "random",
+      "picks",
+      "factivity",
+      "whatsnew"
+    ],
+    "panels": [
+      {
+        "opts": {
+          "hours": "on",
+          "installed": "off",
+          "sort": "5"
+        },
+        "span": 4,
+        "type": "recent"
+      },
+      {
+        "opts": {
+          "achievements": "on",
+          "firstplays": "on",
+          "purchases": "on",
+          "recommended": "on",
+          "shots": "on",
+          "wishlists": "on"
+        },
+        "span": 4,
+        "type": "factivity"
+      },
+      {
+        "opts": {
+          "events": "on",
+          "news": "on",
+          "releases": "on",
+          "sales": "on",
+          "updates": "on"
+        },
+        "span": 4,
+        "type": "whatsnew"
+      }
+    ]
+  },
+  "se-list-hidden": "1",
+  "se-list-w": "0.193",
+  "se-settings": {
+    "band": 1,
+    "client": [
+      "options/appearance/font-motiva-sans.css",
+      "options/appearance/play-colour-accent.css",
+      "options/appearance/material-mica.css",
+      "options/appearance/see-through-strong.css",
+      "options/appearance/popups-solid.css",
+      "options/navigation/hover-short.css",
+      "options/library/logo-free.css",
+      "options/library/cover-chips-hover.css",
+      "options/library/collection-header-collapse.css",
+      "options/library/game-list-adjustable.css",
+      "options/friends/dock-adjustable.css"
+    ],
+    "extras": 1,
+    "hide": [
+      "[data-se-sec=\"reviewask\"]",
+      "[data-se-sec=\"workshop\"]",
+      "[data-se-ov-part=\"playtime\"]",
+      "[data-se-ov-part=\"recent\"]"
+    ],
+    "news": 1,
+    "notice": 1,
+    "rail": 1,
+    "summary": 1,
+    "values": {
+      "blur-material": "mica",
+      "dock-start": "folded",
+      "dock-width": "adjustable",
+      "font": "motiva",
+      "game-colour": "on",
+      "game-list-community": "off",
+      "game-list-store": "off",
+      "game-list-width": "adjustable",
+      "game-names-marks": "hidden",
+      "game-sections": [
+        "cover",
+        "info",
+        "hltb",
+        "achievements",
+        "friends",
+        "news",
+        "activity",
+        "screenshots",
+        "cards",
+        "dlc",
+        "additionalcontent",
+        "controller",
+        "review",
+        "notes",
+        "notice"
+      ],
+      "hover-delay": "short",
+      "logo-place": "free",
+      "menu-hover": "on",
+      "offline-friends": "shown",
+      "palette": "custom",
+      "panel-style": "open",
+      "play-colour": "accent",
+      "rail-recent": "on",
+      "rail-recent-click": "page",
+      "search": "list",
+      "section-style": "open",
+      "see-through-tint": "strong",
+      "side-cards": "right",
+      "stage-collection": "uc-ZK1BLnwwh*+Bw",
+      "stage-count": "8",
+      "stage-cycle": "off",
+      "stage-motion": "parallax",
+      "store-title": "both"
+    },
+    "web": [
+      "options/appearance/font-motiva-sans.css",
+      "options/appearance/play-colour-accent.css",
+      "options/web/store-title-both.css"
+    ]
+  },
+  "se-view-collections": "grid"
+}

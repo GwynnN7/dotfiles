@@ -206,9 +206,9 @@
                 }
             ],
             "githubUser": "GwynnN7",
-            "opacity": 0.65,
+            "opacity": 0.4,
             "position": "bottom-right",
-            "surfaceStyle": "frosted",
+            "surfaceStyle": "glass",
             "systemRingMetrics": [
                 "cpu",
                 "ram",

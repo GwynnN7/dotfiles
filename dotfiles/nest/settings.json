@@ -1,33 +1,66 @@
 {
+    "allowSimultaneousAudio": true,
+    "animationSpeed": 1,
     "animationsEnabled": true,
     "appColorMode": "system",
     "audioPlayerView": "dock",
+    "autoHideTabBar": true,
     "builtInTerminalEnabled": true,
     "clipboardImagePasteMode": "auto",
     "compactContextMenu": false,
     "customAccentHex": "#4285f4",
-    "defaultViewMode": "list",
+    "defaultSortField": 0,
+    "defaultSortOrder": 0,
+    "defaultViewMode": "grid",
+    "driveSpaceMode": "free",
+    "folderViewMode": "global",
     "foldersFirst": true,
+    "fontStyle": "expressive",
+    "gridScale": 150,
     "iconThemeScope": "system",
     "ignoreDefaultViewerInExplorer": true,
     "languageMode": "system",
+    "listColumns": [
+        {
+            "enabled": true,
+            "id": "size"
+        },
+        {
+            "enabled": true,
+            "id": "modified"
+        },
+        {
+            "enabled": false,
+            "id": "type"
+        }
+    ],
+    "listScale": 150,
     "mediaVolume": 1,
     "mimeDefaults": {
-        "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "onlyoffice-desktopeditors.desktop"
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "onlyoffice-desktopeditors.desktop",
+        "text/markdown": "__nest_builtin__"
     },
+    "pauseMediaOnTabSwitch": false,
+    "performanceProfile": "normal",
     "pickerWindowMode": "floating",
     "resumeAudioAfterVideo": false,
     "saveSession": false,
     "scrollSpeed": 1,
     "showClipboardBanner": true,
+    "showCreateSymlinkAction": true,
+    "showDuplicateAction": false,
     "showFileExtensions": true,
     "showFileTypeColumn": false,
     "showHidden": false,
-    "showItemBackground": true,
+    "showItemBackground": false,
+    "showListColumnHeader": true,
+    "showMediaBadges": true,
+    "showNotificationsBar": true,
     "showPermanentDelete": true,
-    "showSidebarSettingsButton": true,
-    "showTabBar": true,
+    "showSelectionBar": true,
+    "showThumbnails": true,
     "showWindowControls": false,
+    "sidebarMode": "fixed",
     "sidebarPlaces": [
         {
             "enabled": true,
@@ -75,9 +108,20 @@
         }
     ],
     "sidebarSchema": 2,
-    "smartViewEnabled": true,
+    "sidebarSettingsPosition": "bottom",
+    "sidebarWidth": 245,
+    "singleClickOpen": false,
+    "terminalApp": "nest",
+    "themeContrast": "standard",
     "themeMode": "system",
+    "themeVariant": "caelestia",
+    "transferTabsOnClose": false,
+    "transparencyEnabled": false,
+    "treeViewEnabled": true,
     "uiScale": 100,
+    "useCaelestiaTheme": true,
+    "viewerOpenMode": "current_tab",
+    "windowControlsMode": "close_only",
     "windowHeight": 680,
     "windowMode": "balanced",
     "windowWidth": 1120

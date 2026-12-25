@@ -12,6 +12,7 @@ include = [
     "components/80-applications.toml",
     "components/90-development.toml",
     "components/95-ai.toml",
+    "components/99-cleanup.toml",
 ]
 
 [environments]

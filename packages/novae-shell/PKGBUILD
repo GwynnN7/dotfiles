@@ -1,6 +1,6 @@
 _pkgname='novae-shell'
 pkgname="${_pkgname}-git"
-pkgver=0.5.0.r301.g49cb23c
+pkgver=0.5.0.r345.g9aa105c
 pkgrel=1
 pkgdesc='Personal Caelestia shell fork with additional features'
 arch=('x86_64')

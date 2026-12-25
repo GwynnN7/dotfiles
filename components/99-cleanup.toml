@@ -1,0 +1,47 @@
+# Cleanup (packages to always check for removal)
+
+[[components]]
+name = "cachyos-bloat"
+category = "cleanup"
+type = "remove"
+packages = [
+    "cachyos-packageinstaller",
+    "cachyos-zsh-config",
+]
+
+[[components]]
+name = "network-bloat"
+category = "cleanup"
+type = "remove"
+packages = [
+    "dnsmasq",
+    "modemmanager",
+    "wpa_supplicant",
+    "xl2tpd",
+]
+
+[[components]]
+name = "storage-bloat"
+category = "cleanup"
+type = "remove"
+packages = [
+    "dmraid",
+    "fsarchiver",
+    "hdparm",
+    "lsscsi",
+    "nfs-utils",
+    "nilfs-utils",
+    "sg3_utils",
+]
+
+[[components]]
+name = "app-bloat"
+category = "cleanup"
+type = "remove"
+packages = [
+    "alacritty",
+    "glances",
+    "libdvdcss",
+    "meld",
+    "vim",
+]

@@ -1,187 +1,69 @@
 const MILLENNIUM_IS_CLIENT_MODULE = true;
 const pluginName = "dotfiles-sync";
 
-// Managed Steam-Enhanced (1.9.1+) and Millennium plugin localStorage snapshot.
-// Re-applied automatically on Steam launch whenever this object changes.
-const SETTINGS = {
-  "se-settings": {
-    "values": {
-      "font": "motiva",
-      "palette": "custom",
-      "game-colour": "on",
-      "play-colour": "accent",
-      "blur-material": "mica",
-      "see-through-tint": "strong",
-      "menu-hover": "on",
-      "hover-delay": "short",
-      "rail-recent": "on",
-      "rail-recent-click": "page",
-      "search": "list",
-      "stage-collection": "uc-ZK1BLnwwh*+Bw",
-      "stage-count": "8",
-      "stage-cycle": "off",
-      "panel-style": "open",
-      "stage-motion": "parallax",
-      "game-sections": [
-        "cover",
-        "info",
-        "hltb",
-        "achievements",
-        "friends",
-        "news",
-        "activity",
-        "screenshots",
-        "cards",
-        "dlc",
-        "additionalcontent",
-        "controller",
-        "review",
-        "notes",
-        "notice"
-      ],
-      "section-style": "open",
-      "side-cards": "right",
-      "logo-place": "free",
-      "game-list-store": "off",
-      "game-list-community": "off",
-      "game-names-marks": "hidden",
-      "game-list-width": "adjustable",
-      "dock-start": "folded",
-      "offline-friends": "shown",
-      "dock-width": "adjustable",
-      "store-title": "both",
-      "palette-custom": {
-        "bg": "#141218",
-        "sidebar": "#19171d",
-        "surface": "#1d1b20",
-        "surface2": "#2b2930",
-        "field": "#0f0d13",
-        "ink": "#0d0b10",
-        "hover": "#36333d",
-        "selected": "#4a4458",
-        "track": "#49454f",
-        "border": "#5b5763",
-        "hairline": "rgba(255, 255, 255, .06)",
-        "divider": "rgba(255, 255, 255, .08)",
-        "strong": "#ffffff",
-        "text": "#e6e0e9",
-        "dim": "#ddd7e0",
-        "muted": "#cac4d0",
-        "faint": "#a49eac",
-        "accent": "#d0bcff",
-        "onAccent": "#381e72",
-        "play": "#388620"
-      }
-    },
-    "client": [
-      "options/appearance/font-motiva-sans.css",
-      "options/appearance/play-colour-accent.css",
-      "options/appearance/material-mica.css",
-      "options/appearance/see-through-strong.css",
-      "options/appearance/popups-solid.css",
-      "options/navigation/hover-short.css",
-      "options/library/logo-free.css",
-      "options/library/cover-chips-hover.css",
-      "options/library/collection-header-collapse.css",
-      "options/library/game-list-adjustable.css",
-      "options/friends/dock-adjustable.css"
-    ],
-    "web": [
-      "options/appearance/font-motiva-sans.css",
-      "options/appearance/play-colour-accent.css",
-      "options/web/store-title-both.css"
-    ],
-    "vars": {
-      "--se-bg": "#141218",
-      "--se-sidebar": "#19171d",
-      "--se-surface": "#1d1b20",
-      "--se-surface-2": "#2b2930",
-      "--se-field": "#0f0d13",
-      "--se-bg-ink": "#0d0b10",
-      "--se-hover": "#36333d",
-      "--se-selected": "#4a4458",
-      "--se-track": "#49454f",
-      "--se-border-strong": "#5b5763",
-      "--se-hairline": "rgba(255, 255, 255, .06)",
-      "--se-divider": "rgba(255, 255, 255, .08)",
-      "--se-text-strong": "#ffffff",
-      "--se-text": "#e6e0e9",
-      "--se-text-dim": "#ddd7e0",
-      "--se-text-muted": "#cac4d0",
-      "--se-text-faint": "#a49eac",
-      "--se-color-accent": "#d0bcff",
-      "--se-on-accent": "#381e72",
-      "--se-play": "#388620"
-    },
-    "hide": [
-      "[data-se-sec=\"reviewask\"]",
-      "[data-se-sec=\"workshop\"]",
-      "[data-se-ov-part=\"playtime\"]",
-      "[data-se-ov-part=\"recent\"]"
-    ],
-    "rail": 1,
-    "band": 1,
-    "news": 1,
-    "extras": 1,
-    "summary": 1,
-    "notice": 1
+const FILE_HASH_KEY = "dotfiles-sync.fileHash";
+const LEGACY_HASH_KEY = "dotfiles-sync.hash";
+
+const MANAGED_KEYS = [
+  "se-settings",
+  "se-home-board",
+  "se-fdock",
+  "se-fdock-hidden",
+  "se-list-hidden",
+  "se-list-w",
+  "se-view-collections",
+];
+
+const JSON_KEYS = new Set([
+  "se-settings",
+  "se-home-board",
+]);
+
+const FALLBACK_PALETTE = {
+  custom: {
+    bg: "#141218",
+    sidebar: "#19171d",
+    surface: "#1d1b20",
+    surface2: "#2b2930",
+    field: "#0f0d13",
+    ink: "#0d0b10",
+    hover: "#36333d",
+    selected: "#4a4458",
+    track: "#49454f",
+    border: "#5b5763",
+    hairline: "rgba(255, 255, 255, .06)",
+    divider: "rgba(255, 255, 255, .08)",
+    strong: "#ffffff",
+    text: "#e6e0e9",
+    dim: "#ddd7e0",
+    muted: "#cac4d0",
+    faint: "#a49eac",
+    accent: "#d0bcff",
+    onAccent: "#381e72",
+    play: "#388620",
   },
-  "se-home-board": {
-    "order": [
-      "fav",
-      "added",
-      "recent",
-      "random",
-      "picks",
-      "factivity",
-      "whatsnew"
-    ],
-    "panels": [
-      {
-        "type": "recent",
-        "span": 4,
-        "opts": {
-          "sort": "5",
-          "hours": "on",
-          "installed": "off"
-        }
-      },
-      {
-        "type": "factivity",
-        "span": 4,
-        "opts": {
-          "achievements": "on",
-          "firstplays": "on",
-          "purchases": "on",
-          "wishlists": "on",
-          "recommended": "on",
-          "shots": "on"
-        }
-      },
-      {
-        "type": "whatsnew",
-        "span": 4,
-        "opts": {
-          "updates": "on",
-          "releases": "on",
-          "sales": "on",
-          "events": "on",
-          "news": "on"
-        }
-      }
-    ],
-    "folded": true,
-    "add": true
+  vars: {
+    "--se-bg": "#141218",
+    "--se-sidebar": "#19171d",
+    "--se-surface": "#1d1b20",
+    "--se-surface-2": "#2b2930",
+    "--se-field": "#0f0d13",
+    "--se-bg-ink": "#0d0b10",
+    "--se-hover": "#36333d",
+    "--se-selected": "#4a4458",
+    "--se-track": "#49454f",
+    "--se-border-strong": "#5b5763",
+    "--se-hairline": "rgba(255, 255, 255, .06)",
+    "--se-divider": "rgba(255, 255, 255, .08)",
+    "--se-text-strong": "#ffffff",
+    "--se-text": "#e6e0e9",
+    "--se-text-dim": "#ddd7e0",
+    "--se-text-muted": "#cac4d0",
+    "--se-text-faint": "#a49eac",
+    "--se-color-accent": "#d0bcff",
+    "--se-on-accent": "#381e72",
+    "--se-play": "#388620",
   },
-  "se-fdock": "rail",
-  "se-fdock-hidden": "0",
-  "se-list-hidden": "1",
-  "se-list-w": "0.193",
-  "se-view-collections": "grid",
-  "global_launch_options.config": {
-    "globalLaunchOptions": "gamerun %command%",
-    "excludedGameIds": ""
-  }
 };
 
 function hashString(str) {
@@ -191,6 +73,77 @@ function hashString(str) {
     h = Math.imul(h, 16777619);
   }
   return (h >>> 0).toString(16);
+}
+
+function sortKeys(value) {
+  if (Array.isArray(value)) {
+    return value.map(sortKeys);
+  }
+  if (value && typeof value === "object") {
+    const out = {};
+    for (const key of Object.keys(value).sort()) {
+      if (value[key] !== undefined) {
+        out[key] = sortKeys(value[key]);
+      }
+    }
+    return out;
+  }
+  return value;
+}
+
+function stableStringify(value) {
+  return JSON.stringify(sortKeys(value), null, 2) + "\n";
+}
+
+function deepClone(value) {
+  return JSON.parse(JSON.stringify(value));
+}
+
+// Strip live Caelestia palette colours when palette === "custom" so wallpaper
+// scheme updates never dirty settings.json on disk.
+function normalizeSnapshot(rawSnapshot) {
+  if (!rawSnapshot || typeof rawSnapshot !== "object") return null;
+  const out = {};
+  for (const key of MANAGED_KEYS) {
+    if (!(key in rawSnapshot) || rawSnapshot[key] === undefined || rawSnapshot[key] === null) {
+      continue;
+    }
+    out[key] = deepClone(rawSnapshot[key]);
+  }
+  const se = out["se-settings"];
+  if (se && typeof se === "object" && se.values?.palette === "custom") {
+    delete se.values["palette-custom"];
+    delete se.vars;
+  }
+  return out;
+}
+
+function readLocalSnapshot(baseSettings) {
+  const seRaw = localStorage.getItem("se-settings");
+  if (!seRaw) return null;
+
+  const snapshot = {};
+  for (const key of MANAGED_KEYS) {
+    const raw = localStorage.getItem(key);
+    if (raw === null) {
+      if (baseSettings && key in baseSettings) {
+        snapshot[key] = deepClone(baseSettings[key]);
+      }
+      continue;
+    }
+    if (JSON_KEYS.has(key)) {
+      try {
+        snapshot[key] = JSON.parse(raw);
+      } catch {
+        if (baseSettings && key in baseSettings) {
+          snapshot[key] = deepClone(baseSettings[key]);
+        }
+      }
+    } else {
+      snapshot[key] = raw;
+    }
+  }
+  return normalizeSnapshot(snapshot);
 }
 
 function hexOf(c, fallback) {
@@ -276,33 +229,150 @@ function notifySettingsChanged(prev, next) {
   } catch {}
 }
 
-function applyDotfilesSettings() {
+function applySnapshotToLocalStorage(snapshot) {
+  let existingSe = null;
   try {
-    if (location.hostname !== "steamloopback.host") return;
+    const raw = localStorage.getItem("se-settings");
+    existingSe = raw ? JSON.parse(raw) : null;
+  } catch {}
 
-    const hashKey = "dotfiles-sync.hash";
-    const snapshotHash = hashString(JSON.stringify(SETTINGS));
-    if (localStorage.getItem(hashKey) === snapshotHash) return;
+  for (const [key, rawValue] of Object.entries(snapshot)) {
+    let value = deepClone(rawValue);
 
-    for (const [key, value] of Object.entries(SETTINGS)) {
-      const encoded = typeof value === "object" && value !== null
-        ? JSON.stringify(value)
-        : String(value);
-      const prev = localStorage.getItem(key);
-      if (prev !== encoded) {
-        localStorage.setItem(key, encoded);
-        try {
-          window.dispatchEvent(new StorageEvent("storage", { key, oldValue: prev, newValue: encoded }));
-        } catch {}
+    // Keep currently active custom palette colours until syncCaelestiaPalette() refreshes them.
+    if (key === "se-settings" && value && typeof value === "object" && value.values?.palette === "custom") {
+      if (!value.values["palette-custom"]) {
+        value.values["palette-custom"] =
+          existingSe?.values?.["palette-custom"] || FALLBACK_PALETTE.custom;
+      }
+      if (!value.vars) {
+        value.vars = existingSe?.vars || FALLBACK_PALETTE.vars;
       }
     }
 
-    localStorage.setItem(hashKey, snapshotHash);
-    try {
-      window.__seClient?.applyOptions?.();
-    } catch {}
+    const encoded = typeof value === "object" && value !== null
+      ? JSON.stringify(value)
+      : String(value);
+    const prev = localStorage.getItem(key);
+    if (prev !== encoded) {
+      localStorage.setItem(key, encoded);
+      try {
+        window.dispatchEvent(new StorageEvent("storage", { key, oldValue: prev, newValue: encoded }));
+      } catch {}
+    }
+  }
+
+  try {
+    window.__seClient?.applyOptions?.();
+  } catch {}
+}
+
+let syncReady = false;
+let initInProgress = false;
+let savingSettings = false;
+let lastFileSettings = null;
+let lastSyncedHash = null;
+
+async function saveSnapshotToDisk(snapshot) {
+  if (savingSettings || typeof Millennium?.callServerMethod !== "function") return false;
+  savingSettings = true;
+  try {
+    const serialized = stableStringify(snapshot);
+    const hash = hashString(serialized);
+    const res = await Millennium.callServerMethod(pluginName, "save_settings", {
+      settings_json: serialized,
+    });
+    if (res === "ok") {
+      lastFileSettings = snapshot;
+      lastSyncedHash = hash;
+      localStorage.setItem(FILE_HASH_KEY, hash);
+      localStorage.removeItem(LEGACY_HASH_KEY);
+      return true;
+    }
+    console.warn(`[${pluginName}] failed to save settings.json:`, res);
+    return false;
   } catch (err) {
-    console.warn(`[${pluginName}] failed to sync settings:`, err);
+    console.warn(`[${pluginName}] failed to save settings.json:`, err);
+    return false;
+  } finally {
+    savingSettings = false;
+  }
+}
+
+async function initTwoWaySync() {
+  if (syncReady || initInProgress) return;
+  if (location.hostname !== "steamloopback.host") return;
+  if (typeof Millennium?.callServerMethod !== "function") return;
+
+  initInProgress = true;
+  try {
+    const rawFile = await Millennium.callServerMethod(pluginName, "get_settings", {});
+    let fileSettings = null;
+    if (rawFile && rawFile !== "null") {
+      try {
+        fileSettings = normalizeSnapshot(JSON.parse(rawFile));
+      } catch (err) {
+        console.warn(`[${pluginName}] invalid settings.json, ignoring file:`, err);
+      }
+    }
+
+    const storedFileHash = localStorage.getItem(FILE_HASH_KEY);
+
+    if (fileSettings) {
+      const fileSerialized = stableStringify(fileSettings);
+      const fileHash = hashString(fileSerialized);
+      lastFileSettings = fileSettings;
+
+      const localSnapshot = readLocalSnapshot(fileSettings);
+      const localHash = localSnapshot ? hashString(stableStringify(localSnapshot)) : null;
+
+      if (storedFileHash === null && localSnapshot && localStorage.getItem(LEGACY_HASH_KEY)) {
+        // First run after upgrading from v1.2.0: preserve any tweaks already made in Steam.
+        lastSyncedHash = fileHash;
+        localStorage.setItem(FILE_HASH_KEY, fileHash);
+        localStorage.removeItem(LEGACY_HASH_KEY);
+        if (localHash && localHash !== fileHash) {
+          await saveSnapshotToDisk(localSnapshot);
+        }
+      } else if (storedFileHash !== fileHash) {
+        // Fresh install or settings.json updated externally (e.g. via waysync deploy).
+        applySnapshotToLocalStorage(fileSettings);
+        lastSyncedHash = fileHash;
+        localStorage.setItem(FILE_HASH_KEY, fileHash);
+        localStorage.removeItem(LEGACY_HASH_KEY);
+      } else {
+        // File has not changed externally since last sync; export any unsaved Steam edits.
+        lastSyncedHash = fileHash;
+        if (localSnapshot && localHash !== fileHash) {
+          await saveSnapshotToDisk(localSnapshot);
+        }
+      }
+    } else {
+      const localSnapshot = readLocalSnapshot(null);
+      if (localSnapshot) {
+        await saveSnapshotToDisk(localSnapshot);
+      }
+    }
+
+    syncReady = true;
+    await syncCaelestiaPalette();
+  } catch (err) {
+    console.warn(`[${pluginName}] failed to initialize settings sync:`, err);
+  } finally {
+    initInProgress = false;
+  }
+}
+
+async function exportLocalChangesIfNeeded() {
+  if (!syncReady || savingSettings) return;
+  if (location.hostname !== "steamloopback.host") return;
+
+  const localSnapshot = readLocalSnapshot(lastFileSettings);
+  if (!localSnapshot) return;
+
+  const localHash = hashString(stableStringify(localSnapshot));
+  if (localHash !== lastSyncedHash) {
+    await saveSnapshotToDisk(localSnapshot);
   }
 }
 
@@ -364,14 +434,30 @@ async function syncCaelestiaPalette() {
   }
 }
 
+async function tick() {
+  if (!syncReady) {
+    await initTwoWaySync();
+    return;
+  }
+  await exportLocalChangesIfNeeded();
+  await syncCaelestiaPalette();
+}
+
 (window.PLUGIN_LIST ||= {})[pluginName] ||= {};
 clearLegacyLiveStyle();
-applyDotfilesSettings();
-syncCaelestiaPalette();
-window.addEventListener("focus", syncCaelestiaPalette);
-window.addEventListener("storage", (e) => {
-  if (e.key === "se-settings" || e.key === null) {
-    syncCaelestiaPalette();
+tick();
+window.addEventListener("focus", tick);
+window.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") {
+    exportLocalChangesIfNeeded();
   }
 });
-setInterval(syncCaelestiaPalette, 2000);
+window.addEventListener("pagehide", () => {
+  exportLocalChangesIfNeeded();
+});
+window.addEventListener("storage", (e) => {
+  if (!e.key || MANAGED_KEYS.includes(e.key)) {
+    tick();
+  }
+});
+setInterval(tick, 2000);
