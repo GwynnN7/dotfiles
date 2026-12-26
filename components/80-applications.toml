@@ -107,18 +107,9 @@ post_reinstall = [
 [[components]]
 name = "openrgb"
 category = "apps"
-environments = ["caelestia", "novae"]
 devices = ["desktop"]
 default = false
-packages = ["openrgb", "caelestia-rgb-sync"]
-post_install = [
-    "rm -f \"${XDG_CONFIG_HOME:-$HOME/.config}/caelestia-rgb/config.toml\" 2>/dev/null || true",
-    "caelestia-rgb-sync init",
-    "sed -i 's/primaryPaletteKeyColor\"/primaryPaletteKeyColour\"/' \"${XDG_CONFIG_HOME:-$HOME/.config}/caelestia-rgb/config.toml\" 2>/dev/null || true",
-    "caelestia-rgb-sync calibrate device",
-    "caelestia-rgb-sync calibrate global",
-]
-post_deploy = ["caelestia-rgb-sync apply"]
+packages = ["openrgb"]
 
 [[components]]
 name = "cortana"

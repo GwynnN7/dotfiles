@@ -1,6 +1,6 @@
 pkgname=astra-wormhole-git
 pkgver=1.0.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Material 3 Expressive XDG Desktop Portal backend for Wayland and Hyprland"
 arch=('x86_64')
 url="https://github.com/AstraSuite/Wormhole"
@@ -24,8 +24,20 @@ makedepends=(
     'git'
 )
 
-source=("$pkgname::git+$url.git")
-sha256sums=('SKIP')
+source=(
+    "$pkgname::git+$url.git"
+    'wormhole-wallpaper-fix.patch'
+)
+sha256sums=(
+    'SKIP'
+    'SKIP'
+)
+
+prepare() {
+    cd "$srcdir/$pkgname"
+
+    patch -Np1 -i "$srcdir/wormhole-wallpaper-fix.patch"
+}
 
 pkgver() {
     cd "$srcdir/$pkgname"

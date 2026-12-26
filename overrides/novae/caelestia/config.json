@@ -29,7 +29,6 @@
         "iconTheme": "Nest",
         "iconThemeDark": "Nest",
         "iconThemeLight": "Nest",
-        "postHook": "caelestia-rgb-sync apply",
         "targets": {
             "btop": true,
             "cava": true,

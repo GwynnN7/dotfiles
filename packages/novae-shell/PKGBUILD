@@ -40,17 +40,10 @@ provides=($_pkgname 'caelestia-shell' 'caelestia-shell-git' 'midnight-shell' 'mi
 conflicts=($_pkgname 'caelestia-shell' 'caelestia-shell-git' 'midnight-shell' 'midnight-shell-git')
 source=(
   "$pkgname::git+$url.git"
-  "shell.patch"
 )
 sha256sums=(
   'SKIP'
-  'SKIP'
 )
-
-prepare() {
-  cd "${srcdir}/${pkgname}"
-  patch -Np1 -i "${srcdir}/shell.patch"
-}
 
 pkgver() {
   cd "${srcdir}/${pkgname}"
