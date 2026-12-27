@@ -5,7 +5,6 @@ name = "cachyos-bloat"
 category = "cleanup"
 type = "remove"
 packages = [
-    "cachyos-packageinstaller",
     "cachyos-zsh-config",
 ]
 

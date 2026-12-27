@@ -29,10 +29,10 @@ dest = "$XDG_CONFIG_HOME/wireplumber"
 devices = ["desktop"]
 
 [[components]]
-name = "pacseek"
+name = "package-manager"
 category = "system"
 default = true
-packages = ["pacseek"]
+packages = ["pacseek", "cachyos-packageinstaller"]
 [[components.files]]
 src = "pacseek"
 dest = "$XDG_CONFIG_HOME/pacseek"

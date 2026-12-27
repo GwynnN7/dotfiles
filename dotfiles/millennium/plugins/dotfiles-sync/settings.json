@@ -53,30 +53,32 @@
   "se-settings": {
     "band": 1,
     "client": [
-      "options/appearance/font-motiva-sans.css",
       "options/appearance/play-colour-accent.css",
+      "options/appearance/font-motiva-sans.css",
+      "options/appearance/popups-solid.css",
+      "options/appearance/focus-ring-off.css",
       "options/appearance/material-mica.css",
       "options/appearance/see-through-strong.css",
-      "options/appearance/popups-solid.css",
       "options/navigation/hover-short.css",
       "options/library/logo-free.css",
+      "options/library/artwork-button-off.css",
+      "options/library/game-list-adjustable.css",
       "options/library/cover-chips-hover.css",
       "options/library/collection-header-collapse.css",
-      "options/library/game-list-adjustable.css",
       "options/friends/dock-adjustable.css"
     ],
     "extras": 1,
     "hide": [
       "[data-se-sec=\"reviewask\"]",
-      "[data-se-sec=\"workshop\"]",
-      "[data-se-ov-part=\"playtime\"]",
-      "[data-se-ov-part=\"recent\"]"
+      "[data-se-sec=\"community\"]",
+      "[data-se-sec=\"workshop\"]"
     ],
     "news": 1,
     "notice": 1,
     "rail": 1,
     "summary": 1,
     "values": {
+      "artwork-button": "off",
       "blur-material": "mica",
       "dock-start": "folded",
       "dock-width": "adjustable",
@@ -107,8 +109,18 @@
       "logo-place": "free",
       "menu-hover": "on",
       "offline-friends": "shown",
+      "overlay-cards-start": "choice",
+      "overlay-cards-start-list": [
+        "overview"
+      ],
       "palette": "custom",
       "panel-style": "open",
+      "play-bar-sites": [
+        "nexus",
+        "pcgw",
+        "steamdb"
+      ],
+      "play-bar-sites-open": "steam",
       "play-colour": "accent",
       "rail-recent": "on",
       "rail-recent-click": "page",
@@ -120,11 +132,13 @@
       "stage-count": "8",
       "stage-cycle": "off",
       "stage-motion": "parallax",
+      "startup": "splash",
       "store-title": "both"
     },
     "web": [
-      "options/appearance/font-motiva-sans.css",
       "options/appearance/play-colour-accent.css",
+      "options/appearance/font-motiva-sans.css",
+      "options/appearance/focus-ring-off.css",
       "options/web/store-title-both.css"
     ]
   },

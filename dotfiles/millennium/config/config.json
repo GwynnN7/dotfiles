@@ -27,7 +27,9 @@
       "dotfiles-sync",
       "protondb",
       "size-on-disk",
-      "hltb-for-millennium"
+      "hltb-for-millennium",
+      "game-theme-song",
+      "com.bamboofury.game-theme-song"
     ]
   },
   "themes": {
