@@ -4,7 +4,7 @@ local scheme = require("scheme.current")
 hl.config({
     general = {
         layout          = "scrolling",
-        allow_tearing   = true,
+        allow_tearing   = false, -- Enabled via Caelestia Game Mode
 
         gaps_workspaces = vars.workspaceGaps,
         gaps_in         = vars.windowGapsIn,

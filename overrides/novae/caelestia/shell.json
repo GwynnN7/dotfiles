@@ -497,7 +497,47 @@
         },
         "battery": {
             "powerManagement": {
-                "enabled": true
+                "enabled": true,
+                "profileBehaviors": {
+                    "balanced": {
+                        "disableAnimations": "",
+                        "disableTransparency": "",
+                        "setRefreshRate": ""
+                    },
+                    "gameMode": {
+                        "disableTransparency": "disable",
+                        "enableDnd": "enable",
+                        "inhibitIdle": "enable",
+                        "nightLight": "disable",
+                        "options": {
+                            "decoration:glow:enabled": false,
+                            "decoration:wobble:enabled": false,
+                            "general:allow_tearing": 1,
+                            "general:border_size": 1,
+                            "general:gaps_in": 0,
+                            "general:gaps_out": 0,
+                            "input:accel_profile": "flat",
+                            "render:direct_scanout": 2
+                        },
+                        "setRefreshRate": ""
+                    },
+                    "performance": {
+                        "disableAnimations": "",
+                        "disableBlur": "",
+                        "disableRounding": ""
+                    },
+                    "powerSaver": {
+                        "disableAnimations": "disable",
+                        "disableBlur": "disable",
+                        "disableRounding": "disable",
+                        "disableShadows": "disable",
+                        "disableTransparency": "disable",
+                        "options": {
+                            "decoration:dim_inactive": true
+                        },
+                        "setRefreshRate": ""
+                    }
+                }
             }
         },
         "idle": {
@@ -535,6 +575,198 @@
     },
     "launcher": {
         "actionPrefix": "/",
+        "actions": [
+            {
+                "command": [
+                    "autocomplete",
+                    "b"
+                ],
+                "dangerous": false,
+                "description": "\u0001Open a link or search the web in your default browser",
+                "enabled": true,
+                "icon": "public",
+                "name": "\u0001launcher action\u0004Browser"
+            },
+            {
+                "command": [
+                    "autocomplete",
+                    "ai"
+                ],
+                "dangerous": false,
+                "description": "\u0001Ask a question with the configured AI service",
+                "enabled": true,
+                "icon": "auto_awesome",
+                "name": "\u0001launcher action\u0004AI search"
+            },
+            {
+                "command": [
+                    "autocomplete",
+                    "calc"
+                ],
+                "dangerous": false,
+                "description": "\u0001Do simple maths equations (powered by Qalc)",
+                "enabled": true,
+                "icon": "calculate",
+                "name": "\u0001launcher action\u0004Calculator"
+            },
+            {
+                "command": [
+                    "autocomplete",
+                    "clip"
+                ],
+                "dangerous": false,
+                "description": "\u0001Search clipboard history",
+                "enabled": true,
+                "icon": "content_paste",
+                "name": "\u0001launcher action\u0004Clipboard"
+            },
+            {
+                "command": [
+                    "autocomplete",
+                    "emoji"
+                ],
+                "dangerous": false,
+                "description": "\u0001Search emojis and symbols, and copy one",
+                "enabled": true,
+                "icon": "mood",
+                "name": "\u0001launcher action\u0004Emoji"
+            },
+            {
+                "command": [
+                    "lens"
+                ],
+                "dangerous": false,
+                "description": "\u0001Search a captured region with Google Lens",
+                "enabled": true,
+                "icon": "image_search",
+                "name": "\u0001launcher action\u0004Google Lens"
+            },
+            {
+                "command": [
+                    "ocr"
+                ],
+                "dangerous": false,
+                "description": "\u0001Capture a region and copy detected text",
+                "enabled": true,
+                "icon": "text_fields",
+                "name": "\u0001launcher action\u0004OCR"
+            },
+            {
+                "command": [
+                    "qrscan"
+                ],
+                "dangerous": false,
+                "description": "\u0001Capture a region and copy the QR code or barcode in it",
+                "enabled": true,
+                "icon": "qr_code_scanner",
+                "name": "\u0001launcher action\u0004QR & barcode scanner"
+            },
+            {
+                "command": [
+                    "colourpicker"
+                ],
+                "dangerous": false,
+                "description": "\u0001Pick a colour from the screen and copy it to the clipboard",
+                "enabled": true,
+                "icon": "colorize",
+                "name": "\u0001launcher action\u0004Colour picker"
+            },
+            {
+                "command": [
+                    "autocomplete",
+                    "wallpaper"
+                ],
+                "dangerous": false,
+                "description": "\u0001Change the current wallpaper",
+                "enabled": true,
+                "icon": "image",
+                "name": "\u0001launcher action\u0004Wallpaper"
+            },
+            {
+                "command": [
+                    "autocomplete",
+                    "ssh"
+                ],
+                "dangerous": false,
+                "description": "\u0001Connect to a configured SSH host",
+                "enabled": true,
+                "icon": "terminal",
+                "name": "\u0001launcher action\u0004SSH"
+            },
+            {
+                "command": [
+                    "webcam"
+                ],
+                "dangerous": false,
+                "description": "\u0001Show a live picture from the webcam",
+                "enabled": false,
+                "icon": "videocam",
+                "name": "\u0001launcher action\u0004Webcam mirror"
+            },
+            {
+                "command": [
+                    "poweroff"
+                ],
+                "dangerous": true,
+                "description": "\u0001Shutdown the system",
+                "enabled": true,
+                "icon": "power_settings_new",
+                "name": "\u0001launcher action\u0004Shutdown"
+            },
+            {
+                "command": [
+                    "reboot"
+                ],
+                "dangerous": true,
+                "description": "\u0001Reboot the system",
+                "enabled": true,
+                "icon": "cached",
+                "name": "\u0001launcher action\u0004Reboot"
+            },
+            {
+                "command": [
+                    "logout"
+                ],
+                "dangerous": true,
+                "description": "\u0001Log out of the current session",
+                "enabled": true,
+                "icon": "exit_to_app",
+                "name": "\u0001launcher action\u0004Logout"
+            },
+            {
+                "command": [
+                    "loginctl",
+                    "lock-session"
+                ],
+                "dangerous": false,
+                "description": "\u0001Lock the current session",
+                "enabled": true,
+                "icon": "lock",
+                "name": "\u0001launcher action\u0004Lock"
+            },
+            {
+                "command": [
+                    "suspendThenHibernate"
+                ],
+                "dangerous": false,
+                "description": "\u0001Suspend then hibernate",
+                "enabled": true,
+                "icon": "bedtime",
+                "name": "\u0001launcher action\u0004Sleep"
+            },
+            {
+                "command": [
+                    "ipc",
+                    "nexus",
+                    "open"
+                ],
+                "dangerous": false,
+                "description": "\u0001Configure the shell",
+                "enabled": true,
+                "icon": "settings",
+                "name": "\u0001launcher action\u0004Settings"
+            }
+        ],
         "aiModel": "gemini-4-hydrogen",
         "enableAiSearch": true,
         "enableClipboard": true,
@@ -784,6 +1016,7 @@
         "discord": {
             "enabled": false
         },
+        "effectiveGpuLoad": true,
         "equalizer": true,
         "lyricsBackend": "Auto",
         "repoPath": "/home/gwynn7/Projects/caelestia/shell",
@@ -814,16 +1047,6 @@
             ],
             "sleep": [
                 "suspend"
-            ],
-            "steamos": [
-                "sh",
-                "-c",
-                "steamos-session-select gamescope || systemctl reboot"
-            ],
-            "windows": [
-                "sh",
-                "-c",
-                "cortana service &>/dev/null && cortana api computer -cmd BootIntoOtherOperatingSystem | cortana notify || systemctl reboot"
             ]
         },
         "entries": [
@@ -842,23 +1065,13 @@
             {
                 "enabled": true,
                 "id": "logout"
-            },
-            {
-                "enabled": true,
-                "id": "steamos"
-            },
-            {
-                "enabled": true,
-                "id": "windows"
             }
         ],
         "icons": {
             "logout": "exit_to_app",
             "reboot": "cached",
             "shutdown": "power_settings_new",
-            "sleep": "bedtime",
-            "steamos": "stadia_controller",
-            "windows": "window"
+            "sleep": "bedtime"
         }
     },
     "sidebar": {
@@ -903,23 +1116,6 @@
             "recorder": true,
             "toggleColumns": 5
         },
-        "gameMode": {
-            "options": {
-                "animations:enabled": 0,
-                "decoration:active_opacity": 1,
-                "decoration:blur:enabled": 0,
-                "decoration:fullscreen_opacity": 1,
-                "decoration:glow:enabled": 0,
-                "decoration:inactive_opacity": 1,
-                "decoration:rounding": 0,
-                "decoration:shadow:enabled": 0,
-                "decoration:wobble:enabled": 0,
-                "general:border_size": 1,
-                "general:gaps_in": 0,
-                "general:gaps_out": 0,
-                "input:accel_profile": "flat"
-            }
-        },
         "maxToasts": 1,
         "quickToggles": [
             {
@@ -958,13 +1154,18 @@
                 "span": 1
             },
             {
-                "enabled": true,
+                "enabled": false,
                 "id": "webcam",
                 "span": 1
             },
             {
                 "enabled": true,
                 "id": "settings",
+                "span": 1
+            },
+            {
+                "enabled": true,
+                "id": "rgb",
                 "span": 1
             }
         ],

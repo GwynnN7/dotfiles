@@ -31,7 +31,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("systemctl --user --quiet cat desktop-shell.service >/dev/null 2>&1 && systemctl --user start desktop-shell.service")
 
     -- Optional desktop integrations
-    hl.exec_cmd("systemctl --user --quiet cat openrgb.service >/dev/null 2>&1 && systemctl --user start openrgb.service")
     hl.exec_cmd("command -v cortana >/dev/null 2>&1 && cortana idle off")
 end)
 

@@ -1,6 +1,6 @@
 pkgname=caelestia-connect-git
 pkgver=r16.a423a05
-pkgrel=2
+pkgrel=3
 pkgdesc="KDE Connect compatible client for the Caelestia shell"
 arch=('any')
 url="https://github.com/maylton/caelestia-connect"
@@ -36,19 +36,8 @@ optdepends=(
 )
 provides=('caelestia-connect')
 conflicts=('caelestia-connect')
-source=(
-  "$_srcname::git+$url.git"
-  'integrate.patch'
-)
-sha256sums=(
-  'SKIP'
-  'SKIP'
-)
-
-prepare() {
-  cd "$srcdir/$_srcname"
-  patch -Np1 -i "$srcdir/integrate.patch"
-}
+source=("$_srcname::git+$url.git")
+sha256sums=('SKIP')
 
 pkgver() {
   cd "$srcdir/$_srcname"
@@ -63,11 +52,6 @@ package() {
   # Keep the Python application in a private, package-owned directory.
   install -d "$pkgdir/usr/lib/caelestia-connect"
   cp -a caelestia_connect "$pkgdir/usr/lib/caelestia-connect/"
-
-  # integrate.py loads the QML payload relative to its own directory, so the
-  # complete caelestia tree must be installed alongside it.
-  cp -a caelestia "$pkgdir/usr/lib/caelestia-connect/"
-  chmod 755 "$pkgdir/usr/lib/caelestia-connect/caelestia/integrate.py"
 
   # Executable entry points.
   install -d "$pkgdir/usr/bin"
@@ -84,60 +68,6 @@ EOF
 caelestia-connect:caelestia_connect.ui
 caelestia-connectd:caelestia_connect.daemon
 caelestia-connect-cli:caelestia_connect.cli
-EOF
-
-  # Explicit command for applying or removing Caelestia shell integration.
-  cat >"$pkgdir/usr/bin/caelestia-connect-integrate" <<'EOF'
-#!/bin/sh
-has_shell=0
-for arg in "$@"; do
-  case "$arg" in
-    --shell|--shell=*) has_shell=1; break ;;
-  esac
-done
-if [ "$has_shell" -eq 1 ]; then
-  exec /usr/bin/python /usr/lib/caelestia-connect/caelestia/integrate.py "$@"
-fi
-if [ -n "${CAELESTIA_SHELL_DIR:-}" ]; then
-  shell_dir="$CAELESTIA_SHELL_DIR"
-elif [ -d "${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/caelestia" ]; then
-  shell_dir="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/caelestia"
-else
-  shell_dir="/etc/xdg/quickshell/caelestia"
-fi
-exec /usr/bin/python /usr/lib/caelestia-connect/caelestia/integrate.py \
-  --shell "$shell_dir" "$@"
-EOF
-  chmod 755 "$pkgdir/usr/bin/caelestia-connect-integrate"
-
-  # Automatically apply and keep system-wide Caelestia shell integration in sync
-  # across caelestia-connect and Caelestia shell package upgrades/removals.
-  install -Dm644 /dev/stdin \
-    "$pkgdir/usr/share/libalpm/hooks/90-caelestia-connect-integrate.hook" <<'EOF'
-[Trigger]
-Operation = Install
-Operation = Upgrade
-Type = Path
-Target = etc/xdg/quickshell/caelestia/*
-Target = usr/lib/caelestia-connect/caelestia/*
-
-[Action]
-Description = Integrating Caelestia Connect into Caelestia shell...
-When = PostTransaction
-Exec = /bin/sh -c 'if [ -f /etc/xdg/quickshell/caelestia/modules/bar/components/StatusIcons.qml ]; then /usr/bin/caelestia-connect-integrate --shell /etc/xdg/quickshell/caelestia; fi'
-EOF
-
-  install -Dm644 /dev/stdin \
-    "$pkgdir/usr/share/libalpm/hooks/10-caelestia-connect-unintegrate.hook" <<'EOF'
-[Trigger]
-Operation = Remove
-Type = Path
-Target = usr/lib/caelestia-connect/caelestia/integrate.py
-
-[Action]
-Description = Removing Caelestia Connect integration from Caelestia shell...
-When = PreTransaction
-Exec = /bin/sh -c 'if [ -x /usr/bin/caelestia-connect-integrate ] && [ -f /etc/xdg/quickshell/caelestia/modules/bar/components/StatusIcons.qml ]; then /usr/bin/caelestia-connect-integrate --shell /etc/xdg/quickshell/caelestia --uninstall; fi'
 EOF
 
   # Desktop entry and icon.

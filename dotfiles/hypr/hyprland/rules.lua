@@ -144,6 +144,9 @@ tagged_rule(game_tag, {
     "steam_app_default", -- Lutris games
     "gamescope",         -- Gamescope
 }, "class")
+tagged_rule(game_tag, {
+    { content = 3 }, -- Wayland wp_content_type_v1 game content type
+})
 
 
 -- Xwayland popups
@@ -217,7 +220,7 @@ create_tag(float_50_60_tag, { float = true, size = "(monitor_w*0.5) (monitor_h*0
 create_tag(float_60_70_tag, { float = true, size = "(monitor_w*0.6) (monitor_h*0.7)", center = true })
 create_tag(float_70_80_tag, { float = true, size = "(monitor_w*0.7) (monitor_h*0.8)", center = true })
 create_tag(cortana_tag, { float = true, size = "(monitor_w*0.65) (monitor_h*0.65)", center = true })
-create_tag(game_tag, { opaque = true, immediate = true, idle_inhibit = "always", render_unfocused = true })
+create_tag(game_tag, { opaque = true, opacity = "1.0 override", immediate = true, idle_inhibit = "always", render_unfocused = true })
 create_tag(xwl_popup_tag, {
     no_dim = true,
     no_shadow = true,
