@@ -5,3 +5,4 @@ Type=Application
 Name=Cortana
 Exec=brave-origin --app="https://cortana.pleco-allosaurus.ts.net/kiosk" --new-window
 Icon=/home/gwynn7/Projects/Cortana/CortanaLib/Storage/cortana_round.png
+StartupWMClass=brave-cortana.pleco-allosaurus.ts.net__kiosk-Default

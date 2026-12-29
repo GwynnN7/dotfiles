@@ -1,5 +1,7 @@
 {
     "enabled": true,
     "style": "attached",
-    "windows": "hide"
+    "windows": "hide",
+    "perMonitor": true,
+    "showSpecial": false
 }

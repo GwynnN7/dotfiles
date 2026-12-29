@@ -54,3 +54,11 @@ bind({ "XF86AudioPlay", "XF86AudioPause" }, hl.dsp.global("caelestia:mediaToggle
 bind("XF86AudioNext", hl.dsp.global("caelestia:mediaNext"), flags.locked)
 bind("XF86AudioPrev", hl.dsp.global("caelestia:mediaPrev"), flags.locked)
 bind("XF86AudioStop", hl.dsp.global("caelestia:mediaStop"), flags.locked)
+bind("SUPER + Page_Up", hl.dsp.global("caelestia:mediaVolumeUp"), flags.locked_repeating)
+bind("SUPER + Page_Down", hl.dsp.global("caelestia:mediaVolumeDown"), flags.locked_repeating)
+
+-- Volume
+bind("XF86AudioMute", hl.dsp.global("caelestia:volumeMute"), flags.locked)
+bind({ "XF86AudioMicMute", "F13" }, hl.dsp.global("caelestia:micMute"), flags.locked)
+bind("XF86AudioRaiseVolume", hl.dsp.global("caelestia:volumeUp"), flags.locked_repeating)
+bind("XF86AudioLowerVolume", hl.dsp.global("caelestia:volumeDown"), flags.locked_repeating)
