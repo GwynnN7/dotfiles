@@ -1,62 +1,49 @@
 schema_version = 1
 
-[defaults]
-preset = "default"
-
-[defaults.base_env]
-PROTON_DISCORD_BRIDGE = "1"
-PROTON_LOCAL_SHADER_CACHE = "1"
-
-[hooks]
-enabled = true
+[hook_settings]
 end_delay_ms = 2500
 command_timeout_ms = 3000
-on_start = [
-    "lact cli profile set Gaming",
-    "caelestia shell ipc gameMode enable",
-    "sudo /usr/bin/scxctl switch --sched lavd",
-    "echo 'Game Started' | cortana notify",
-]
-on_end = [
-    "lact cli profile set Default",
-    "caelestia shell ipc gameMode disable",
-    "sudo /usr/bin/scxctl restore",
-    "echo 'Game Stopped' | cortana notify",
-]
+
+[optiscaler]
+channel = "nightly"
+fsr4_version = "FSR_4.1.2_RX6000_Exact"
+optipatcher = "latest"
+output_upscaler = "fsr4"
+
+[optiscaler.frame_gen]
+output = "xe_fg"
+route = "dlss_g_streamline"
+
+[optiscaler.shortcuts]
+menu = "0x21"
+fps_overlay = "0x2D"
+fps_cycle = "0x24"
+fg_toggle = "0x22"
 
 [session_rules.steamos.force]
+app2unit = false
 gamescope = false
 wayland = false
 
 [session_rules.steamos.remap.overlay]
 mangoapp = "mangohud"
 
-[session_rules.steamos.hooks]
-enabled = true
-mode = "replace"
-on_start = [
-    "lact cli profile set Gaming",
-    "sudo /usr/bin/scxctl switch --sched lavd",
-]
-on_end = [
-    "lact cli profile set Default",
-    "sudo /usr/bin/scxctl restore",
-]
+[session_rules.steamos.force_hooks]
+caelestia-gamemode = false
+cortana-notify = false
 
 [[options]]
 id = "app2unit"
-name = "App2Unit (Systemd Scope)"
+name = "App2Unit"
 group = "Wrappers"
 description = "Launch the game inside an isolated systemd scope"
 kind = "toggle"
 priority = 0
-when_session = ["hyprland"]
-slot = "outer_wrapper"
+slot = "global"
 on_args = [
     "app2unit",
     "--",
 ]
-global_default = true
 
 [[options]]
 id = "game-performance"
@@ -65,9 +52,8 @@ group = "Wrappers"
 description = "Switch to the CPU performance power profile and inhibit screensaver"
 kind = "toggle"
 priority = 10
-slot = "outer_wrapper"
+slot = "global"
 on_args = ["game-performance"]
-global_default = true
 
 [[options]]
 id = "gamescope"
@@ -77,7 +63,7 @@ description = "Run the game inside Gamescope"
 kind = "toggle"
 priority = 10
 cli_flag = "gamescope"
-slot = "pre_env_wrapper"
+slot = "outer"
 on_args = [
     "gamescope",
     "-W",
@@ -91,7 +77,6 @@ on_args = [
     "{injected_args}",
     "--",
 ]
-global_default = false
 
 [[options]]
 id = "goverlay"
@@ -101,12 +86,11 @@ description = "Use GOverlay's bgmod global wrapper"
 kind = "toggle"
 priority = 20
 cli_flag = "goverlay"
-slot = "pre_env_wrapper"
+slot = "outer"
 on_args = [
     "{home}/.local/share/goverlay/gameconfig/global/bgmod",
     "--",
 ]
-global_default = false
 
 [[options]]
 id = "overlay"
@@ -115,8 +99,7 @@ group = "Wrappers"
 description = "Performance HUD overlay"
 kind = "choice"
 priority = 30
-slot = "inner_wrapper"
-global_default = "mangohud"
+slot = "inner"
 
 [[options.choices]]
 id = "disabled"
@@ -126,7 +109,7 @@ label = "Disabled"
 id = "mangohud"
 label = "Enabled"
 cli_flag = "mangohud"
-slot = "inner_wrapper"
+slot = "inner"
 args = ["mangohud"]
 
 [[options.choices]]
@@ -139,14 +122,106 @@ target = "gamescope"
 args = ["--mangoapp"]
 
 [[options]]
+id = "wayland"
+name = "Enable Wayland"
+group = "Environment"
+description = "Use Proton's native Wine-Wayland driver"
+kind = "toggle"
+priority = 0
+cli_flag = "wayland"
+slot = "env"
+
+[options.on_env]
+PROTON_ENABLE_WAYLAND = "1"
+
+[options.off_env]
+PROTON_ENABLE_WAYLAND = "0"
+
+[[options]]
+id = "hdr"
+name = "Enable HDR"
+group = "Environment"
+description = "Enable HDR in Proton/DXVK and Gamescope"
+kind = "toggle"
+priority = 10
+cli_flag = "hdr"
+slot = "env"
+
+[options.on_env]
+DXVK_HDR = "1"
+PROTON_ENABLE_HDR = "1"
+
+[options.off_env]
+DXVK_NO_HDR = "1"
+
+[options.inject_args]
+target = "gamescope"
+args = ["--hdr-enabled"]
+
+[[options]]
+id = "zink"
+name = "Enable Zink"
+group = "Environment"
+description = "Run OpenGL games on top of Vulkan using Mesa's Zink driver"
+kind = "toggle"
+priority = 20
+cli_flag = "zink"
+slot = "env"
+
+[options.on_env]
+MESA_LOADER_DRIVER_OVERRIDE = "zink"
+
+[[options]]
+id = "fsr-watermark"
+name = "Enable FSR Watermark"
+group = "Environment"
+description = "Display Proton-CachyOS's FSR4 status indicator"
+kind = "toggle"
+priority = 30
+cli_flag = "fsr-watermark"
+slot = "env"
+
+[options.on_env]
+PROTON_FSR4_INDICATOR = "1"
+
+[[options]]
+id = "discord-bridge"
+name = "Discord Bridge"
+group = "Environment"
+description = "Allows sharing game activity via Discord RPC"
+kind = "toggle"
+priority = 40
+slot = "env"
+
+[options.on_env]
+PROTON_DISCORD_BRIDGE = "1"
+
+[options.off_env]
+PROTON_DISCORD_BRIDGE = "0"
+
+[[options]]
+id = "local-shader-cache"
+name = "Local Shader Cache"
+group = "Environment"
+description = "Enables local per-game shader cache"
+kind = "toggle"
+priority = 50
+slot = "env"
+
+[options.on_env]
+PROTON_LOCAL_SHADER_CACHE = "1"
+
+[options.off_env]
+PROTON_LOCAL_SHADER_CACHE = "0"
+
+[[options]]
 id = "nvapi"
 name = "NVAPI"
 group = "Environment"
 description = "Control NVIDIA NVAPI exposure in Proton"
 kind = "choice"
-priority = 10
+priority = 60
 slot = "env"
-global_default = "unset"
 
 [[options.choices]]
 id = "unset"
@@ -169,71 +244,24 @@ cli_flag = "no-nvapi"
 PROTON_DISABLE_NVAPI = "1"
 
 [[options]]
-id = "wayland"
-name = "Enable Wayland"
-group = "Environment"
-description = "Use Proton's native Wine-Wayland driver"
+id = "skip-launcher"
+name = "Skip Launcher"
+group = "Game Arguments"
+description = "Skip the initial launcher when booting a game"
 kind = "toggle"
-priority = 20
-cli_flag = "wayland"
-slot = "env"
-global_default = true
-
-[options.on_env]
-PROTON_ENABLE_WAYLAND = "1"
-
-[options.off_env]
-PROTON_ENABLE_WAYLAND = "0"
+priority = 0
+slot = "game_args"
+on_args = ["--launcher-skip"]
 
 [[options]]
-id = "hdr"
-name = "Enable HDR"
-group = "Environment"
-description = "Enable HDR in Proton/DXVK and Gamescope"
+id = "skip-loading"
+name = "Skip Loading Screen"
+group = "Game Arguments"
+description = "Skips the initial loading screen when booting a game"
 kind = "toggle"
-priority = 30
-cli_flag = "hdr"
-slot = "env"
-global_default = false
-
-[options.on_env]
-DXVK_HDR = "1"
-PROTON_ENABLE_HDR = "1"
-
-[options.off_env]
-DXVK_NO_HDR = "1"
-
-[options.inject_args]
-target = "gamescope"
-args = ["--hdr-enabled"]
-
-[[options]]
-id = "zink"
-name = "Enable Zink"
-group = "Environment"
-description = "Run OpenGL games on top of Vulkan using Mesa's Zink driver"
-kind = "toggle"
-priority = 40
-cli_flag = "zink"
-slot = "env"
-global_default = false
-
-[options.on_env]
-MESA_LOADER_DRIVER_OVERRIDE = "zink"
-
-[[options]]
-id = "fsr-watermark"
-name = "Enable FSR Watermark"
-group = "Environment"
-description = "Display Proton-CachyOS's FSR4 status indicator"
-kind = "toggle"
-priority = 50
-cli_flag = "fsr-watermark"
-slot = "env"
-global_default = false
-
-[options.on_env]
-PROTON_FSR4_INDICATOR = "1"
+priority = 10
+slot = "game_args"
+on_args = ["--skip-intro"]
 
 [[options]]
 id = "latency"
@@ -241,9 +269,8 @@ name = "Latency Layer"
 group = "Environment"
 description = "Select the low-latency frame pacing mode"
 kind = "choice"
-priority = 60
+priority = 70
 slot = "env"
-global_default = "default"
 
 [[options.choices]]
 id = "default"
@@ -278,32 +305,85 @@ label = "Anti-Lag 2 (Korthos)"
 [options.choices.env]
 LOW_LATENCY_LAYER = "1"
 
+[[hooks]]
+id = "lact"
+name = "LACT"
+description = "Switch GPU overclocking profile"
+priority = 0
+on_start = ["lact cli profile set Gaming"]
+on_end = ["lact cli profile set Default"]
+
+[[hooks]]
+id = "scx"
+name = "SCX Scheduler"
+description = "Switch scx scheduler"
+priority = 10
+on_start = ["sudo /usr/bin/scxctl switch --sched lavd"]
+on_end = ["sudo /usr/bin/scxctl restore"]
+
+[[hooks]]
+id = "caelestia-gamemode"
+name = "Caelestia Gamemode"
+description = "Toggle Caelestia desktop game mode"
+priority = 20
+on_start = ["caelestia shell ipc gameMode enable"]
+on_end = ["caelestia shell ipc gameMode disable"]
+
+[[hooks]]
+id = "cortana-notify"
+name = "Cortana Notification"
+description = "Send game notifications via cortana"
+priority = 30
+on_start = ["echo 'Game Started' | cortana notify"]
+on_end = ["echo 'Game Stopped' | cortana notify"]
+
 [presets.default]
 name = "Default"
 description = "Preset that works for almost every game"
-custom_outer_wrappers = []
-custom_inner_wrappers = []
-custom_game_args = []
+hooks = [
+    "caelestia-gamemode",
+    "cortana-notify",
+    "lact",
+    "scx",
+]
+
+[presets.default.overrides]
+app2unit = true
+discord-bridge = true
+game-performance = true
+local-shader-cache = true
+overlay = "mangohud"
+wayland = true
 
 [presets.tools]
 name = "Tools"
 description = "Preset for tools that don't require Proton or game optimizations"
-custom_outer_wrappers = []
-custom_inner_wrappers = []
-custom_game_args = []
 
 [presets.tools.overrides]
-overlay = "disabled"
-wayland = false
+app2unit = true
+game-performance = true
 
-[presets.tools.hooks]
-enabled = false
+[games."steam:1091500"]
+name = "Cyberpunk 2077"
+
+[games."steam:1091500".overrides]
+skip-launcher = true
+skip-loading = true
+
+[games."steam:1091500".optiscaler]
+enabled = true
+
+[games."steam:1903340"]
+name = "Clair Obscur: Expedition 33"
+
+[games."steam:1903340".overrides]
+skip-loading = true
+
+[games."steam:1903340".optiscaler]
+enabled = true
 
 [games."steam:314650"]
 name = "SpaceEngine"
-custom_outer_wrappers = []
-custom_inner_wrappers = []
-custom_game_args = []
 
 [games."steam:314650".overrides]
 zink = true
@@ -311,6 +391,3 @@ zink = true
 [games."steam:3515100"]
 name = "OCCT"
 preset = "tools"
-custom_outer_wrappers = []
-custom_inner_wrappers = []
-custom_game_args = []

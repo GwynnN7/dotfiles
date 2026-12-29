@@ -4,7 +4,7 @@
 name = "gaming-core"
 category = "gaming"
 default = true
-packages = ["cachyos-gaming-meta", "steam", "protonplus", "heroic-games-launcher", "hyprland-focused-booster"]
+packages = ["cachyos-gaming-meta", "steam", "heroic-games-launcher", "hyprland-focused-booster"]
 [[components.files]]
 src = "scxctl/scx_loader.toml"
 dest = "/etc/scx_loader/config.toml"
@@ -16,10 +16,10 @@ sudo = true
 check = false
 
 [[components]]
-name = "proton-launch-options"
+name = "linux-gamerun"
 category = "gaming"
-default = false
-packages = ["local:proton-launch-options"]
+default = true
+packages = ["local:linux-gamerun"]
 [[components.files]]
 src = "gamerun"
 dest = "$XDG_CONFIG_HOME/gamerun"

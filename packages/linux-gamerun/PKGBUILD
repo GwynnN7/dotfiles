@@ -1,10 +1,10 @@
 # Maintainer: GwynnN7
-pkgname=proton-launch-options-git
+pkgname=linux-gamerun-git
 pkgver=r1.0000000
 pkgrel=1
-pkgdesc="Data-driven game launch wrapper and GTK4/Libadwaita GUI for Steam and Heroic"
+pkgdesc="Data-driven Linux game launch wrapper, OptiScaler & Proton manager with GTK4/Libadwaita GUI"
 arch=('x86_64')
-url="https://github.com/GwynnN7/ProtonLaunchOptions"
+url="https://github.com/GwynnN7/LinuxGameRun"
 license=('MIT')
 depends=('glibc' 'gcc-libs' 'glib2' 'pango' 'gtk4' 'libadwaita' 'hicolor-icon-theme')
 makedepends=('cargo' 'git' 'pkgconf')
@@ -15,9 +15,9 @@ optdepends=(
     'mangohud: performance overlay support'
     'hyprland: automatic monitor refresh rate detection via hyprctl'
 )
-provides=('proton-launch-options')
-conflicts=('proton-launch-options')
-source=("${pkgname}::git+https://github.com/GwynnN7/ProtonLaunchOptions.git")
+provides=('linux-gamerun')
+conflicts=('linux-gamerun' 'proton-launch-options' 'proton-launch-options-git')
+source=("${pkgname}::git+https://github.com/GwynnN7/LinuxGameRun.git")
 sha256sums=('SKIP')
 
 pkgver() {
