@@ -17,6 +17,7 @@ optdepends=(
 )
 provides=('linux-gamerun')
 conflicts=('linux-gamerun' 'proton-launch-options' 'proton-launch-options-git')
+options=('!lto')
 source=("${pkgname}::git+https://github.com/GwynnN7/LinuxGameRun.git")
 sha256sums=('SKIP')
 
