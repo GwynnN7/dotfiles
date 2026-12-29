@@ -29,7 +29,7 @@ else
 end
 
 -- Utilities
-bind(vars.kbScreenshot, hl.dsp.exec_cmd("caelestia screenshot"), flags.locked)
+bind(vars.kbScreenshot, hl.dsp.exec_cmd("caelestia screenshot screen -c"), flags.locked)
 bind(vars.kbScreenshotFreeze, hl.dsp.global("caelestia:screenshotFreeze"))
 bind(vars.kbScreenshotRegion, hl.dsp.global("caelestia:screenshot"))
 bind(vars.kbRecord, hl.dsp.exec_cmd("caelestia record toggle screen"))

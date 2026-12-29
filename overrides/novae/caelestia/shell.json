@@ -92,7 +92,7 @@
                 "id": "qrscan"
             },
             {
-                "enabled": true,
+                "enabled": false,
                 "id": "webcam"
             },
             {
@@ -453,6 +453,7 @@
         "showClockSeconds": true,
         "showPerformance": true,
         "showWeather": false,
+        "tabOrder": "media;dashboard;performance;weather",
         "widgets": [
             {
                 "enabled": true,
@@ -777,11 +778,11 @@
         "enableDangerousActions": true,
         "favouriteApps": [
             "zen",
-            "org.telegram.desktop",
-            "SONE",
-            "discord",
-            "steam",
-            "cortana"
+            "cortana",
+            "dev.nest.FileManager",
+            "yazi",
+            "foot",
+            "antigravity"
         ],
         "hiddenApps": [
             "xfce4-about",
@@ -806,7 +807,15 @@
             "designer",
             "qdbusviewer",
             "assistant",
-            "linguist"
+            "linguist",
+            "qt6ct",
+            "qt5ct",
+            "scrcpy",
+            "scrcpy-console",
+            "io.github.eugeniosegala.mako.uninstaller",
+            "stowaway",
+            "vkcube",
+            "vkcubepp"
         ],
         "showOnHover": false,
         "useFuzzy": {
@@ -979,7 +988,6 @@
     "notifs": {
         "defaultExpireTimeout": 4000,
         "edge": "Top",
-        "fullscreen": "Off",
         "side": "Right"
     },
     "osd": {
@@ -1016,17 +1024,18 @@
     },
     "services": {
         "dataUnits": "Binary",
-        "defaultPlayer": "SONE",
+        "defaultPlayer": "High Tide",
         "discord": {
             "enabled": false
         },
         "effectiveGpuLoad": true,
         "equalizer": true,
         "lyricsBackend": "Auto",
+        "playerAudioIncrement": 0.05,
         "repoPath": "/home/gwynn7/Projects/caelestia/shell",
         "soundEffects": {
             "enabled": true,
-            "notificationVolume": 0.7,
+            "notificationVolume": 0.8,
             "screenUnlock": false,
             "sfxVolume": 0.8,
             "volumeTick": true
@@ -1100,7 +1109,7 @@
                 },
                 {
                     "id": "recorder",
-                    "size": "compact"
+                    "size": "collapsed"
                 },
                 {
                     "id": "phoneShare",
@@ -1108,7 +1117,7 @@
                 },
                 {
                     "id": "appVolumes",
-                    "size": "vertical"
+                    "size": "normal"
                 },
                 {
                     "id": "quickToggles",
@@ -1155,6 +1164,11 @@
             {
                 "enabled": true,
                 "id": "floatAll",
+                "span": 1
+            },
+            {
+                "enabled": false,
+                "id": "webcam",
                 "span": 1
             },
             {

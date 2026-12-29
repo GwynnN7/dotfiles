@@ -1,0 +1,22 @@
+{
+    "autoStart": true,
+    "blackout": false,
+    "blackoutOnIdle": false,
+    "blackoutOnLock": false,
+    "brightness": 1.5,
+    "colorSource": "primaryPaletteKeyColour",
+    "colorTemperature": 6500,
+    "customColor": "#ce93d8",
+    "defaultMode": "Direct",
+    "enabled": true,
+    "followAlbum": false,
+    "followPreview": true,
+    "gainB": 1,
+    "gainG": 0.8,
+    "gainR": 1,
+    "gamma": 1.5,
+    "host": "127.0.0.1",
+    "idleTimeout": 30,
+    "port": 6742,
+    "saturation": 1.5
+}

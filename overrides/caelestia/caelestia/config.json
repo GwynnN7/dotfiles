@@ -1,4 +1,24 @@
 {
+    "apps": {
+        "audioSettings": [
+            "pwvucontrol"
+        ],
+        "browser": [
+            "zen-browser"
+        ],
+        "editor": [
+            "micro"
+        ],
+        "fileExplorer": [
+            "nest"
+        ],
+        "shell": [
+            "fish"
+        ],
+        "terminal": [
+            "foot"
+        ]
+    },
     "screenshot": {
         "app": "swappy",
         "action": "edit",
@@ -14,24 +34,26 @@
         "postHook": "echo $WALLPAPER_PATH $SCHEME_NAME $SCHEME_FLAVOUR $SCHEME_MODE $SCHEME_VARIANT $SCHEME_COLOURS"
     },
     "theme": {
-        "enableTerm": true,
-        "enableHypr": true,
-        "enableDiscord": true,
-        "enableSpicetify": false,
-        "enablePandora": false,
-        "enableFuzzel": true,
-        "enableBtop": true,
-        "enableNvtop": true,
-        "enableHtop": true,
-        "enableGtk": true,
-        "enableQt": true,
-        "enableWarp": true,
-        "enableChromium": true,
-        "enableZed": false,
-        "enableCava": true,
         "iconTheme": "Papirus-Dark",
         "iconThemeLight": "Papirus-Light",
-        "iconThemeDark": "Papirus-Dark"
+        "iconThemeDark": "Papirus-Dark",
+        "targets": {
+            "btop": true,
+            "cava": true,
+            "chromium": true,
+            "discord": true,
+            "fuzzel": true,
+            "gtk": true,
+            "htop": true,
+            "hypr": true,
+            "nvtop": true,
+            "pandora": false,
+            "qt": true,
+            "spicetify": false,
+            "terminal": true,
+            "warp": true,
+            "zed": false
+        }
     },
     "toggles": {
         "communication": {

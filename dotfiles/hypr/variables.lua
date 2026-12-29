@@ -6,10 +6,10 @@ return {
     ------------------
 
     -- Apps
-    terminal                   = "foot",
-    browser                    = "zen-browser",
-    fileExplorer               = "nest",
-    audioSettings              = "pwvucontrol",
+    terminal                   = "caelestia app terminal",
+    browser                    = "caelestia app browser",
+    fileExplorer               = "caelestia app fileExplorer",
+    audioSettings              = "caelestia app audioSettings",
     launchWrapper              = "app2unit -- ",
 
     -- Touchpad
