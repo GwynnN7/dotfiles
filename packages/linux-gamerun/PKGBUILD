@@ -6,7 +6,7 @@ pkgdesc="Data-driven Linux game launch wrapper, OptiScaler & Proton manager with
 arch=('x86_64')
 url="https://github.com/GwynnN7/LinuxGameRun"
 license=('MIT')
-depends=('glibc' 'gcc-libs' 'glib2' 'pango' 'gtk4' 'libadwaita' 'hicolor-icon-theme')
+depends=('glibc' 'libgcc' 'glib2' 'pango' 'gtk4' 'libadwaita' 'hicolor-icon-theme')
 makedepends=('cargo' 'git' 'pkgconf')
 optdepends=(
     'steam: Steam library integration and LaunchOptions patching'
