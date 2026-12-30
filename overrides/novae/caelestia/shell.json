@@ -134,6 +134,18 @@
             {
                 "enabled": false,
                 "id": "session"
+            },
+            {
+                "enabled": true,
+                "id": "connect"
+            },
+            {
+                "enabled": true,
+                "id": "rgb"
+            },
+            {
+                "enabled": true,
+                "id": "cortana"
             }
         ],
         "desktopLyrics": {
@@ -158,6 +170,7 @@
                     ],
                     "right": true,
                     "row": 18,
+                    "screen": "DP-1",
                     "style": "",
                     "type": "shelf",
                     "w": 12
@@ -172,7 +185,8 @@
                     ],
                     "right": true,
                     "row": 10,
-                    "style": "",
+                    "screen": "HDMI-A-1",
+                    "style": "glass",
                     "type": "disc",
                     "w": 6
                 },
@@ -186,6 +200,7 @@
                     ],
                     "right": true,
                     "row": 3,
+                    "screen": "HDMI-A-1",
                     "style": "",
                     "type": "tiles",
                     "w": 0
@@ -200,6 +215,7 @@
                     ],
                     "right": true,
                     "row": 1,
+                    "screen": "HDMI-A-1",
                     "style": "",
                     "type": "strip",
                     "w": 8
@@ -260,7 +276,15 @@
             },
             {
                 "enabled": true,
+                "id": "phone"
+            },
+            {
+                "enabled": true,
                 "id": "tray"
+            },
+            {
+                "enabled": true,
+                "id": "cortana"
             },
             {
                 "enabled": true,
@@ -317,7 +341,7 @@
         ],
         "tray": {
             "background": false,
-            "compact": false,
+            "compact": true,
             "recolour": false
         },
         "workspaces": {
@@ -453,7 +477,7 @@
         "showClockSeconds": true,
         "showPerformance": true,
         "showWeather": false,
-        "tabOrder": "media;dashboard;performance;weather",
+        "tabOrder": "dashboard;media;plugin-cortana;performance;weather",
         "widgets": [
             {
                 "enabled": true,
@@ -969,6 +993,7 @@
     },
     "notch": {
         "align": "Center",
+        "allNotifs": true,
         "enabled": true,
         "keyLockDuration": 1000,
         "notifApps": [
@@ -980,15 +1005,22 @@
             "Telegram"
         ],
         "notifDuration": 3000,
+        "notifHoverExpand": true,
+        "notifsTakeOver": true,
         "privacyDuration": 1000,
         "showDuration": 3000,
+        "showNotifs": true,
         "showOnEmptyWorkspace": true,
         "showWithWindows": false
     },
     "notifs": {
         "defaultExpireTimeout": 4000,
         "edge": "Top",
-        "side": "Right"
+        "fullscreen": "Off",
+        "openExpanded": false,
+        "side": "Right",
+        "sourceRules": [
+        ]
     },
     "osd": {
         "enableBrightness": true,
@@ -1032,11 +1064,12 @@
         "equalizer": true,
         "lyricsBackend": "Auto",
         "playerAudioIncrement": 0.05,
-        "repoPath": "/home/gwynn7/Projects/caelestia/shell",
+        "repoPath": "/home/gwynn7/Projects/caelestia",
         "soundEffects": {
             "enabled": true,
+            "notification": true,
             "notificationVolume": 0.8,
-            "screenUnlock": false,
+            "screenUnlock": true,
             "sfxVolume": 0.8,
             "volumeTick": true
         },
@@ -1093,6 +1126,7 @@
         "dragThreshold": 100,
         "fullHeight": true,
         "music": false,
+        "notes": true,
         "showOnHover": true,
         "side": "Right"
     },
@@ -1109,7 +1143,11 @@
                 },
                 {
                     "id": "recorder",
-                    "size": "collapsed"
+                    "size": "compact"
+                },
+                {
+                    "id": "phone",
+                    "size": "normal"
                 },
                 {
                     "id": "phoneShare",
@@ -1127,7 +1165,7 @@
             "phoneShare": false,
             "phoneShareAutoHide": true,
             "recorder": true,
-            "toggleColumns": 5
+            "toggleColumns": 6
         },
         "maxToasts": 1,
         "quickToggles": [
@@ -1157,13 +1195,13 @@
                 "span": 1
             },
             {
-                "enabled": false,
-                "id": "vpn",
+                "enabled": true,
+                "id": "floatAll",
                 "span": 1
             },
             {
                 "enabled": true,
-                "id": "floatAll",
+                "id": "vpn",
                 "span": 1
             },
             {
@@ -1180,12 +1218,53 @@
                 "enabled": true,
                 "id": "rgb",
                 "span": 1
+            },
+            {
+                "enabled": false,
+                "id": "connect",
+                "span": 1
+            },
+            {
+                "enabled": false,
+                "id": "cortana",
+                "span": 1
             }
         ],
         "toasts": {
             "edge": "Bottom",
             "repoUpdateAvailable": true,
-            "side": "Right"
+            "side": "Right",
+            "windowClosed": false
+        },
+        "vpn": {
+            "enabled": false,
+            "provider": [
+                {
+                    "connectCmd": [
+                        "startct"
+                    ],
+                    "disconnectCmd": [
+                        "pkill",
+                        "-f",
+                        "/usr/local/Aventail/"
+                    ],
+                    "displayName": "UniPI VPN",
+                    "id": "vpn-mya1f58v-9fpjm",
+                    "interface": "tun0",
+                    "name": "unipi"
+                },
+                {
+                    "connectCmd": [
+                    ],
+                    "disconnectCmd": [
+                    ],
+                    "displayName": "Cortana",
+                    "id": "vpn-mya1ucrm-8rjpc",
+                    "interface": "tailscale0",
+                    "name": "tailscale"
+                }
+            ],
+            "selectedProvider": "vpn-mya1f58v-9fpjm"
         }
     }
 }

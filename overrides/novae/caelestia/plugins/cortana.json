@@ -1,0 +1,63 @@
+{
+    "apiKey": "",
+    "apiUrl": "",
+    "deviceOrder": [
+        "4c0d702d25914ea18af7b024485f2e75",
+        "e6b38aa77ab449ecbe8335d708fa3ea9",
+        "539388aea2944a819a665b272223b3a3",
+        "f686c69a8d4242d49d655f2c6742fd62",
+        "0281ce3ace1747f5bccbe48d4c52fd86",
+        "5c103899f896493887d85c2aad0b9d4d",
+        "a308be5046e8467d92ea77bb43de8421"
+    ],
+    "selectedDevices": [
+        "4c0d702d25914ea18af7b024485f2e75",
+        "e6b38aa77ab449ecbe8335d708fa3ea9",
+        "539388aea2944a819a665b272223b3a3",
+        "f686c69a8d4242d49d655f2c6742fd62",
+        "0281ce3ace1747f5bccbe48d4c52fd86",
+        "5c103899f896493887d85c2aad0b9d4d"
+    ],
+    "selectedSensors": [
+        "light",
+        "humidity",
+        "co2",
+        "tvoc",
+        "motion",
+        "temperature"
+    ],
+    "sensorOrder": [
+        "temperature",
+        "humidity",
+        "co2",
+        "tvoc",
+        "light",
+        "motion",
+        "disk",
+        "night",
+        "sleep",
+        "desktop_connected",
+        "pi_cpu",
+        "pi_cpu_temp",
+        "pi_disk",
+        "pi_ram",
+        "fullscreen",
+        "pi_brightness",
+        "at_desk",
+        "locked",
+        "gaming",
+        "pc_cpu",
+        "pc_cpu_temp",
+        "pc_gpu",
+        "pc_gpu_temp",
+        "pc_ram",
+        "pc_vram",
+        "pc_cpu_power",
+        "pc_gpu_power",
+        "presence"
+    ],
+    "serviceName": "cortana-desktop.service",
+    "showBarIcon": false,
+    "showDashboardTab": true,
+    "showDevicesInPopout": true
+}

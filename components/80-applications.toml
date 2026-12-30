@@ -129,9 +129,6 @@ dest = "$HOME/Projects/Cortana"
 src = "cortana/Settings.json"
 dest = "$XDG_CONFIG_HOME/cortana/Settings.json"
 [[components.files]]
-src = "cortana/cortana"
-dest = "$XDG_BIN_HOME/cortana"
-[[components.files]]
 src = "cortana/cortana-desktop.service"
 dest = "$XDG_CONFIG_SERVICE/cortana-desktop.service"
 [[components.files]]

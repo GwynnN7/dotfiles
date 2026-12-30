@@ -1,3 +1,11 @@
 {
-    "autoHide": true
+    "autoHide": true,
+    "backend": "auto",
+    "commandDevices": [
+        "9b17f4c7ce424fdba69482e302b8bcb3"
+    ],
+    "quickCommands": true,
+    "secondScreen": true,
+    "secondScreenSide": "left",
+    "showBarIcon": true
 }
