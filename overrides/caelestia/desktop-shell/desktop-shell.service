@@ -1,6 +1,5 @@
 [Unit]
 Description=Caelestia Shell
-Wants=caelestia-connectd.service stowaway.service
 PartOf=graphical-session.target
 After=graphical-session.target
 Requisite=graphical-session.target

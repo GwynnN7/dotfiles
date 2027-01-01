@@ -2,7 +2,6 @@ local vars       = require("variables")
 local kb         = require("utils.keybinds")
 local win_utils  = require("utils.windows")
 local special_ws = require("utils.special_ws")
-local media      = require("utils.media")
 local smw        = require("utils.workspaces")
 
 local bind    = kb.bind
@@ -157,28 +156,6 @@ bind(vars.kbBrowser, hl.dsp.exec_cmd(vars.launchWrapper .. vars.browser))
 bind(vars.kbFileExplorer, hl.dsp.exec_cmd(vars.launchWrapper .. vars.fileExplorer))
 bind(vars.kbYazi, hl.dsp.exec_cmd(vars.launchWrapper .. vars.terminal .. ' fish -C "y"'))
 bind(vars.kbAudioSettings, hl.dsp.exec_cmd(vars.launchWrapper .. vars.audioSettings))
-
--- Media & volume
-bind("SUPER + Page_Up", media.volume("+"), flags.locked_repeating)
-bind("SUPER + Page_Down", media.volume("-"), flags.locked_repeating)
-
-bind({ "XF86AudioMicMute", "F13" }, hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), flags.locked)
-bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), flags.locked)
-bind(
-    "XF86AudioRaiseVolume",
-    hl.dsp.exec_cmd(
-        "wpctl set-mute @DEFAULT_AUDIO_SINK@ 0; wpctl set-volume -l " ..
-        (vars.volumeMax / 100) .. " @DEFAULT_AUDIO_SINK@ " .. vars.volumeStep .. "%+"
-    ),
-    flags.locked_repeating
-)
-bind(
-    "XF86AudioLowerVolume",
-    hl.dsp.exec_cmd(
-        "wpctl set-mute @DEFAULT_AUDIO_SINK@ 0; wpctl set-volume @DEFAULT_AUDIO_SINK@ " .. vars.volumeStep .. "%-"
-    ),
-    flags.locked_repeating
-)
 
 -- Cortana API
 bind("SUPER + F1", hl.dsp.exec_cmd("cortana api devices/lamp -act on | cortana notify"), flags.locked)
