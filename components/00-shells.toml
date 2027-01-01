@@ -31,8 +31,5 @@ post_deploy = [
 src = "caelestia"
 dest = "$XDG_CONFIG_HOME/caelestia"
 [[components.files]]
-src = "plugins-local"
-dest = "$XDG_DATA_HOME/caelestia/plugins-local"
-[[components.files]]
 src = "desktop-shell/desktop-shell.service"
 dest = "$XDG_CONFIG_SERVICE/desktop-shell.service"
